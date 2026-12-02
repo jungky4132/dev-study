@@ -33,6 +33,9 @@
 - [OSI · TCP/IP · 세션 질문 정리](https://jungky4132.github.io/dev-study/stage2/osi-tcpip-qa.html) — OSI 모델을 만든 역사적 이유, 계층을 나누는 진짜 이유, 학교에서 "왜"를 안 가르친 이유, 세션의 정확한 뜻과 실무의 여러 세션, TCP/IP 모델이 따로 있는 이유
 - [데이터 단위 이름 · 계층별 프로토콜과 장비](https://jungky4132.github.io/dev-study/stage2/pdu-protocols.html) — 세그먼트 · 데이터그램 · 패킷 · 프레임의 뜻과 이름이 생긴 역사, OSI · TCP/IP 층별 프로토콜과 장비, 장비를 나누는 기준, 분류가 애매한 프로토콜, MTU · MSS
 - [트래픽 · 대역폭 · 패킷 손실](https://jungky4132.github.io/dev-study/stage2/traffic-loss.html) — 트래픽의 뜻과 역사, 서버에서 재는 법, 과도한 트래픽 판단과 견디는 아키텍처, 대역폭 · 지연 · 처리량, 패킷 손실의 원인 · 영향 · 줄이는 방법
+- [이더넷: 역사 · 프레임 · 프리엠블 · FCS · IEEE 802.3 · BASE](https://jungky4132.github.io/dev-study/stage2/ethernet.html) — 공유 케이블에서 스위치로 바뀐 역사, 프레임 구조, 프리엠블로 박자를 맞추는 이유, FCS 오류 검출, 802.3 번호와 BASE 이름, 실무 연동 체크포인트
+- [MAC과 IP 매핑 · ARP · 미러링에서 보이는 주소](https://jungky4132.github.io/dev-study/stage2/arp-mac-ip.html) — MAC은 구간 · IP는 종단 주소인 이유, ARP 동작, ARP 테이블과 MAC 테이블, Gratuitous ARP, 미러링 녹취의 통화 구분 기준
+- [광트랜시버(SFP)와 광케이블 연결 구조](https://jungky4132.github.io/dev-study/stage2/sfp-fiber.html) — 구조화 배선, 폼팩터, 싱글모드와 멀티모드, 커넥터와 연마, Tx/Rx 극성과 BiDi, DAC · AOC, 장애 점검과 광출력 읽기
 - [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 51개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
