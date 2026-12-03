@@ -36,6 +36,9 @@
 - [이더넷: 역사 · 프레임 · 프리엠블 · FCS · IEEE 802.3 · BASE](https://jungky4132.github.io/dev-study/stage2/ethernet.html) — 공유 케이블에서 스위치로 바뀐 역사, 프레임 구조, 프리엠블로 박자를 맞추는 이유, FCS 오류 검출, 802.3 번호와 BASE 이름, 실무 연동 체크포인트
 - [MAC과 IP 매핑 · ARP · 미러링에서 보이는 주소](https://jungky4132.github.io/dev-study/stage2/arp-mac-ip.html) — MAC은 구간 · IP는 종단 주소인 이유, ARP 동작, ARP 테이블과 MAC 테이블, Gratuitous ARP, 미러링 녹취의 통화 구분 기준
 - [광트랜시버(SFP)와 광케이블 연결 구조](https://jungky4132.github.io/dev-study/stage2/sfp-fiber.html) — 구조화 배선, 폼팩터, 싱글모드와 멀티모드, 커넥터와 연마, Tx/Rx 극성과 BiDi, DAC · AOC, 장애 점검과 광출력 읽기
+- [신호와 잡음: 전압 파동 · 중첩 · 반사 · 잡음 상쇄](https://jungky4132.github.io/dev-study/stage2/signal-noise.html) — 전압 파동, 중첩과 충돌 판정, 반사와 종단 저항, 최소 프레임과 왕복 시간, 차동 신호와 꼬임, 자석과 잡음원
+- [UTP 케이블: 4쌍 · 핀 배치 · 크로스 · 케이블 관리](https://jungky4132.github.io/dev-study/stage2/utp-cable.html) — 4쌍의 유래와 쌍 사용법, 3·6번 한 쌍과 split pair, MDI/MDI-X, 케이블 타이 손상
+- [링크와 장애 구간 좁히기: 링크 업 · LED · tcpdump · 보고 수준](https://jungky4132.github.io/dev-study/stage2/link-troubleshoot.html) — 링크 업 과정과 UP/LOWER_UP, 계층별 확인 순서, LED, tcpdump, TCP 손실 감지, 장애 보고 4단계
 - [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 51개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
