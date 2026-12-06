@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237A5230'/%3E%3Cpath d='M7 12 L8.5 4.5 L13 9 Z M25 12 L23.5 4.5 L19 9 Z' fill='%23F3E6D3'/%3E%3Cellipse cx='16' cy='19' rx='9.5' ry='10' fill='%23F3E6D3'/%3E%3Cellipse cx='16' cy='25' rx='5' ry='3.6' fill='%23DDBF97'/%3E%3Ccircle cx='11.8' cy='15.5' r='4.2' fill='%23fff' stroke='%234A3220' stroke-width='1.2'/%3E%3Ccircle cx='20.2' cy='15.5' r='4.2' fill='%23fff' stroke='%234A3220' stroke-width='1.2'/%3E%3Ccircle cx='12.4' cy='15.9' r='2' fill='%232B1D12'/%3E%3Ccircle cx='20.8' cy='15.9' r='2' fill='%232B1D12'/%3E%3Cpath d='M14.6 19.2 L17.4 19.2 L16 21.8 Z' fill='%23EF9F27'/%3E%3C/svg%3E">
+<title>IP 패킷의 여행: 쪼개기 · TTL · 라우터 · NAT · 단편화 · IPv6</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap">
+<style>
+:root{--bg:#FAFAF8;--fg:#1F1E1B;--muted:#5F5E5A;--line:#73726c;--b:#B4B2A9;--card:#FFFFFF;--border:#D9D7CF;
+--pu-f:#EEEDFE;--pu-s:#534AB7;--pu-t:#3C3489;--te-f:#E1F5EE;--te-s:#0F6E56;--te-t:#085041;--co-f:#FAECE7;--pk-f:#FBEAF0;--pk-s:#993556;--pk-t:#72243E;--co-s:#993C1D;--co-t:#712B13;--gr-f:#F1EFE8;--gr-s:#5F5E5A;--gr-t:#444441;--am-f:#FAEEDA;--am-s:#854F0B;--am-t:#633806;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1A18;--fg:#ECEAE3;--muted:#B4B2A9;--line:#9c9a92;--b:#5F5E5A;--card:#242422;--border:#3A3936;
+--pu-f:#3C3489;--pu-s:#AFA9EC;--pu-t:#EEEDFE;--te-f:#085041;--te-s:#5DCAA5;--te-t:#E1F5EE;--co-f:#712B13;--pk-f:#72243E;--pk-s:#ED93B1;--pk-t:#FBEAF0;--co-s:#F0997B;--co-t:#FAECE7;--gr-f:#444441;--gr-s:#B4B2A9;--gr-t:#F1EFE8;--am-f:#633806;--am-s:#EF9F27;--am-t:#FAEEDA;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:24px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:2px solid var(--pu-s);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;margin-left:6px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--border);padding:0;border:none}
+.dot.on{background:var(--fg)}
+#stitle{font-size:17px;font-weight:500;margin-top:12px}
+#sdesc{font-size:15px;color:var(--muted);min-height:96px}
+.ptitle{font-size:17px;font-weight:500;margin:0 0 6px}
+.sum{margin:0;padding-left:20px;font-size:15px}.sum li{margin:3px 0}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
+.t{font-size:14px;fill:var(--fg)}.ts{font-size:12px;fill:var(--muted)}.th{font-size:14px;font-weight:500;fill:var(--fg)}
+.arr{stroke:var(--line);stroke-width:1.5;fill:none}
+.c-purple>rect,rect.c-purple{fill:var(--pu-f);stroke:var(--pu-s)}.c-purple>.th{fill:var(--pu-t)}.c-purple>.ts{fill:var(--pu-s)}
+.c-teal>rect,rect.c-teal{fill:var(--te-f);stroke:var(--te-s)}.c-teal>.th{fill:var(--te-t)}.c-teal>.ts{fill:var(--te-s)}
+.c-coral>rect,rect.c-coral{fill:var(--co-f);stroke:var(--co-s)}.c-coral>.th{fill:var(--co-t)}.c-coral>.ts{fill:var(--co-s)}
+.c-pink>rect{fill:var(--pk-f);stroke:var(--pk-s)}.c-pink>.th{fill:var(--pk-t)}.c-pink>.ts{fill:var(--pk-s)}
+.c-gray>rect,rect.c-gray{fill:var(--gr-f);stroke:var(--gr-s)}.c-gray>.th{fill:var(--gr-t)}.c-gray>.ts{fill:var(--gr-s)}
+.c-amber>rect,rect.c-amber{fill:var(--am-f);stroke:var(--am-s)}.c-amber>.th{fill:var(--am-t)}.c-amber>.ts{fill:var(--am-s)}
+.el{transition:opacity .3s}.dim .el{opacity:.13}.dim .el.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.el{transition:none}}
+footer{font-size:13px;color:var(--muted);margin-top:24px} a{color:var(--pu-s)}
+.qa{margin:0 0 6px;font-size:16px;font-weight:500}
+.qa span{color:var(--pu-s);margin-right:6px}
+.ans{font-size:15px;margin:0}
+.ans p{margin:6px 0}
+.ans ul{margin:6px 0;padding-left:20px}.ans li{margin:3px 0}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;overflow-x:auto;margin:8px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.figcap{font-size:13px;color:var(--muted);margin:8px 0 0}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.terms a{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--fg)}
+.terms a:hover{border-color:var(--pu-s);color:var(--pu-s)}
+
+.c-blue>rect,rect.c-blue{fill:var(--pu-f);stroke:var(--pu-s)}.c-blue>.th{fill:var(--pu-t)}.c-blue>.ts{fill:var(--pu-s)}
+.c-teal>circle{fill:var(--te-f);stroke:var(--te-s)}.c-gray>circle{fill:var(--gr-f);stroke:var(--gr-s)}.c-amber>circle{fill:var(--am-f);stroke:var(--am-s)}.c-coral>circle{fill:var(--co-f);stroke:var(--co-s)}.c-blue>circle,.c-purple>circle{fill:var(--pu-f);stroke:var(--pu-s)}
+.c-teal>.th{fill:var(--te-t)}.c-gray>.th{fill:var(--gr-t)}.c-amber>.th{fill:var(--am-t)}.c-coral>.th{fill:var(--co-t)}
+.fig{margin:6px 0 4px}.fig svg{width:100%;height:auto;display:block}
+.lbl{font-size:12px;fill:var(--muted)}
+.dash{stroke-dasharray:5 4}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--fg)}
+.toc a:hover{border-color:var(--pu-s);color:var(--pu-s)}
+h2{font-size:19px;font-weight:500;margin:28px 0 10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.tbl th,.tbl td{border-top:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{font-weight:500;color:var(--muted);font-size:13px}
+.hist{border-left:3px solid var(--am-s);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.hist b{color:var(--am-t)}
+.warn{background:var(--am-f);color:var(--am-t);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.tail{border-left:3px solid var(--pu-s);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.tail b{color:var(--pu-t)}
+
+:root{--zone:#EEF1DF;--zone-s:#8E9A6B;--zone-e:#D9DEC2;--zone-e2:#CDD3B3;--sv-t:#E9EAEC;--sv-l:#C9CCD1;--sv-r:#A9AEB6;--dev-s:#5C6168;
+--sv-tl:#BFE3D6;--sv-tr:#8FC9B5;--sv-al:#F1D9AE;--sv-ar:#DDBB82;--fw-t:#E9A08C;--fw-l:#C9553A;--fw-r:#A9442D;--fw-s:#7C2E1C;--flame:#F2A93B;
+--rt-t:#B7BCC4;--rt-s:#8C939C;--sw-t:#E4E7EA;--sw-l:#C4C9CF;--sw-r:#A5ACB4;--sw-a:#5C6168;--mon:#7DA7D9;--db-t:#C9D9EE;--db-s:#9DB5D6;
+--cloud:#F4F5F6;--person:#6FA8DC;--person-h:#F2C7A5;--bus:#7A7F87;--wan:#FBF4E6;--man:#EFEEFB}
+@media (prefers-color-scheme:dark){:root{--zone:#2B3022;--zone-s:#7E8A5E;--zone-e:#22261B;--zone-e2:#1C2016;--sv-t:#5A5E64;--sv-l:#44484E;--sv-r:#35393E;--dev-s:#9AA0A8;
+--sv-tl:#2E5E50;--sv-tr:#22483D;--sv-al:#6B5326;--sv-ar:#54401C;--fw-t:#A9553F;--fw-l:#8A3A26;--fw-r:#6E2E1E;--fw-s:#E39A86;--rt-t:#6A7078;--rt-s:#50555C;
+--sw-t:#55595F;--sw-l:#45494E;--sw-r:#383B40;--sw-a:#D6D9DD;--mon:#3E6A9E;--db-t:#3C5070;--db-s:#2E3E58;--cloud:#2A2B2D;--person:#3E78AE;--person-h:#C9A07F;--bus:#9AA0A8;--wan:#2E2818;--man:#26253A}}
+.zt{font-size:13px;font-weight:500;fill:var(--zone-s)}
+.dl{font-size:11.5px;fill:var(--fg)}
+.cap2{font-size:12px;fill:var(--muted)}
+
+
+.big{font-size:26px;font-weight:500}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;fill:var(--fg)}
+.wave{stroke:var(--pu-s);stroke-width:2;fill:none}
+.tick-ok{stroke:var(--te-s);stroke-width:1.5}
+.tick-no{stroke:var(--co-s);stroke-width:1.5;stroke-dasharray:3 2}
+.thick{stroke:var(--line);stroke-width:5;fill:none;stroke-linecap:round}
+.cord{stroke:var(--te-s);stroke-width:2.5;fill:none}
+.bad{stroke:var(--co-s);stroke-width:2;fill:none}
+.good{stroke:var(--te-s);stroke-width:2;fill:none}
+.light{stroke:var(--am-s);stroke-width:2;fill:none}
+
+rect.box{fill:var(--gr-f);stroke:var(--gr-s)}
+.c-red>rect,rect.c-red{fill:var(--co-f);stroke:var(--co-s)}.c-red>.th{fill:var(--co-t)}.c-red>.ts{fill:var(--co-s)}
+:root{--s:var(--muted);--t:var(--muted);--font-mono:ui-monospace,Consolas,monospace}
+.isolbl{font-size:12px;fill:var(--fg)}.isolbl2{font-size:11.5px;fill:var(--muted)}
+</style>
+
+</head>
+<body>
+<main>
+<h1>IP 패킷의 여행: 쪼개기 · TTL · 라우터 · NAT · 단편화 · IPv6</h1>
+<p class="sub">패킷을 누가 쪼개는지, TTL은 누가 정하고 누가 버리는지, 라우터가 하는 일과 한계, 사설 IP가 NAT에서 바뀌는 과정, IP 단편화가 왜 나쁜지, IPv6 주소 모양을 그림 6장으로 정리 · STAGE 2 네트워크 · 2026-12-04 ~ 12-06</p>
+<ul class="toc"><li><a href="#split">누가 쪼개나</a></li><li><a href="#ttl">TTL</a></li><li><a href="#router">라우터</a></li><li><a href="#nat">사설 IP와 NAT</a></li><li><a href="#frag">IP 단편화</a></li><li><a href="#v6">IPv6 형식</a></li><li><a href="#change">무엇이 바뀌나</a></li></ul>
+<div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>쪼개는 주체는 <b>보내는 쪽 커널의 TCP</b>(MSS 단위). 조립은 <b>최종 수신자</b>만 한다</li><li>TTL 초기값은 <b>송신 OS</b>가 정하고, 라우터가 1씩 줄이며, <b>0으로 만든 라우터</b>가 버리고 ICMP로 알린다</li><li>라우터 = 목적지 IP를 보고 <b>다음 홉만</b> 정하는 L3 장비. 전체 경로를 모르고 도착을 보장하지 않는다</li><li>IP 헤더에는 그 구간의 IP가 들어간다. <b>사설 ↔ 공인은 NAT 경계에서만</b> 바뀐다</li><li>IP 단편화는 동작은 하지만 손실 · 방화벽 · 보안 비용이 커서 <b>설계로 피한다</b></li><li>IPv6 = 128비트, 16진수 8칸, 콜론 구분. 6칸(48비트)은 MAC 주소 길이다</li></ul></div>
+<h2 id="split">1. 패킷은 누가 쪼개서 보내나</h2>
+<div class="panel">
+<p class="qa"><span>Q1.</span>패킷은 누가 쪼개서 보내는 거야?</p>
+<div class="ans"><p><b>보내는 쪽 OS 커널</b>이 쪼갠다. 계층마다 기준이 다르다.</p><table class="tbl"><tr><th>계층</th><th>하는 일</th></tr><tr><td>애플리케이션</td><td>쪼개지 않는다. send()로 통째로 커널에 넘길 뿐</td></tr><tr><td>TCP (커널)</td><td><b>실제로 쪼개는 주체.</b> MSS(보통 1500 - 20 - 20 = 1460바이트) 단위로 자른다. MSS는 3-way handshake 때 서로 알려 준다. 요즘은 NIC가 대신 자르기도 한다(TSO)</td></tr><tr><td>UDP</td><td>쪼개지 않는다. 큰 데이터그램은 IP가 단편화한다</td></tr><tr><td>IP</td><td>IPv4는 송신자나 중간 라우터가 단편화할 수 있다. TCP는 보통 DF 비트를 켜서 피한다. <b>IPv6는 송신자만</b> 단편화한다</td></tr></table></div>
+
+<div class="fig"><svg viewBox="0 0 680 372" role="img" aria-label="애플리케이션이 넘긴 1만 바이트를 커널의 TCP가 MSS 1460바이트씩 7조각으로 자르고, 각 조각에 IP 헤더와 이더넷 헤더가 붙어 MTU 안에 들어간다"><defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="52" text-anchor="start" dominant-baseline="central">앱</text><g class="c-gray"><rect x="130" y="30" width="510" height="44" rx="6" stroke-width="0.5"/><text class="th" x="385.0" y="52.0" text-anchor="middle" dominant-baseline="central">10,000바이트를 send() 한 번 · 앱은 쪼개지 않음</text></g><text class="th" x="40" y="118" text-anchor="start" dominant-baseline="central">TCP (커널)</text><g class="c-teal"><rect x="130" y="96" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="164.0" y="118.0" text-anchor="middle" dominant-baseline="central">1460</text></g><g class="c-teal"><rect x="204" y="96" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="238.0" y="118.0" text-anchor="middle" dominant-baseline="central">1460</text></g><g class="c-teal"><rect x="278" y="96" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="312.0" y="118.0" text-anchor="middle" dominant-baseline="central">1460</text></g><g class="c-teal"><rect x="352" y="96" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="386.0" y="118.0" text-anchor="middle" dominant-baseline="central">1460</text></g><g class="c-teal"><rect x="426" y="96" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="460.0" y="118.0" text-anchor="middle" dominant-baseline="central">1460</text></g><g class="c-teal"><rect x="500" y="96" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="534.0" y="118.0" text-anchor="middle" dominant-baseline="central">1460</text></g><g class="c-teal"><rect x="574" y="96" width="68" height="44" rx="6" stroke-width="0.5"/><text class="th" x="608.0" y="118.0" text-anchor="middle" dominant-baseline="central">1240</text></g><text class="th" x="40" y="184" text-anchor="start" dominant-baseline="central">IP</text><g class="c-purple"><rect x="130" y="162" width="510" height="44" rx="6" stroke-width="0.5"/><text class="th" x="385.0" y="184.0" text-anchor="middle" dominant-baseline="central">조각마다 IP 헤더 20바이트 · DF=1 (쪼개지 마라)</text></g><text class="th" x="40" y="250" text-anchor="start" dominant-baseline="central">이더넷</text><g class="c-gray"><rect x="130" y="228" width="510" height="44" rx="6" stroke-width="0.5"/><text class="th" x="385.0" y="250.0" text-anchor="middle" dominant-baseline="central">프레임 약 1514바이트 × 7 → MTU 1500 안 → 단편화 없음</text></g><g class="c-amber"><rect x="40" y="294" width="600" height="56" rx="6" stroke-width="0.5"/><text class="th" x="340.0" y="312.0" text-anchor="middle" dominant-baseline="central">UDP는 스스로 쪼개지 않음</text><text class="ts" x="340.0" y="332.0" text-anchor="middle" dominant-baseline="central">큰 데이터그램을 넘기면 IP가 단편화 · 조립은 최종 목적지 커널만</text></g></svg></div><p class="figcap">그림 1. TCP가 MTU에 맞춰 미리 잘라 보내기 때문에 TCP는 단편화가 거의 없다. 단편화는 주로 UDP에서 생긴다</p>
+
+</div>
+<h2 id="ttl">2. TTL: 누가 정하고 누가 버리나</h2>
+<div class="panel">
+<p class="qa"><span>Q2.</span>TTL 초기값은 누가 세팅하고, 누가 폐기하나?</p>
+<div class="ans"><ul><li><b>초기값</b>: 보내는 쪽 OS. 확인 · 변경은 <code>sysctl net.ipv4.ip_default_ttl</code></li><li><b>감소</b>: 라우터를 하나 지날 때마다 그 라우터가 1씩. 이름은 Time To Live지만 실제로는 <b>홉 수</b>라서 IPv6는 이름을 Hop Limit로 바꿨다</li><li><b>폐기</b>: 줄였더니 0이 된 <b>바로 그 라우터</b>가 버리고 ICMP Time Exceeded를 송신자에게 보낸다</li><li><b>존재 이유</b>: 라우팅 설정 실수로 패킷이 라우터 사이를 무한히 도는 것(루프)을 막기 위해</li></ul></div>
+
+<div class="fig"><svg viewBox="0 0 680 312" role="img" aria-label="송신 OS가 TTL 초기값을 정하고 라우터마다 1씩 줄이며, 0이 된 라우터가 패킷을 버리고 ICMP Time Exceeded를 송신자에게 보낸다"><defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="30" width="110" height="56" rx="6" stroke-width="0.5"/><text class="th" x="95.0" y="48.0" text-anchor="middle" dominant-baseline="central">송신 OS</text><text class="ts" x="95.0" y="68.0" text-anchor="middle" dominant-baseline="central">TTL 64로 시작</text></g><line class="arr" x1="152" y1="58" x2="160" y2="58" marker-end="url(#m2)"/><rect class="box" x="162" y="30" width="110" height="56" rx="6" stroke-width="0.5"/><text class="th" x="217.0" y="48.0" text-anchor="middle" dominant-baseline="central">라우터 1</text><text class="ts" x="217.0" y="68.0" text-anchor="middle" dominant-baseline="central">64 → 63</text><line class="arr" x1="274" y1="58" x2="282" y2="58" marker-end="url(#m2)"/><rect class="box" x="284" y="30" width="110" height="56" rx="6" stroke-width="0.5"/><text class="th" x="339.0" y="48.0" text-anchor="middle" dominant-baseline="central">라우터 2</text><text class="ts" x="339.0" y="68.0" text-anchor="middle" dominant-baseline="central">63 → 62</text><line class="arr" x1="396" y1="58" x2="404" y2="58" marker-end="url(#m2)"/><rect class="box" x="406" y="30" width="110" height="56" rx="6" stroke-width="0.5"/><text class="th" x="461.0" y="48.0" text-anchor="middle" dominant-baseline="central">…</text><text class="ts" x="461.0" y="68.0" text-anchor="middle" dominant-baseline="central">홉마다 -1</text><line class="arr" x1="518" y1="58" x2="526" y2="58" marker-end="url(#m2)"/><g class="c-red"><rect x="528" y="30" width="110" height="56" rx="6" stroke-width="0.5"/><text class="th" x="583.0" y="48.0" text-anchor="middle" dominant-baseline="central">TTL 0이 된 곳</text><text class="ts" x="583.0" y="68.0" text-anchor="middle" dominant-baseline="central">폐기 + ICMP</text></g><path class="arr" d="M583 88 L583 118 L95 118 L95 90" marker-end="url(#m2)"/><text class="ts" x="339" y="134" text-anchor="middle" dominant-baseline="central">ICMP Time Exceeded → 송신자에게 (어디서 죽었는지 알려 줌)</text><rect class="box" x="40" y="158" width="190" height="44" rx="6" stroke-width="0.5"/><text class="th" x="135.0" y="180.0" text-anchor="middle" dominant-baseline="central">Linux 64</text><rect class="box" x="245" y="158" width="190" height="44" rx="6" stroke-width="0.5"/><text class="th" x="340.0" y="180.0" text-anchor="middle" dominant-baseline="central">Windows 128</text><rect class="box" x="450" y="158" width="190" height="44" rx="6" stroke-width="0.5"/><text class="th" x="545.0" y="180.0" text-anchor="middle" dominant-baseline="central">네트워크 장비 255</text><g class="c-teal"><rect x="40" y="226" width="600" height="56" rx="6" stroke-width="0.5"/><text class="th" x="340.0" y="244.0" text-anchor="middle" dominant-baseline="central">traceroute = TTL 1, 2, 3…으로 보내 돌아오는 ICMP로 경로를 그림</text><text class="ts" x="340.0" y="264.0" text-anchor="middle" dominant-baseline="central">받은 패킷의 TTL이 57이면 "Linux(64)에서 7홉 거쳐 왔겠다"고 추정 가능</text></g></svg></div><p class="figcap">그림 2. traceroute는 TTL이 0이 되면 돌아오는 ICMP를 이용해 경로를 그린다</p>
+
+</div>
+<h2 id="router">3. 라우터의 기능 · 개념 · 한계</h2>
+<div class="panel">
+<p class="qa"><span>Q3.</span>라우터가 뭐지? 패킷 하나를 받으면 무슨 일을 하나?</p>
+<div class="ans"><p><b>서로 다른 IP 네트워크를 연결하고, 목적지 IP를 보고 "다음에 누구에게 넘길지"를 정하는 L3 장비</b>다. 인터페이스마다 다른 네트워크에 속하고, 브로드캐스트 도메인의 경계가 된다.</p><table class="tbl"><tr><th></th><th>스위치 (L2)</th><th>라우터 (L3)</th></tr><tr><td>보는 주소</td><td>MAC</td><td>IP</td></tr><tr><td>범위</td><td>같은 네트워크 안</td><td>네트워크와 네트워크 사이</td></tr><tr><td>판단 근거</td><td>MAC 주소 테이블</td><td>라우팅 테이블</td></tr></table><ul><li><b>제어 평면</b>: 라우팅 테이블 만들기. 직접 연결 · 정적 경로 · 동적 경로(조직 안 OSPF, 통신사 사이 BGP) · 기본 경로 0.0.0.0/0</li><li><b>데이터 평면</b>: 패킷마다 아래 그림의 5단계를 반복. 고성능 라우터는 이 부분을 전용 칩(ASIC)이 처리한다</li><li><b>최장 일치</b>: 10.0.0.0/8 · 10.1.0.0/16 · 10.1.2.0/24가 모두 맞으면 가장 구체적인 /24를 고른다</li><li>NAT · 방화벽 · DHCP · VPN은 라우터에 같이 들어 있는 <b>부가 기능</b>이다. 순수 라우팅은 IP 주소를 바꾸지 않는다</li></ul></div>
+
+<div class="fig"><svg viewBox="0 0 680 350" role="img" aria-label="라우터가 프레임을 받아 MAC 껍데기를 벗기고 TTL을 줄이고 경로를 찾은 뒤 새 MAC 껍데기를 씌워 보내는 5단계">
+<text class="th" x="40" y="44" dominant-baseline="central">① 도착</text>
+<text class="ts" x="40" y="64" dominant-baseline="central">목적지 MAC이 나?</text>
+<g class="c-coral"><rect x="160" y="30" width="150" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="235" y="48" text-anchor="middle" dominant-baseline="central">MAC PC→라우터</text></g>
+<g class="c-teal"><rect x="315" y="30" width="170" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="400" y="48" text-anchor="middle" dominant-baseline="central">IP 8.8.8.8 · TTL 64</text></g>
+<rect class="box" x="490" y="30" width="90" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="535" y="48" text-anchor="middle" dominant-baseline="central">데이터</text>
+<text class="th" x="40" y="108" dominant-baseline="central">② 벗기기</text>
+<text class="ts" x="40" y="128" dominant-baseline="central">MAC 껍데기 버림</text>
+<g class="c-teal"><rect x="315" y="94" width="170" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="400" y="112" text-anchor="middle" dominant-baseline="central">IP 8.8.8.8 · TTL 64</text></g>
+<rect class="box" x="490" y="94" width="90" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="535" y="112" text-anchor="middle" dominant-baseline="central">데이터</text>
+<text class="th" x="40" y="172" dominant-baseline="central">③ TTL -1</text>
+<text class="ts" x="40" y="192" dominant-baseline="central">0이면 폐기+ICMP</text>
+<g class="c-teal"><rect x="315" y="158" width="170" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="400" y="176" text-anchor="middle" dominant-baseline="central">IP 8.8.8.8 · TTL 63</text></g>
+<rect class="box" x="490" y="158" width="90" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="535" y="176" text-anchor="middle" dominant-baseline="central">데이터</text>
+<text class="th" x="40" y="236" dominant-baseline="central">④ 경로 찾기</text>
+<text class="ts" x="40" y="256" dominant-baseline="central">라우팅 테이블</text>
+<rect class="box" x="160" y="222" width="420" height="36" rx="4" stroke-width="0.5"/>
+<text class="ts" x="370" y="240" text-anchor="middle" dominant-baseline="central">8.8.8.8 → 가장 구체적인 경로 → 없으면 기본 경로 → 다음 홉</text>
+<text class="th" x="40" y="300" dominant-baseline="central">⑤ 새 껍데기</text>
+<text class="ts" x="40" y="320" dominant-baseline="central">ARP로 MAC 확인</text>
+<g class="c-coral"><rect x="160" y="286" width="150" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="235" y="304" text-anchor="middle" dominant-baseline="central">MAC 라우터→다음 홉</text></g>
+<g class="c-teal"><rect x="315" y="286" width="170" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="400" y="304" text-anchor="middle" dominant-baseline="central">IP 8.8.8.8 · TTL 63</text></g>
+<rect class="box" x="490" y="286" width="90" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="535" y="304" text-anchor="middle" dominant-baseline="central">데이터</text>
+</svg></div><p class="figcap">그림 3. ①과 ⑤를 비교하면 MAC(주황)은 통째로 바뀌고, IP 주소(초록)는 그대로이며, TTL만 1 줄었다</p>
+
+<p class="qa"><span>Q4.</span>라우터의 한계는?</p>
+<div class="ans"><table class="tbl"><tr><th>한계</th><th>결과</th></tr><tr><td>다음 홉만 안다</td><td>가는 길과 오는 길이 다를 수 있다(비대칭 경로) → 상태 기반 방화벽이 정상 트래픽을 끊는 원인</td></tr><tr><td>최선형 전달</td><td>큐가 차면 그냥 버리고 알리지 않는다. 신뢰성은 양 끝의 TCP 몫(End-to-End 원칙)</td></tr><tr><td>L3까지만 본다</td><td>포트 · 내용으로 판단하는 건 방화벽 · L4/L7 장비의 일</td></tr><tr><td>브로드캐스트를 넘기지 않는다</td><td>DHCP는 서브넷마다 서버를 두거나 DHCP Relay가 필요</td></tr><tr><td>라우팅 정보는 신뢰 기반</td><td>설정 실수는 루프 · 블랙홀, BGP 하이재킹 · 누출 사고</td></tr><tr><td>수렴 시간</td><td>링크 장애 후 새 경로를 계산하는 동안 손실 · 일시 루프</td></tr><tr><td>성능</td><td>pps · 테이블 크기 · 버퍼 한계. 작은 패킷이 많으면 대역폭보다 pps가 먼저 바닥난다</td></tr></table><pre><code>ip route                  # 라우팅 테이블
+ip route get 8.8.8.8      # 이 목적지는 어느 경로 · 인터페이스로 (④의 결과)
+traceroute -n 8.8.8.8     # 홉별 라우터
+sysctl net.ipv4.ip_forward  # 1이면 이 서버가 라우터 역할</code></pre></div>
+
+</div>
+<h2 id="nat">4. 송신지 · 수신지 IP는 공인 IP인가</h2>
+<div class="panel">
+<p class="qa"><span>Q5.</span>송신지 · 수신지 IP는 공인 IP인가? 내부망까지 들어오면 내부망 IP인데?</p>
+<div class="ans"><p><b>IP 헤더에는 그 구간에서 쓰는 IP가 들어간다.</b> 그래서 경계를 넘으면 바뀌고, 바꾸는 주체는 NAT(보통 공유기 · 방화벽)다. 사설 대역 10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16은 인터넷 라우터가 받아 주지 않는다. 공인 IP 하나를 여러 PC가 같이 쓰므로 <b>포트 번호로 구분</b>한다(NAPT).</p></div>
+
+<div class="fig"><svg viewBox="0 0 680 420" role="img" aria-label="내부망 PC의 사설 IP가 공유기의 NAT에서 공인 IP와 포트로 바뀌어 인터넷 서버로 가고, 돌아오는 응답은 NAT 테이블을 보고 원래 주소로 되돌려지는 그림"><defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><polygon points="54.7,95.0 184.6,170.0 184.6,176.0 54.7,101.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:.6"/><polygon points="184.6,170.0 279.9,115.0 279.9,121.0 184.6,176.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:.6"/><polygon points="150.0,40.0 279.9,115.0 184.6,170.0 54.7,95.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><polygon points="374.7,95.0 504.6,170.0 504.6,176.0 374.7,101.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:.6"/><polygon points="504.6,170.0 599.9,115.0 599.9,121.0 504.6,176.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:.6"/><polygon points="470.0,40.0 599.9,115.0 504.6,170.0 374.7,95.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><line x1="176" y1="100" x2="312" y2="96" style="stroke:var(--bus);stroke-width:2"/><line x1="350" y1="96" x2="478" y2="100" style="stroke:var(--bus);stroke-width:2"/><polygon points="149.1,100.5 168.2,111.5 168.2,107.5 149.1,96.5" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:.6"/><polygon points="182.0,103.5 168.2,111.5 168.2,107.5 182.0,99.5" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:.6"/><polygon points="163.0,88.5 182.0,99.5 168.2,107.5 149.1,96.5" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:.6"/><polygon points="154.3,101.5 156.9,103.0 156.9,85.0 154.3,83.5" style="fill:var(--mon);stroke:var(--dev-s);stroke-width:.6"/><polygon points="167.3,97.0 156.9,103.0 156.9,85.0 167.3,79.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:.6"/><polygon points="164.7,77.5 167.3,79.0 156.9,85.0 154.3,83.5" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:.6"/><polygon points="309.7,106.0 332.2,119.0 332.2,109.0 309.7,96.0" style="fill:var(--sw-l);stroke:var(--dev-s);stroke-width:.6"/><polygon points="349.5,109.0 332.2,119.0 332.2,109.0 349.5,99.0" style="fill:var(--sw-r);stroke:var(--dev-s);stroke-width:.6"/><polygon points="327.0,86.0 349.5,99.0 332.2,109.0 309.7,96.0" style="fill:var(--rt-t);stroke:var(--dev-s);stroke-width:.6"/><ellipse cx="329.6" cy="97.5" rx="8" ry="4.5" style="fill:none;stroke:var(--dev-s);stroke-width:.8"/><polygon points="467.4,101.5 483.0,110.5 483.0,80.5 467.4,71.5" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:.6"/><polygon points="498.6,101.5 483.0,110.5 483.0,80.5 498.6,71.5" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:.6"/><polygon points="483.0,62.5 498.6,71.5 483.0,80.5 467.4,71.5" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:.6"/><line x1="470.0" y1="95.0" x2="480.4" y2="101.0" style="stroke:var(--dev-s);stroke-width:.8"/><line x1="470.0" y1="87.0" x2="480.4" y2="93.0" style="stroke:var(--dev-s);stroke-width:.8"/><line x1="470.0" y1="79.0" x2="480.4" y2="85.0" style="stroke:var(--dev-s);stroke-width:.8"/><text class="isolbl" x="165" y="132" text-anchor="middle" dominant-baseline="central">PC 192.168.0.10</text><text class="isolbl" x="487" y="132" text-anchor="middle" dominant-baseline="central">웹서버 203.0.113.5</text><text class="th" x="332" y="62" text-anchor="middle" dominant-baseline="central">공유기 · NAT</text><text class="isolbl2" x="332" y="132" text-anchor="middle" dominant-baseline="central">내부 192.168.0.1</text><text class="isolbl2" x="332" y="148" text-anchor="middle" dominant-baseline="central">외부 198.51.100.7</text><text class="zt" x="167" y="196" text-anchor="middle" dominant-baseline="central">내부망 (사설 IP)</text><text class="zt" x="487" y="196" text-anchor="middle" dominant-baseline="central">인터넷 (공인 IP)</text><text class="th" x="340" y="226" text-anchor="middle" dominant-baseline="central">주소 바꿔 쓰기(NAPT): 공인 IP 하나를 포트 번호로 나눠 씀</text><text class="th" x="40" y="260" text-anchor="start" dominant-baseline="central">① PC → 공유기</text><g class="c-purple"><rect x="190" y="244" width="450" height="32" rx="5" stroke-width="0.5"/><text class="mono" x="415" y="260" text-anchor="middle" dominant-baseline="central">src 192.168.0.10:51000 → dst 203.0.113.5:443</text></g><text class="th" x="40" y="298" text-anchor="start" dominant-baseline="central">② 공유기 → 인터넷</text><g class="c-teal"><rect x="190" y="282" width="450" height="32" rx="5" stroke-width="0.5"/><text class="mono" x="415" y="298" text-anchor="middle" dominant-baseline="central">src 198.51.100.7:62001 → dst 203.0.113.5:443</text></g><text class="th" x="40" y="336" text-anchor="start" dominant-baseline="central">③ 서버 → 공유기</text><g class="c-teal"><rect x="190" y="320" width="450" height="32" rx="5" stroke-width="0.5"/><text class="mono" x="415" y="336" text-anchor="middle" dominant-baseline="central">src 203.0.113.5:443 → dst 198.51.100.7:62001</text></g><text class="th" x="40" y="374" text-anchor="start" dominant-baseline="central">④ 공유기 → PC</text><g class="c-purple"><rect x="190" y="358" width="450" height="32" rx="5" stroke-width="0.5"/><text class="mono" x="415" y="374" text-anchor="middle" dominant-baseline="central">src 203.0.113.5:443 → dst 192.168.0.10:51000</text></g><text class="ts" x="340" y="402" text-anchor="middle" dominant-baseline="central">밖에서 먼저 들어오는 연결은 테이블에 기록이 없어 갈 곳을 모름 → 포트포워딩 = 미리 기록해 두기</text></svg></div><p class="figcap">그림 4. 홈서버를 외부에 열 때 설정한 포트포워딩은 "이 포트로 들어오면 이 내부 IP로"를 NAT 테이블에 미리 넣어 두는 일이다</p>
+
+</div>
+<h2 id="frag">5. IP 단편화: 무엇이고 왜 나쁜가</h2>
+<div class="panel">
+<p class="qa"><span>Q6.</span>IP 단편화가 뭐지? 어떻게 생기고, 그렇게 안 좋은 건가?</p>
+<div class="ans"><p>IP 패킷이 <b>다음 구간의 MTU보다 클 때</b> 여러 IP 패킷으로 나눠 보내는 것이다. 조각마다 IP 헤더가 붙고 Identification(같은 원본 표시) · MF(뒤에 더 있음) · Fragment Offset(8바이트 단위 위치)으로 조립한다. <b>TCP/UDP 헤더(포트)는 첫 조각에만</b> 있다.</p><p>생기는 곳: PPPoE(1492), VPN · 터널(IPsec · GRE · WireGuard · VXLAN), 점보 프레임 구간 → 일반 구간, 큰 UDP 데이터그램.</p><ul><li><b>손실 증폭</b>: 조각 하나만 잃어도 원본 전체를 버린다</li><li><b>방화벽 · NAT</b>: 둘째 조각부터 포트가 없어 규칙 대조 · 매핑이 안 되므로 버리는 장비가 많다</li><li><b>수신 부담</b>: 다 모일 때까지 메모리 · 타이머(Linux 기본 30초) → DoS 공격 대상</li><li><b>보안</b>: 겹치는 조각으로 IDS를 우회하는 공격의 역사</li><li><b>ID 재사용</b>: 16비트라 고속 전송에서 다른 패킷 조각과 잘못 조립될 수 있다</li></ul></div>
+
+<div class="fig"><svg viewBox="0 0 680 430" role="img" aria-label="1400바이트 패킷이 MTU 1000 구간을 만나 라우터에서 세 조각으로 나뉘고 수신 PC에서 조립되며, 조각 하나만 잃어도 전체가 폐기되는 과정">
+<defs><marker id="m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text class="th" x="40" y="58" dominant-baseline="central">① 송신</text>
+<rect class="box" x="140" y="30" width="90" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="185" y="58" text-anchor="middle" dominant-baseline="central">송신 PC</text>
+<g class="c-purple"><rect x="250" y="44" width="270" height="28" rx="4" stroke-width="0.5"/><text class="th" x="385" y="58" text-anchor="middle" dominant-baseline="central">1400B 패킷 1개</text></g>
+<line x1="525" y1="58" x2="545" y2="58" class="arr" marker-end="url(#m5)"/>
+<rect class="box" x="550" y="30" width="90" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="595" y="58" text-anchor="middle" dominant-baseline="central">라우터</text>
+<text class="th" x="40" y="138" dominant-baseline="central">② 판단</text>
+<rect class="box" x="140" y="110" width="90" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="185" y="138" text-anchor="middle" dominant-baseline="central">라우터</text>
+<rect class="box" x="250" y="110" width="390" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="445" y="128" text-anchor="middle" dominant-baseline="central">다음 구간 MTU 1000 &lt; 1400B → 쪼갬</text>
+<text class="ts" x="445" y="148" text-anchor="middle" dominant-baseline="central">DF=1이면 쪼개지 않고 버린 뒤 ICMP로 알림</text>
+<text class="th" x="40" y="218" dominant-baseline="central">③ 전송</text>
+<rect class="box" x="140" y="190" width="90" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="185" y="218" text-anchor="middle" dominant-baseline="central">라우터</text>
+<g class="c-purple"><rect x="250" y="190" width="80" height="56" rx="8" stroke-width="0.5"/><text class="th" x="290" y="208" text-anchor="middle" dominant-baseline="central">조각1</text><text class="ts" x="290" y="228" text-anchor="middle" dominant-baseline="central">포트 있음</text></g>
+<g class="c-purple"><rect x="340" y="190" width="80" height="56" rx="8" stroke-width="0.5"/><text class="th" x="380" y="208" text-anchor="middle" dominant-baseline="central">조각2</text><text class="ts" x="380" y="228" text-anchor="middle" dominant-baseline="central">포트 없음</text></g>
+<g class="c-purple"><rect x="430" y="190" width="80" height="56" rx="8" stroke-width="0.5"/><text class="th" x="470" y="208" text-anchor="middle" dominant-baseline="central">조각3</text><text class="ts" x="470" y="228" text-anchor="middle" dominant-baseline="central">포트 없음</text></g>
+<line x1="515" y1="218" x2="545" y2="218" class="arr" marker-end="url(#m5)"/>
+<rect class="box" x="550" y="190" width="90" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="595" y="218" text-anchor="middle" dominant-baseline="central">수신 PC</text>
+<text class="th" x="40" y="298" dominant-baseline="central">④ 조립</text>
+<rect class="box" x="140" y="270" width="90" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="185" y="298" text-anchor="middle" dominant-baseline="central">수신 PC</text>
+<rect class="box" x="250" y="270" width="390" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="445" y="288" text-anchor="middle" dominant-baseline="central">3조각 모두 도착 → 1400B로 복원</text>
+<text class="ts" x="445" y="308" text-anchor="middle" dominant-baseline="central">조립은 최종 목적지만 함 (라우터는 안 함)</text>
+<text class="th" x="40" y="378" dominant-baseline="central">⑤ 위험</text>
+<g class="c-red"><rect x="140" y="350" width="500" height="56" rx="8" stroke-width="0.5"/><text class="th" x="390" y="368" text-anchor="middle" dominant-baseline="central">조각 하나라도 잃으면 전체 폐기</text><text class="ts" x="390" y="388" text-anchor="middle" dominant-baseline="central">방화벽·NAT는 포트 없는 조각2·3을 버리기도 함</text></g>
+</svg></div><p class="figcap">그림 5. 단편화 자체는 동작한다. 하지만 조각이 많을수록 손실 확률이 커지고, 중간 장비가 조각을 버릴 수 있다</p>
+
+<div class="tail"><b>PMTUD 블랙홀</b> — 방화벽이 ICMP를 전부 막으면 "Fragmentation Needed"가 돌아오지 않아 DF=1인 큰 패킷이 조용히 버려진다. 증상: <b>연결은 되는데 큰 데이터에서 멈춤</b>(SSH는 붙는데 긴 출력에서 멈춤 · 웹페이지 일부만 뜸 · VPN 후 특정 사이트만 안 됨). 해결: ICMP type 3 code 4 허용 · MSS clamping · MTU 낮추기.</div>
+<div class="tail"><b>SIP over UDP</b> — INVITE에 SDP가 길게 붙어 MTU를 넘으면 단편화되고, 중간 장비가 조각을 버리면 특정 조건에서만 통화 연결이 실패한다. RFC 3261은 MTU에 가까우면 TCP로 보내라고 정했다.</div>
+<pre><code>tracepath 8.8.8.8                       # 경로상 PMTU
+ping -M do -s 1472 8.8.8.8              # DF=1, 1500바이트 → 통과
+ping -M do -s 1473 8.8.8.8              # 1바이트 초과 → message too long
+sudo tcpdump -n 'ip[6:2] &amp; 0x3fff != 0'  # 단편화된 패킷만</code></pre>
+</div>
+<h2 id="v6">6. IPv6 주소 형식</h2>
+<div class="panel">
+<p class="qa"><span>Q7.</span>IPv6가 xxx.xxx.xxx.xxx.xxx.xxx 형태인 줄 알았는데?</p>
+<div class="ans"><p>6칸(6바이트 = 48비트)은 <b>MAC 주소 길이</b>다. IPv6는 128비트를 16비트씩 8칸, 16진수, 콜론으로 쓴다. IPv6 주소 뒤쪽 64비트를 예전에는 MAC에서 만들었지만(EUI-64), 기기 추적 문제로 지금은 무작위 값이 기본이다.</p></div>
+
+<div class="fig"><svg viewBox="0 0 680 396" role="img" aria-label="IPv4는 32비트를 10진수 4칸, MAC은 48비트를 16진수 6칸, IPv6는 128비트를 16진수 8칸으로 쓴다"><defs><marker id="m6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="52" text-anchor="start" dominant-baseline="central">IPv4</text><g class="c-purple"><rect x="110" y="30" width="140" height="44" rx="6" stroke-width="0.5"/><text class="th" x="180.0" y="52.0" text-anchor="middle" dominant-baseline="central">32비트</text></g><text class="ts" x="262" y="52" text-anchor="start" dominant-baseline="central">192.168.0.10 · 8비트 × 4칸 · 10진수 · 점</text><text class="th" x="40" y="112" text-anchor="start" dominant-baseline="central">MAC</text><g class="c-gray"><rect x="110" y="90" width="210" height="44" rx="6" stroke-width="0.5"/><text class="th" x="215.0" y="112.0" text-anchor="middle" dominant-baseline="central">48비트</text></g><text class="ts" x="332" y="112" text-anchor="start" dominant-baseline="central">aa:bb:cc:dd:ee:ff · 8비트 × 6칸 · 16진수</text><text class="th" x="40" y="172" text-anchor="start" dominant-baseline="central">IPv6</text><g class="c-teal"><rect x="110" y="150" width="530" height="44" rx="6" stroke-width="0.5"/><text class="th" x="375.0" y="172.0" text-anchor="middle" dominant-baseline="central">128비트</text></g><text class="mono" x="375" y="212" text-anchor="middle" dominant-baseline="central">2001:0db8:0000:0000:0000:ff00:0042:8329 · 16비트 × 8칸 · 16진수 · 콜론</text><g class="c-teal"><rect x="40" y="232" width="600" height="56" rx="6" stroke-width="0.5"/><text class="th" x="340.0" y="250.0" text-anchor="middle" dominant-baseline="central">줄여 쓰기 → 2001:db8::ff00:42:8329</text><text class="ts" x="340.0" y="270.0" text-anchor="middle" dominant-baseline="central">각 칸의 앞자리 0 생략 · 0으로만 된 칸이 이어지면 한 번만 :: 로</text></g><rect class="box" x="40" y="306" width="190" height="56" rx="6" stroke-width="0.5"/><text class="th" x="135.0" y="324.0" text-anchor="middle" dominant-baseline="central">::1</text><text class="ts" x="135.0" y="344.0" text-anchor="middle" dominant-baseline="central">루프백 (= 127.0.0.1)</text><rect class="box" x="245" y="306" width="190" height="56" rx="6" stroke-width="0.5"/><text class="th" x="340.0" y="324.0" text-anchor="middle" dominant-baseline="central">fe80::/10</text><text class="ts" x="340.0" y="344.0" text-anchor="middle" dominant-baseline="central">같은 링크 안 전용 주소</text><rect class="box" x="450" y="306" width="190" height="56" rx="6" stroke-width="0.5"/><text class="th" x="545.0" y="324.0" text-anchor="middle" dominant-baseline="central">NAT가 원칙상 불필요</text><text class="ts" x="545.0" y="344.0" text-anchor="middle" dominant-baseline="central">모든 장비가 공인 주소</text><text class="ts" x="340" y="382" text-anchor="middle" dominant-baseline="central">IPv4 약 43억 개 → 부족 → NAT로 땜질 · IPv6 약 3.4 × 10^38개</text></svg></div><p class="figcap">그림 6. 길이를 같은 비율로 놓으면 IPv6가 왜 사실상 무한한지 보인다</p>
+
+</div>
+<h2 id="change">7. 패킷이 가는 동안 무엇이 바뀌나</h2>
+<div class="panel"><table class="tbl"><tr><th>필드</th><th>바뀌는 시점</th><th>바꾸는 주체</th></tr><tr><td>MAC (출발지 · 목적지)</td><td><b>홉마다</b></td><td>모든 라우터</td></tr><tr><td>TTL</td><td><b>홉마다</b> (-1)</td><td>모든 라우터</td></tr><tr><td>IP (출발지 · 목적지)</td><td><b>NAT 경계에서만</b></td><td>공유기 · 방화벽</td></tr><tr><td>포트</td><td>NAT 경계에서 (NAPT)</td><td>공유기 · 방화벽</td></tr><tr><td>데이터</td><td>바뀌지 않음</td><td>—</td></tr></table><p class="figcap">MAC은 구간용 주소, IP는 끝에서 끝까지의 주소. NAT가 그 원칙을 깬다</p></div>
+<footer><a href="../">← dev-study 목차</a> · <a href="glossary.html">STAGE 2 용어 사전</a> · <a href="pdu-protocols.html">데이터 단위 · MTU · MSS</a> · <a href="ipv4-subnet.html">IPv4 주소 체계 · 서브넷</a> · 참고: RFC 791 (IPv4) · RFC 1191 (PMTUD) · RFC 3022 (NAT) · RFC 4291 · 8200 (IPv6) · RFC 3261 (SIP)</footer>
+</main>
+<script src="glossary-link.js"></script>
+</body>
+</html>

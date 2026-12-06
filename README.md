@@ -39,6 +39,10 @@
 - [신호와 잡음: 전압 파동 · 중첩 · 반사 · 잡음 상쇄](https://jungky4132.github.io/dev-study/stage2/signal-noise.html) — 전압 파동, 중첩과 충돌 판정, 반사와 종단 저항, 최소 프레임과 왕복 시간, 차동 신호와 꼬임, 자석과 잡음원
 - [UTP 케이블: 4쌍 · 핀 배치 · 크로스 · 케이블 관리](https://jungky4132.github.io/dev-study/stage2/utp-cable.html) — 4쌍의 유래와 쌍 사용법, 3·6번 한 쌍과 split pair, MDI/MDI-X, 케이블 타이 손상
 - [링크와 장애 구간 좁히기: 링크 업 · LED · tcpdump · 보고 수준](https://jungky4132.github.io/dev-study/stage2/link-troubleshoot.html) — 링크 업 과정과 UP/LOWER_UP, 계층별 확인 순서, LED, tcpdump, TCP 손실 감지, 장애 보고 4단계
+- [MAC 주소: UUID와 다른 점 · 바뀌는 이유 · MAC 기반 라이선스](https://jungky4132.github.io/dev-study/stage2/mac-uuid-license.html) — MAC이 UUID 같은 고정 고유값이 아닌 이유(제조사 배정 방식), ROM 값은 그대로 두고 프레임에 실리는 값을 바꾸는 원리, 유일해야 하는 범위, MAC에 묶은 라이선스가 막는 것과 못 막는 것(서명 → 바인딩)을 그림 3장으로 정리
+- [IP 패킷의 여행: 쪼개기 · TTL · 라우터 · NAT · 단편화 · IPv6](https://jungky4132.github.io/dev-study/stage2/ip-packet-journey.html) — 패킷을 누가 쪼개는지(TCP MSS), TTL을 누가 정하고 버리는지, 라우터가 패킷 하나를 처리하는 5단계와 한계, 사설 IP가 NAT에서 바뀌는 과정, IP 단편화가 나쁜 이유와 PMTUD 블랙홀, IPv6 주소 모양을 그림 6장으로 정리
+- [브로드캐스트와 ARP 꼬리 질문: 충돌 · 테이블 갱신 · 위치 · 원격 확인](https://jungky4132.github.io/dev-study/stage2/arp-broadcast-qa.html) — 브로드캐스트와 유니캐스트의 공통점 · 차이점, ARP가 브로드캐스트인데 충돌하지 않는 이유와 진짜 위험, ARP 테이블이 추가 · 갱신되는 시점(상태 변화)과 저장 위치(커널 메모리), 원격지 ARP를 확인할 수 있는지를 그림 5장으로 정리
+- [IPv4 주소 체계: 클래스 · 사설 IP · 특수 주소 · 서브넷 마스크 · CIDR](https://jungky4132.github.io/dev-study/stage2/ipv4-subnet.html) — 클래스가 첫 비트 0 · 10 · 110으로 나뉜 이유, 사설 IP와 0.0.0.0 · 1.1.1.1, A 클래스 보유 기관과 8.8.8.8 · Level 3, 서브넷 마스크가 필요한 이유와 /24의 의미, 클래스리스(CIDR), 마스크가 틀렸을 때 ARP에서 생기는 일을 그림 10장으로 정리
 - [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 51개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
