@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237A5230'/%3E%3Cpath d='M7 12 L8.5 4.5 L13 9 Z M25 12 L23.5 4.5 L19 9 Z' fill='%23F3E6D3'/%3E%3Cellipse cx='16' cy='19' rx='9.5' ry='10' fill='%23F3E6D3'/%3E%3Cellipse cx='16' cy='25' rx='5' ry='3.6' fill='%23DDBF97'/%3E%3Ccircle cx='11.8' cy='15.5' r='4.2' fill='%23fff' stroke='%234A3220' stroke-width='1.2'/%3E%3Ccircle cx='20.2' cy='15.5' r='4.2' fill='%23fff' stroke='%234A3220' stroke-width='1.2'/%3E%3Ccircle cx='12.4' cy='15.9' r='2' fill='%232B1D12'/%3E%3Ccircle cx='20.8' cy='15.9' r='2' fill='%232B1D12'/%3E%3Cpath d='M14.6 19.2 L17.4 19.2 L16 21.8 Z' fill='%23EF9F27'/%3E%3C/svg%3E">
+<title>STAGE 2 네트워크 전체 지도</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap">
+<style>
+:root{--bg:#FAFAF8;--fg:#1F1E1B;--muted:#5F5E5A;--line:#73726c;--b:#B4B2A9;--card:#FFFFFF;--border:#D9D7CF;
+--pu-f:#EEEDFE;--pu-s:#534AB7;--pu-t:#3C3489;--te-f:#E1F5EE;--te-s:#0F6E56;--te-t:#085041;--co-f:#FAECE7;--pk-f:#FBEAF0;--pk-s:#993556;--pk-t:#72243E;--co-s:#993C1D;--co-t:#712B13;--gr-f:#F1EFE8;--gr-s:#5F5E5A;--gr-t:#444441;--am-f:#FAEEDA;--am-s:#854F0B;--am-t:#633806;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1A18;--fg:#ECEAE3;--muted:#B4B2A9;--line:#9c9a92;--b:#5F5E5A;--card:#242422;--border:#3A3936;
+--pu-f:#3C3489;--pu-s:#AFA9EC;--pu-t:#EEEDFE;--te-f:#085041;--te-s:#5DCAA5;--te-t:#E1F5EE;--co-f:#712B13;--pk-f:#72243E;--pk-s:#ED93B1;--pk-t:#FBEAF0;--co-s:#F0997B;--co-t:#FAECE7;--gr-f:#444441;--gr-s:#B4B2A9;--gr-t:#F1EFE8;--am-f:#633806;--am-s:#EF9F27;--am-t:#FAEEDA;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:24px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:2px solid var(--pu-s);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;margin-left:6px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--border);padding:0;border:none}
+.dot.on{background:var(--fg)}
+#stitle{font-size:17px;font-weight:500;margin-top:12px}
+#sdesc{font-size:15px;color:var(--muted);min-height:96px}
+.ptitle{font-size:17px;font-weight:500;margin:0 0 6px}
+.sum{margin:0;padding-left:20px;font-size:15px}.sum li{margin:3px 0}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
+.t{font-size:14px;fill:var(--fg)}.ts{font-size:12px;fill:var(--muted)}.th{font-size:14px;font-weight:500;fill:var(--fg)}
+.arr{stroke:var(--line);stroke-width:1.5;fill:none}
+.c-purple>rect,rect.c-purple{fill:var(--pu-f);stroke:var(--pu-s)}.c-purple>.th{fill:var(--pu-t)}.c-purple>.ts{fill:var(--pu-s)}
+.c-teal>rect,rect.c-teal{fill:var(--te-f);stroke:var(--te-s)}.c-teal>.th{fill:var(--te-t)}.c-teal>.ts{fill:var(--te-s)}
+.c-coral>rect,rect.c-coral{fill:var(--co-f);stroke:var(--co-s)}.c-coral>.th{fill:var(--co-t)}.c-coral>.ts{fill:var(--co-s)}
+.c-pink>rect{fill:var(--pk-f);stroke:var(--pk-s)}.c-pink>.th{fill:var(--pk-t)}.c-pink>.ts{fill:var(--pk-s)}
+.c-gray>rect,rect.c-gray{fill:var(--gr-f);stroke:var(--gr-s)}.c-gray>.th{fill:var(--gr-t)}.c-gray>.ts{fill:var(--gr-s)}
+.c-amber>rect,rect.c-amber{fill:var(--am-f);stroke:var(--am-s)}.c-amber>.th{fill:var(--am-t)}.c-amber>.ts{fill:var(--am-s)}
+.el{transition:opacity .3s}.dim .el{opacity:.13}.dim .el.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.el{transition:none}}
+footer{font-size:13px;color:var(--muted);margin-top:24px} a{color:var(--pu-s)}
+.qa{margin:0 0 6px;font-size:16px;font-weight:500}
+.qa span{color:var(--pu-s);margin-right:6px}
+.ans{font-size:15px;margin:0}
+.ans p{margin:6px 0}
+.ans ul{margin:6px 0;padding-left:20px}.ans li{margin:3px 0}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;overflow-x:auto;margin:8px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.figcap{font-size:13px;color:var(--muted);margin:8px 0 0}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.terms a{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--fg)}
+.terms a:hover{border-color:var(--pu-s);color:var(--pu-s)}
+
+.c-blue>rect,rect.c-blue{fill:var(--pu-f);stroke:var(--pu-s)}.c-blue>.th{fill:var(--pu-t)}.c-blue>.ts{fill:var(--pu-s)}
+.c-teal>circle{fill:var(--te-f);stroke:var(--te-s)}.c-gray>circle{fill:var(--gr-f);stroke:var(--gr-s)}.c-amber>circle{fill:var(--am-f);stroke:var(--am-s)}.c-coral>circle{fill:var(--co-f);stroke:var(--co-s)}.c-blue>circle,.c-purple>circle{fill:var(--pu-f);stroke:var(--pu-s)}
+.c-teal>.th{fill:var(--te-t)}.c-gray>.th{fill:var(--gr-t)}.c-amber>.th{fill:var(--am-t)}.c-coral>.th{fill:var(--co-t)}
+.fig{margin:6px 0 4px}.fig svg{width:100%;height:auto;display:block}
+.lbl{font-size:12px;fill:var(--muted)}
+.dash{stroke-dasharray:5 4}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--fg)}
+.toc a:hover{border-color:var(--pu-s);color:var(--pu-s)}
+h2{font-size:19px;font-weight:500;margin:28px 0 10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.tbl th,.tbl td{border-top:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{font-weight:500;color:var(--muted);font-size:13px}
+.hist{border-left:3px solid var(--am-s);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.hist b{color:var(--am-t)}
+.warn{background:var(--am-f);color:var(--am-t);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.tail{border-left:3px solid var(--pu-s);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.tail b{color:var(--pu-t)}
+
+:root{--zone:#EEF1DF;--zone-s:#8E9A6B;--zone-e:#D9DEC2;--zone-e2:#CDD3B3;--sv-t:#E9EAEC;--sv-l:#C9CCD1;--sv-r:#A9AEB6;--dev-s:#5C6168;
+--sv-tl:#BFE3D6;--sv-tr:#8FC9B5;--sv-al:#F1D9AE;--sv-ar:#DDBB82;--fw-t:#E9A08C;--fw-l:#C9553A;--fw-r:#A9442D;--fw-s:#7C2E1C;--flame:#F2A93B;
+--rt-t:#B7BCC4;--rt-s:#8C939C;--sw-t:#E4E7EA;--sw-l:#C4C9CF;--sw-r:#A5ACB4;--sw-a:#5C6168;--mon:#7DA7D9;--db-t:#C9D9EE;--db-s:#9DB5D6;
+--cloud:#F4F5F6;--person:#6FA8DC;--person-h:#F2C7A5;--bus:#7A7F87;--wan:#FBF4E6;--man:#EFEEFB}
+@media (prefers-color-scheme:dark){:root{--zone:#2B3022;--zone-s:#7E8A5E;--zone-e:#22261B;--zone-e2:#1C2016;--sv-t:#5A5E64;--sv-l:#44484E;--sv-r:#35393E;--dev-s:#9AA0A8;
+--sv-tl:#2E5E50;--sv-tr:#22483D;--sv-al:#6B5326;--sv-ar:#54401C;--fw-t:#A9553F;--fw-l:#8A3A26;--fw-r:#6E2E1E;--fw-s:#E39A86;--rt-t:#6A7078;--rt-s:#50555C;
+--sw-t:#55595F;--sw-l:#45494E;--sw-r:#383B40;--sw-a:#D6D9DD;--mon:#3E6A9E;--db-t:#3C5070;--db-s:#2E3E58;--cloud:#2A2B2D;--person:#3E78AE;--person-h:#C9A07F;--bus:#9AA0A8;--wan:#2E2818;--man:#26253A}}
+.zt{font-size:13px;font-weight:500;fill:var(--zone-s)}
+.dl{font-size:11.5px;fill:var(--fg)}
+.cap2{font-size:12px;fill:var(--muted)}
+
+.read{margin:6px 0 0;padding-left:18px}.read li{margin:2px 0}
+.figcap b{color:var(--fg);font-weight:500}
+.fig a:hover rect{stroke-width:1.5}
+.c-purple>circle{fill:var(--pu-f);stroke:var(--pu-s)}
+.leader{stroke:var(--line);stroke-width:.6;stroke-dasharray:3 3;fill:none}
+.chk{list-style:none;padding:0;margin:6px 0}.chk li{margin:4px 0;font-size:15px}
+.chk .fx{color:var(--co-s);font-weight:500;margin-right:6px}.chk .ok{color:var(--te-s);font-weight:500;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>STAGE 2 네트워크 전체 지도</h1>
+<p class="sub">네트워크 설계가 역사적 이슈에 따라 어떻게 진화했고 그 설계에서 어떤 개념이 나왔는지, 지금까지 정리한 17편이 어디에 놓이고 어디가 비었는지, 사실관계 검토 결과를 그림 9장으로 정리 · STAGE 2 네트워크 · 2026-12-07</p>
+<ul class="toc"><li><a href="#evo">설계 진화</a></li><li><a href="#layer">페이지 지도 · 관문</a></li><li><a href="#overlap">겹침 · 읽는 순서</a></li><li><a href="#fact">사실관계 검토</a></li></ul>
+<div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>네트워크 설계는 "누가 책임지나"가 옮겨 간 역사다: 망(전화 · ARPANET) → 끝단(TCP/IP) → 다시 중간 장비(NAT · 방화벽)</li><li>개념은 설계 결정에서 나온다. TTL · ICMP · UDP · 포트는 "중간은 단순"에서, DNS · 서브넷 · 계층 라우팅은 "나누어 맡기기"에서, NAT · DHCP는 "주소 고갈 덧대기"에서</li><li>정리본 17편 중 L1이 가장 두껍고, 관문이 묻는 L4~L7(TCP 연결 · DNS · HTTP/TLS · 프록시)이 비어 있다</li><li>사실관계 검토로 9곳을 고쳤다(망분리 시한 · Ethernet II 연도 · "IP 헤더 그대로" 표현 등)</li></ul></div>
+<h2 id="evo">1. 네트워크 설계는 어떻게 진화했나</h2>
+<div class="panel"><p class="qa"><span>Q.</span>네트워크의 전체 설계는 어떤 이슈 때문에 어떻게 바뀌었고, 그 설계에서 어떤 개념이 나왔나?</p><div class="fig"><svg viewBox="0 0 680 235" role="img" aria-label="네트워크 설계 진화 개요: 책임의 위치가 망에서 끝단으로, 다시 중간 장비로 옮겨 온 흐름"><defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="35" y="50" width="110" height="80" rx="8" stroke-width="0.5"/><text class="th" x="90" y="71" text-anchor="middle" dominant-baseline="central">회선 교환</text><text class="ts" x="90" y="90" text-anchor="middle" dominant-baseline="central">1960년대 이전</text><text class="ts" x="90" y="109" text-anchor="middle" dominant-baseline="central">망이 선을 독점</text></g>
+<g class="c-purple"><rect x="160" y="50" width="110" height="80" rx="8" stroke-width="0.5"/><text class="th" x="215" y="71" text-anchor="middle" dominant-baseline="central">패킷 교환</text><text class="ts" x="215" y="90" text-anchor="middle" dominant-baseline="central">1969 ARPANET</text><text class="ts" x="215" y="109" text-anchor="middle" dominant-baseline="central">망이 책임짐</text></g>
+<line class="arr" x1="147" y1="90" x2="157" y2="90" marker-end="url(#m1)"/>
+<g class="c-teal"><rect x="285" y="50" width="110" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="71" text-anchor="middle" dominant-baseline="central">인터넷워킹</text><text class="ts" x="340" y="90" text-anchor="middle" dominant-baseline="central">1974~1983</text><text class="ts" x="340" y="109" text-anchor="middle" dominant-baseline="central">끝단이 책임짐</text></g>
+<line class="arr" x1="272" y1="90" x2="282" y2="90" marker-end="url(#m1)"/>
+<g class="c-teal"><rect x="410" y="50" width="110" height="80" rx="8" stroke-width="0.5"/><text class="th" x="465" y="71" text-anchor="middle" dominant-baseline="central">규모 확장</text><text class="ts" x="465" y="90" text-anchor="middle" dominant-baseline="central">1982~1989</text><text class="ts" x="465" y="109" text-anchor="middle" dominant-baseline="central">위임 · 계층화</text></g>
+<line class="arr" x1="397" y1="90" x2="407" y2="90" marker-end="url(#m1)"/>
+<g class="c-purple"><rect x="535" y="50" width="110" height="80" rx="8" stroke-width="0.5"/><text class="th" x="590" y="71" text-anchor="middle" dominant-baseline="central">고갈 대응</text><text class="ts" x="590" y="90" text-anchor="middle" dominant-baseline="central">1993~현재</text><text class="ts" x="590" y="109" text-anchor="middle" dominant-baseline="central">중간 장비 재개입</text></g>
+<line class="arr" x1="522" y1="90" x2="532" y2="90" marker-end="url(#m1)"/>
+<line class="arr" x1="35" y1="152" x2="642" y2="152" marker-end="url(#m1)"/>
+<text class="ts" x="642" y="170" text-anchor="end" dominant-baseline="central">시간</text>
+<text class="ts" x="340" y="188" text-anchor="middle" dominant-baseline="central">책임의 위치: 망 → 끝단(호스트) → 다시 중간 장비(NAT · 방화벽 · CGNAT)</text>
+<rect x="160" y="209" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="182" y="216" dominant-baseline="central">중간(망 · 장비)이 개입</text>
+<rect x="360" y="209" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="382" y="216" dominant-baseline="central">끝단이 책임</text></svg></div>
+<div class="figcap"><b>그림 1.</b> 책임을 누가 지느냐가 옮겨 간 역사.<ul class="read"><li>보라 = 중간(망 · 장비)이 개입한 설계 · 청록 = 끝단이 책임진 설계</li><li>1970년대 원칙 "중간은 단순, 책임은 끝단"이 인터넷의 뼈대 · 고갈 이후 NAT · 방화벽이 다시 중간에 개입</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 520" role="img" aria-label="네트워크 설계 진화 1부: 기초 설계 1960년대~1981"><defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="130" y="24" text-anchor="middle" dominant-baseline="central">역사적 이슈</text>
+<text class="th" x="340" y="24" text-anchor="middle" dominant-baseline="central">설계 결정</text>
+<text class="th" x="550" y="24" text-anchor="middle" dominant-baseline="central">도출된 개념</text>
+<text class="ts" x="40" y="52" dominant-baseline="central" style="fill:var(--am-s)">1960년대 · 전화망의 시대</text>
+<g class="c-gray"><rect x="40" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="85" text-anchor="middle" dominant-baseline="central">전화망의 한계</text><text class="ts" x="130" y="104" text-anchor="middle" dominant-baseline="central">중앙 교환기가 죽으면 끝</text><text class="ts" x="130" y="123" text-anchor="middle" dominant-baseline="central">쉬는 시간에도 선 독점</text></g>
+<g class="c-purple"><rect x="250" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="85" text-anchor="middle" dominant-baseline="central">패킷 교환 · 분산형</text><text class="ts" x="340" y="104" text-anchor="middle" dominant-baseline="central">잘게 쪼개 각자 길 찾기</text><text class="ts" x="340" y="123" text-anchor="middle" dominant-baseline="central">Baran · Davies</text></g>
+<g class="c-teal"><rect x="460" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="85" text-anchor="middle" dominant-baseline="central">패킷 · 저장 후 전달</text><text class="ts" x="550" y="104" text-anchor="middle" dominant-baseline="central">홉 · 분산 라우팅</text><text class="ts" x="550" y="123" text-anchor="middle" dominant-baseline="central">통계적 다중화</text></g>
+<line class="arr" x1="222" y1="104" x2="246" y2="104" marker-end="url(#m2)"/>
+<line class="arr" x1="432" y1="104" x2="456" y2="104" marker-end="url(#m2)"/>
+<text class="ts" x="40" y="168" dominant-baseline="central" style="fill:var(--am-s)">1969 · ARPANET</text>
+<g class="c-gray"><rect x="40" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="201" text-anchor="middle" dominant-baseline="central">비싼 컴퓨터 공유</text><text class="ts" x="130" y="220" text-anchor="middle" dominant-baseline="central">기관마다 기종이 제각각</text><text class="ts" x="130" y="239" text-anchor="middle" dominant-baseline="central">중복 구매 비용 부담</text></g>
+<g class="c-purple"><rect x="250" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="201" text-anchor="middle" dominant-baseline="central">신뢰형 서브넷 (IMP)</text><text class="ts" x="340" y="220" text-anchor="middle" dominant-baseline="central">호스트와 중계 장비 분리</text><text class="ts" x="340" y="239" text-anchor="middle" dominant-baseline="central">망이 재전송까지 책임</text></g>
+<g class="c-teal"><rect x="460" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="201" text-anchor="middle" dominant-baseline="central">호스트 · IMP</text><text class="ts" x="550" y="220" text-anchor="middle" dominant-baseline="central">IMP = 라우터의 원형</text><text class="ts" x="550" y="239" text-anchor="middle" dominant-baseline="central">거리 벡터 · RFC 문화</text></g>
+<line class="arr" x1="222" y1="220" x2="246" y2="220" marker-end="url(#m2)"/>
+<line class="arr" x1="432" y1="220" x2="456" y2="220" marker-end="url(#m2)"/>
+<text class="ts" x="40" y="284" dominant-baseline="central" style="fill:var(--am-s)">1970년대 · 망이 여러 개로</text>
+<g class="c-gray"><rect x="40" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="317" text-anchor="middle" dominant-baseline="central">서로 다른 망들</text><text class="ts" x="130" y="336" text-anchor="middle" dominant-baseline="central">패킷 라디오 · 위성 · 이더넷</text><text class="ts" x="130" y="355" text-anchor="middle" dominant-baseline="central">규격이 달라 못 붙음</text></g>
+<g class="c-purple"><rect x="250" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="317" text-anchor="middle" dominant-baseline="central">인터넷워킹 (TCP/IP)</text><text class="ts" x="340" y="336" text-anchor="middle" dominant-baseline="central">망 사이에 게이트웨이</text><text class="ts" x="340" y="355" text-anchor="middle" dominant-baseline="central">중간은 단순, 끝단이 책임</text></g>
+<g class="c-teal"><rect x="460" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="317" text-anchor="middle" dominant-baseline="central">IP 주소 · TTL</text><text class="ts" x="550" y="336" text-anchor="middle" dominant-baseline="central">게이트웨이 · best-effort</text><text class="ts" x="550" y="355" text-anchor="middle" dominant-baseline="central">MAC은 구간, IP는 종단</text></g>
+<line class="arr" x1="222" y1="336" x2="246" y2="336" marker-end="url(#m2)"/>
+<line class="arr" x1="432" y1="336" x2="456" y2="336" marker-end="url(#m2)"/>
+<text class="ts" x="40" y="400" dominant-baseline="central" style="fill:var(--am-s)">1978~1981 · 음성 실험의 교훈</text>
+<g class="c-gray"><rect x="40" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="433" text-anchor="middle" dominant-baseline="central">실시간 통신의 요구</text><text class="ts" x="130" y="452" text-anchor="middle" dominant-baseline="central">늦은 재전송은 쓸모없음</text><text class="ts" x="130" y="471" text-anchor="middle" dominant-baseline="central">IP는 말없이 버림</text></g>
+<g class="c-purple"><rect x="250" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="433" text-anchor="middle" dominant-baseline="central">TCP · IP · UDP 분리</text><text class="ts" x="340" y="452" text-anchor="middle" dominant-baseline="central">신뢰성은 골라 쓰게</text><text class="ts" x="340" y="471" text-anchor="middle" dominant-baseline="central">오류 보고 통로 추가</text></g>
+<g class="c-teal"><rect x="460" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="433" text-anchor="middle" dominant-baseline="central">UDP · 포트</text><text class="ts" x="550" y="452" text-anchor="middle" dominant-baseline="central">ICMP (ping · traceroute)</text><text class="ts" x="550" y="471" text-anchor="middle" dominant-baseline="central">프로토콜 번호 6 · 17 · 1</text></g>
+<line class="arr" x1="222" y1="452" x2="246" y2="452" marker-end="url(#m2)"/>
+<line class="arr" x1="432" y1="452" x2="456" y2="452" marker-end="url(#m2)"/></svg></div>
+<div class="figcap"><b>그림 2.</b> 1부 기초 설계(1960년대~1981). 왼쪽 → 오른쪽으로 읽는다: 이슈 → 설계 결정 → 도출된 개념.<ul class="read"><li>핵심은 3행: "중간은 단순, 끝단이 책임" 하나에서 IP 주소 · TTL · best-effort · 게이트웨이가 한꺼번에 나왔다</li><li>4행: 음성은 재전송이 해롭다는 실험 결과가 TCP와 IP를 갈랐고, 그 틈에서 UDP · 포트 · ICMP가 생겼다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 520" role="img" aria-label="네트워크 설계 진화 2부: 규모 확장 1982~1989"><defs><marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="130" y="24" text-anchor="middle" dominant-baseline="central">역사적 이슈</text>
+<text class="th" x="340" y="24" text-anchor="middle" dominant-baseline="central">설계 결정</text>
+<text class="th" x="550" y="24" text-anchor="middle" dominant-baseline="central">도출된 개념</text>
+<text class="ts" x="40" y="52" dominant-baseline="central" style="fill:var(--am-s)">1982~1983 · 호스트 급증</text>
+<g class="c-gray"><rect x="40" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="85" text-anchor="middle" dominant-baseline="central">주소록 파일의 한계</text><text class="ts" x="130" y="104" text-anchor="middle" dominant-baseline="central">HOSTS.TXT 하나로 관리</text><text class="ts" x="130" y="123" text-anchor="middle" dominant-baseline="central">LAN에서 IP→MAC 필요</text></g>
+<g class="c-purple"><rect x="250" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="85" text-anchor="middle" dominant-baseline="central">이름 · 주소 관리 분산</text><text class="ts" x="340" y="104" text-anchor="middle" dominant-baseline="central">DNS: 계층별로 위임</text><text class="ts" x="340" y="123" text-anchor="middle" dominant-baseline="central">ARP: 물어서 알아냄</text></g>
+<g class="c-teal"><rect x="460" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="85" text-anchor="middle" dominant-baseline="central">DNS · 도메인</text><text class="ts" x="550" y="104" text-anchor="middle" dominant-baseline="central">ARP · ARP 캐시</text><text class="ts" x="550" y="123" text-anchor="middle" dominant-baseline="central">/etc/hosts의 유래</text></g>
+<line class="arr" x1="222" y1="104" x2="246" y2="104" marker-end="url(#m3)"/>
+<line class="arr" x1="432" y1="104" x2="456" y2="104" marker-end="url(#m3)"/>
+<text class="ts" x="40" y="168" dominant-baseline="central" style="fill:var(--am-s)">1985 · 기관 내부 망 증가</text>
+<g class="c-gray"><rect x="40" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="201" text-anchor="middle" dominant-baseline="central">클래스 대역이 너무 큼</text><text class="ts" x="130" y="220" text-anchor="middle" dominant-baseline="central">B클래스 하나 = 약 6만 대</text><text class="ts" x="130" y="239" text-anchor="middle" dominant-baseline="central">내부를 나눌 수 없음</text></g>
+<g class="c-purple"><rect x="250" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="201" text-anchor="middle" dominant-baseline="central">서브넷팅 (RFC 950)</text><text class="ts" x="340" y="220" text-anchor="middle" dominant-baseline="central">대역을 잘게 나눔</text><text class="ts" x="340" y="239" text-anchor="middle" dominant-baseline="central">마스크로 경계 표시</text></g>
+<g class="c-teal"><rect x="460" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="201" text-anchor="middle" dominant-baseline="central">서브넷 마스크</text><text class="ts" x="550" y="220" text-anchor="middle" dominant-baseline="central">같은 대역 판단 (AND)</text><text class="ts" x="550" y="239" text-anchor="middle" dominant-baseline="central">기본 게이트웨이 · 기본 경로</text></g>
+<line class="arr" x1="222" y1="220" x2="246" y2="220" marker-end="url(#m3)"/>
+<line class="arr" x1="432" y1="220" x2="456" y2="220" marker-end="url(#m3)"/>
+<text class="ts" x="40" y="284" dominant-baseline="central" style="fill:var(--am-s)">1986~1988 · 혼잡 붕괴</text>
+<g class="c-gray"><rect x="40" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="317" text-anchor="middle" dominant-baseline="central">인터넷 처리량 붕괴</text><text class="ts" x="130" y="336" text-anchor="middle" dominant-baseline="central">처리량이 약 1/1000로</text><text class="ts" x="130" y="355" text-anchor="middle" dominant-baseline="central">모두가 재전송만 반복</text></g>
+<g class="c-purple"><rect x="250" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="317" text-anchor="middle" dominant-baseline="central">TCP 혼잡 제어</text><text class="ts" x="340" y="336" text-anchor="middle" dominant-baseline="central">손실 = 혼잡 신호로 해석</text><text class="ts" x="340" y="355" text-anchor="middle" dominant-baseline="central">보내는 쪽이 스스로 감속</text></g>
+<g class="c-teal"><rect x="460" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="317" text-anchor="middle" dominant-baseline="central">혼잡 윈도우 · 느린 시작</text><text class="ts" x="550" y="336" text-anchor="middle" dominant-baseline="central">패킷 손실의 의미 변화</text><text class="ts" x="550" y="355" text-anchor="middle" dominant-baseline="central">Source Quench 퇴장</text></g>
+<line class="arr" x1="222" y1="336" x2="246" y2="336" marker-end="url(#m3)"/>
+<line class="arr" x1="432" y1="336" x2="456" y2="336" marker-end="url(#m3)"/>
+<text class="ts" x="40" y="400" dominant-baseline="central" style="fill:var(--am-s)">1989 · 망의 망</text>
+<g class="c-gray"><rect x="40" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="433" text-anchor="middle" dominant-baseline="central">라우팅 정보 폭증</text><text class="ts" x="130" y="452" text-anchor="middle" dominant-baseline="central">소문(거리 벡터)은 느림</text><text class="ts" x="130" y="471" text-anchor="middle" dominant-baseline="central">기관마다 정책이 다름</text></g>
+<g class="c-purple"><rect x="250" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="433" text-anchor="middle" dominant-baseline="central">계층형 라우팅</text><text class="ts" x="340" y="452" text-anchor="middle" dominant-baseline="central">기관 내부: 링크 상태</text><text class="ts" x="340" y="471" text-anchor="middle" dominant-baseline="central">기관 사이: 정책 기반</text></g>
+<g class="c-teal"><rect x="460" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="433" text-anchor="middle" dominant-baseline="central">OSPF · 다익스트라</text><text class="ts" x="550" y="452" text-anchor="middle" dominant-baseline="central">BGP · AS 번호</text><text class="ts" x="550" y="471" text-anchor="middle" dominant-baseline="central">내부 · 외부 라우팅 분리</text></g>
+<line class="arr" x1="222" y1="452" x2="246" y2="452" marker-end="url(#m3)"/>
+<line class="arr" x1="432" y1="452" x2="456" y2="452" marker-end="url(#m3)"/></svg></div>
+<div class="figcap"><b>그림 3.</b> 2부 규모 확장(1982~1989).<ul class="read"><li>해법의 공통 패턴 = 한 곳에 모으지 않고 나누어 맡기기</li><li>이름은 DNS로 위임, 대역은 서브넷으로 쪼개기, 라우팅은 계층으로, 혼잡 제어는 각 호스트가 스스로</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 520" role="img" aria-label="네트워크 설계 진화 3부: 고갈과 새 요구 1993~현재"><defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="130" y="24" text-anchor="middle" dominant-baseline="central">역사적 이슈</text>
+<text class="th" x="340" y="24" text-anchor="middle" dominant-baseline="central">설계 결정</text>
+<text class="th" x="550" y="24" text-anchor="middle" dominant-baseline="central">도출된 개념</text>
+<text class="ts" x="40" y="52" dominant-baseline="central" style="fill:var(--am-s)">1993 · 주소 고갈 경고</text>
+<g class="c-gray"><rect x="40" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="85" text-anchor="middle" dominant-baseline="central">클래스 체계의 낭비</text><text class="ts" x="130" y="104" text-anchor="middle" dominant-baseline="central">B클래스 소진 임박</text><text class="ts" x="130" y="123" text-anchor="middle" dominant-baseline="central">라우팅 표 폭증</text></g>
+<g class="c-purple"><rect x="250" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="85" text-anchor="middle" dominant-baseline="central">CIDR</text><text class="ts" x="340" y="104" text-anchor="middle" dominant-baseline="central">클래스 폐지, 길이 자유</text><text class="ts" x="340" y="123" text-anchor="middle" dominant-baseline="central">대역 묶어 한 줄로 요약</text></g>
+<g class="c-teal"><rect x="460" y="64" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="85" text-anchor="middle" dominant-baseline="central">/24 표기 · 최장 일치</text><text class="ts" x="550" y="104" text-anchor="middle" dominant-baseline="central">경로 요약 (aggregation)</text><text class="ts" x="550" y="123" text-anchor="middle" dominant-baseline="central">라우팅 표 축소</text></g>
+<line class="arr" x1="222" y1="104" x2="246" y2="104" marker-end="url(#m4)"/>
+<line class="arr" x1="432" y1="104" x2="456" y2="104" marker-end="url(#m4)"/>
+<text class="ts" x="40" y="168" dominant-baseline="central" style="fill:var(--am-s)">1993~1996 · 집 · 회사마다 여러 대</text>
+<g class="c-gray"><rect x="40" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="201" text-anchor="middle" dominant-baseline="central">공인 IP 부족</text><text class="ts" x="130" y="220" text-anchor="middle" dominant-baseline="central">주소 설정은 수작업</text><text class="ts" x="130" y="239" text-anchor="middle" dominant-baseline="central">기기 수가 계속 증가</text></g>
+<g class="c-purple"><rect x="250" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="201" text-anchor="middle" dominant-baseline="central">사설 IP + NAT</text><text class="ts" x="340" y="220" text-anchor="middle" dominant-baseline="central">공인 IP 하나를 공유</text><text class="ts" x="340" y="239" text-anchor="middle" dominant-baseline="central">DHCP로 자동 임대</text></g>
+<g class="c-teal"><rect x="460" y="180" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="201" text-anchor="middle" dominant-baseline="central">NAPT · 포트포워딩</text><text class="ts" x="550" y="220" text-anchor="middle" dominant-baseline="central">DHCP · DORA · 임대</text><text class="ts" x="550" y="239" text-anchor="middle" dominant-baseline="central">사설 대역 192.168/16</text></g>
+<line class="arr" x1="222" y1="220" x2="246" y2="220" marker-end="url(#m4)"/>
+<line class="arr" x1="432" y1="220" x2="456" y2="220" marker-end="url(#m4)"/>
+<text class="ts" x="40" y="284" dominant-baseline="central" style="fill:var(--am-s)">1988~2000년대 · 공격과 실시간 서비스</text>
+<g class="c-gray"><rect x="40" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="317" text-anchor="middle" dominant-baseline="central">악용과 새 서비스</text><text class="ts" x="130" y="336" text-anchor="middle" dominant-baseline="central">웜 · ICMP 악용</text><text class="ts" x="130" y="355" text-anchor="middle" dominant-baseline="central">전화를 IP로 (VoIP)</text></g>
+<g class="c-purple"><rect x="250" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="317" text-anchor="middle" dominant-baseline="central">방화벽 · DMZ</text><text class="ts" x="340" y="336" text-anchor="middle" dominant-baseline="central">RTP · SIP 표준화</text><text class="ts" x="340" y="355" text-anchor="middle" dominant-baseline="central">NAT 통과 기법 (STUN)</text></g>
+<g class="c-teal"><rect x="460" y="296" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="317" text-anchor="middle" dominant-baseline="central">상태 기반 방화벽</text><text class="ts" x="550" y="336" text-anchor="middle" dominant-baseline="central">지터 · QoS</text><text class="ts" x="550" y="355" text-anchor="middle" dominant-baseline="central">SIP ALG · 한쪽 통화</text></g>
+<line class="arr" x1="222" y1="336" x2="246" y2="336" marker-end="url(#m4)"/>
+<line class="arr" x1="432" y1="336" x2="456" y2="336" marker-end="url(#m4)"/>
+<text class="ts" x="40" y="400" dominant-baseline="central" style="fill:var(--am-s)">2011~현재 · IPv4 소진 이후</text>
+<g class="c-gray"><rect x="40" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="130" y="433" text-anchor="middle" dominant-baseline="central">주소 바닥 · 기기 폭증</text><text class="ts" x="130" y="452" text-anchor="middle" dominant-baseline="central">스마트폰 · IoT 수십억 대</text><text class="ts" x="130" y="471" text-anchor="middle" dominant-baseline="central">중간 장비가 TCP 개선 막음</text></g>
+<g class="c-purple"><rect x="250" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="340" y="433" text-anchor="middle" dominant-baseline="central">IPv6 · CGNAT</text><text class="ts" x="340" y="452" text-anchor="middle" dominant-baseline="central">주소를 128비트로</text><text class="ts" x="340" y="471" text-anchor="middle" dominant-baseline="central">QUIC: UDP 위 신뢰성</text></g>
+<g class="c-teal"><rect x="460" y="412" width="180" height="80" rx="8" stroke-width="0.5"/><text class="th" x="550" y="433" text-anchor="middle" dominant-baseline="central">ICMPv6 이웃 탐색</text><text class="ts" x="550" y="452" text-anchor="middle" dominant-baseline="central">CGNAT (100.64/10)</text><text class="ts" x="550" y="471" text-anchor="middle" dominant-baseline="central">HTTP/3</text></g>
+<line class="arr" x1="222" y1="452" x2="246" y2="452" marker-end="url(#m4)"/>
+<line class="arr" x1="432" y1="452" x2="456" y2="452" marker-end="url(#m4)"/></svg></div>
+<div class="figcap"><b>그림 4.</b> 3부 고갈과 새 요구(1993~현재).<ul class="read"><li>CIDR · NAT · DHCP는 원래 설계에 덧댄 것 · NAT · 방화벽 · CGNAT는 end-to-end 원칙을 어긴 타협</li><li>그 부작용(포트포워딩 · SIP 한쪽 통화 · TCP 개선 정체)을 IPv6 · QUIC가 되돌리려 한다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="오늘 질문한 개념이 어느 설계 결정에서 나왔는지 묶은 지도"><defs><marker id="m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-purple"><rect x="40" y="30" width="140" height="56" rx="8" stroke-width="0.5"/><text class="th" x="110" y="48.5" text-anchor="middle" dominant-baseline="central">패킷 교환</text><text class="ts" x="110" y="67.5" text-anchor="middle" dominant-baseline="central">1960s~1969</text></g>
+<g class="c-gray"><rect x="40" y="110" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="110" y="130" text-anchor="middle" dominant-baseline="central">홉 · 저장 후 전달</text></g>
+<g class="c-gray"><rect x="40" y="162" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="110" y="182" text-anchor="middle" dominant-baseline="central">통계적 다중화</text></g>
+<g class="c-gray"><rect x="40" y="214" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="110" y="234" text-anchor="middle" dominant-baseline="central">분산 라우팅 (IMP)</text></g>
+<line x1="110" y1="88" x2="110" y2="108" stroke="var(--line)" stroke-width="0.8"/>
+<g class="c-teal"><rect x="192" y="30" width="140" height="56" rx="8" stroke-width="0.5"/><text class="th" x="262" y="48.5" text-anchor="middle" dominant-baseline="central">인터넷워킹</text><text class="ts" x="262" y="67.5" text-anchor="middle" dominant-baseline="central">1974~1981</text></g>
+<g class="c-gray"><rect x="192" y="110" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="262" y="130" text-anchor="middle" dominant-baseline="central">IP 주소 · 게이트웨이</text></g>
+<g class="c-gray"><rect x="192" y="162" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="262" y="182" text-anchor="middle" dominant-baseline="central">TTL · ICMP</text></g>
+<g class="c-gray"><rect x="192" y="214" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="262" y="234" text-anchor="middle" dominant-baseline="central">UDP · 포트</text></g>
+<line x1="262" y1="88" x2="262" y2="108" stroke="var(--line)" stroke-width="0.8"/>
+<g class="c-teal"><rect x="344" y="30" width="140" height="56" rx="8" stroke-width="0.5"/><text class="th" x="414" y="48.5" text-anchor="middle" dominant-baseline="central">규모 확장</text><text class="ts" x="414" y="67.5" text-anchor="middle" dominant-baseline="central">1982~1989</text></g>
+<g class="c-gray"><rect x="344" y="110" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="414" y="130" text-anchor="middle" dominant-baseline="central">DNS · ARP</text></g>
+<g class="c-gray"><rect x="344" y="162" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="414" y="182" text-anchor="middle" dominant-baseline="central">서브넷 · 기본 경로</text></g>
+<g class="c-gray"><rect x="344" y="214" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="414" y="234" text-anchor="middle" dominant-baseline="central">라우팅 테이블 계층화</text></g>
+<line x1="414" y1="88" x2="414" y2="108" stroke="var(--line)" stroke-width="0.8"/>
+<g class="c-purple"><rect x="496" y="30" width="140" height="56" rx="8" stroke-width="0.5"/><text class="th" x="566" y="48.5" text-anchor="middle" dominant-baseline="central">고갈 대응</text><text class="ts" x="566" y="67.5" text-anchor="middle" dominant-baseline="central">1993~</text></g>
+<g class="c-gray"><rect x="496" y="110" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="566" y="130" text-anchor="middle" dominant-baseline="central">CIDR · 최장 일치</text></g>
+<g class="c-gray"><rect x="496" y="162" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="566" y="182" text-anchor="middle" dominant-baseline="central">NAT · 포트포워딩</text></g>
+<g class="c-gray"><rect x="496" y="214" width="140" height="40" rx="8" stroke-width="0.5"/><text class="ts" x="566" y="234" text-anchor="middle" dominant-baseline="central">DHCP 임대</text></g>
+<line x1="566" y1="88" x2="566" y2="108" stroke="var(--line)" stroke-width="0.8"/>
+<text class="ts" x="340" y="286" text-anchor="middle" dominant-baseline="central">같은 열의 개념은 같은 설계 결정에서 나왔다 → 결정을 알면 개념이 따라온다</text>
+<rect x="170" y="305" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="192" y="312" dominant-baseline="central">중간이 개입한 설계</text>
+<rect x="360" y="305" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="382" y="312" dominant-baseline="central">끝단이 책임진 설계</text></svg></div>
+<div class="figcap"><b>그림 5.</b> 오늘까지 공부한 개념을 "어느 설계 결정에서 나왔나"로 묶은 지도.<ul class="read"><li>새 개념을 만나면 이 네 열 중 어디에 들어가는지부터 묻는다: 어떤 이슈 · 어떤 결정 · 원칙인가 타협인가</li></ul></div>
+</div>
+<h2 id="layer">2. 지금까지 정리한 페이지 지도</h2>
+<div class="panel"><p class="qa"><span>Q.</span>정리본 17편은 각각 어느 계층을 다루고, 어디가 비어 있나?</p><div class="fig"><svg viewBox="0 0 680 470" role="img" aria-label="STAGE 2 정리 페이지를 계층별로 배치한 지도: 청록은 기존 정리, 보라는 오늘 정리, 주황 점선은 아직 없는 주제"><defs><marker id="m6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="46" dominant-baseline="central">전체 · 모델</text>
+<a href="why-network.html">
+<g class="c-teal"><rect x="150" y="24" width="115" height="44" rx="8" stroke-width="0.5"/><text class="th" x="207.5" y="46" text-anchor="middle" dominant-baseline="central">왜 네트워크</text></g>
+</a>
+<a href="network-basics.html">
+<g class="c-teal"><rect x="275" y="24" width="115" height="44" rx="8" stroke-width="0.5"/><text class="th" x="332.5" y="46" text-anchor="middle" dominant-baseline="central">구조와 분류</text></g>
+</a>
+<a href="osi-tcpip-qa.html">
+<g class="c-teal"><rect x="400" y="24" width="115" height="44" rx="8" stroke-width="0.5"/><text class="th" x="457.5" y="46" text-anchor="middle" dominant-baseline="central">OSI · TCP/IP</text></g>
+</a>
+<a href="pdu-protocols.html">
+<g class="c-teal"><rect x="525" y="24" width="115" height="44" rx="8" stroke-width="0.5"/><text class="th" x="582.5" y="46" text-anchor="middle" dominant-baseline="central">데이터 단위</text></g>
+</a>
+<text class="th" x="40" y="104" dominant-baseline="central">L7 응용</text>
+<a href="packet.html">
+<g class="c-teal"><rect x="150" y="82" width="115" height="44" rx="8" stroke-width="0.5"/><text class="th" x="207.5" y="94.5" text-anchor="middle" dominant-baseline="central">패킷 · 음성</text><text class="ts" x="207.5" y="113.5" text-anchor="middle" dominant-baseline="central">음성 SIP · RTP</text></g>
+</a>
+<rect x="275" y="82" width="115" height="44" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="332.5" y="104" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">DNS</text>
+<rect x="400" y="82" width="115" height="44" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="457.5" y="104" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">HTTP · TLS</text>
+<rect x="525" y="82" width="115" height="44" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="582.5" y="104" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">프록시 · LB</text>
+<line x1="40" y1="75" x2="640" y2="75" stroke="var(--border)" stroke-width="0.5"/>
+<text class="th" x="40" y="162" dominant-baseline="central">L4 전송</text>
+<a href="ip-port-nat-qa.html">
+<g class="c-purple"><rect x="150" y="140" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="152.5" text-anchor="middle" dominant-baseline="central">포트 · UDP · NAT</text><text class="ts" x="228.333" y="171.5" text-anchor="middle" dominant-baseline="central">오늘</text></g>
+</a>
+<a href="traffic-loss.html">
+<g class="c-teal"><rect x="316.667" y="140" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="162" text-anchor="middle" dominant-baseline="central">트래픽 · 손실</text></g>
+</a>
+<rect x="483.333" y="140" width="156.667" height="44" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="561.667" y="162" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">TCP 연결 · 종료</text>
+<line x1="40" y1="133" x2="640" y2="133" stroke="var(--border)" stroke-width="0.5"/>
+<text class="th" x="40" y="220" dominant-baseline="central">L3 네트워크</text>
+<a href="routing-qa.html">
+<g class="c-purple"><rect x="150" y="198" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="210.5" text-anchor="middle" dominant-baseline="central">라우팅 · ICMP</text><text class="ts" x="228.333" y="229.5" text-anchor="middle" dominant-baseline="central">오늘</text></g>
+</a>
+<a href="arp-mac-ip.html">
+<g class="c-teal"><rect x="316.667" y="198" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="220" text-anchor="middle" dominant-baseline="central">ARP · MAC과 IP</text></g>
+</a>
+<rect x="483.333" y="198" width="156.667" height="44" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="561.667" y="220" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">서브넷 계산 /24</text>
+<line x1="40" y1="191" x2="640" y2="191" stroke="var(--border)" stroke-width="0.5"/>
+<text class="th" x="40" y="278" dominant-baseline="central">L2 링크</text>
+<a href="ethernet.html">
+<g class="c-teal"><rect x="150" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="278" text-anchor="middle" dominant-baseline="central">이더넷</text></g>
+</a>
+<a href="devices.html">
+<g class="c-teal"><rect x="316.667" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="278" text-anchor="middle" dominant-baseline="central">장비 · 공유기</text></g>
+</a>
+<a href="link-troubleshoot.html">
+<g class="c-teal"><rect x="483.333" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="561.667" y="278" text-anchor="middle" dominant-baseline="central">링크 장애</text></g>
+</a>
+<line x1="40" y1="249" x2="640" y2="249" stroke="var(--border)" stroke-width="0.5"/>
+<text class="th" x="40" y="336" dominant-baseline="central">L1 물리</text>
+<a href="signal-noise.html">
+<g class="c-teal"><rect x="150" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="336" text-anchor="middle" dominant-baseline="central">신호와 잡음</text></g>
+</a>
+<a href="utp-cable.html">
+<g class="c-teal"><rect x="316.667" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="336" text-anchor="middle" dominant-baseline="central">UTP 케이블</text></g>
+</a>
+<a href="sfp-fiber.html">
+<g class="c-teal"><rect x="483.333" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="561.667" y="336" text-anchor="middle" dominant-baseline="central">광 · SFP</text></g>
+</a>
+<line x1="40" y1="307" x2="640" y2="307" stroke="var(--border)" stroke-width="0.5"/>
+<text class="th" x="40" y="394" dominant-baseline="central">실무 구성</text>
+<a href="architecture.html">
+<g class="c-teal"><rect x="150" y="372" width="490" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="394" text-anchor="middle" dominant-baseline="central">실무 · 금융권</text></g>
+</a>
+<line x1="40" y1="365" x2="640" y2="365" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="150" y="441" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="172" y="448" dominant-baseline="central">기존 정리</text>
+<rect x="270" y="441" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="292" y="448" dominant-baseline="central">오늘 정리</text>
+<rect x="390" y="441" width="14" height="14" rx="3" style="fill:none;stroke:var(--co-s);stroke-dasharray:3 2"/>
+<text class="ts" x="412" y="448" dominant-baseline="central">아직 없음 (관문 전 보강)</text></svg></div>
+<div class="figcap"><b>그림 6.</b> 계층별로 놓은 정리 페이지. 상자를 누르면 해당 페이지로 간다.<ul class="read"><li>L1 물리가 4편(신호 · UTP · 광 · 이더넷 일부)으로 가장 두껍다</li><li>L7 응용(DNS · HTTP · TLS · 프록시)과 L4 TCP 연결, L3 서브넷 계산이 비어 있다 — 관문이 묻는 곳이 정확히 여기다</li></ul></div>
+</div>
+<div class="panel"><p class="qa"><span>Q.</span>관문 질문 12개에 지금 답할 수 있나?</p><div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="STAGE 2 관문 질문 12개의 현재 준비 상태"><defs><marker id="m7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-coral"><rect x="40" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="112" y="45.5" text-anchor="middle" dominant-baseline="central">Q1 URL → 화면</text><text class="ts" x="112" y="64.5" text-anchor="middle" dominant-baseline="central">DNS · TCP · HTTP 필요</text></g>
+<g class="c-teal"><rect x="192" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="264" y="45.5" text-anchor="middle" dominant-baseline="central">Q2 계층 · 캡슐화</text><text class="ts" x="264" y="64.5" text-anchor="middle" dominant-baseline="central">OSI · 패킷 · PDU</text></g>
+<g class="c-amber"><rect x="344" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="416" y="45.5" text-anchor="middle" dominant-baseline="central">Q3 /24 · 게이트웨이</text><text class="ts" x="416" y="64.5" text-anchor="middle" dominant-baseline="central">게이트웨이 ✓ 계산 ✕</text></g>
+<g class="c-teal"><rect x="496" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="568" y="45.5" text-anchor="middle" dominant-baseline="central">Q4 포트포워딩</text><text class="ts" x="568" y="64.5" text-anchor="middle" dominant-baseline="central">오늘 NAT 정리</text></g>
+<g class="c-amber"><rect x="40" y="106" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="112" y="131.5" text-anchor="middle" dominant-baseline="central">Q5 TCP vs UDP</text><text class="ts" x="112" y="150.5" text-anchor="middle" dominant-baseline="central">UDP ✓ 핸드셰이크 ✕</text></g>
+<g class="c-teal"><rect x="192" y="106" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="264" y="131.5" text-anchor="middle" dominant-baseline="central">Q6 0.0.0.0 vs 127</text><text class="ts" x="264" y="150.5" text-anchor="middle" dominant-baseline="central">오늘 포트 정리</text></g>
+<g class="c-coral"><rect x="344" y="106" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="416" y="131.5" text-anchor="middle" dominant-baseline="central">Q7 DNS 동작</text><text class="ts" x="416" y="150.5" text-anchor="middle" dominant-baseline="central">흐름만 언급</text></g>
+<g class="c-coral"><rect x="496" y="106" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="568" y="131.5" text-anchor="middle" dominant-baseline="central">Q8 HTTPS · TLS</text><text class="ts" x="568" y="150.5" text-anchor="middle" dominant-baseline="central">정리 없음</text></g>
+<g class="c-amber"><rect x="40" y="192" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="112" y="217.5" text-anchor="middle" dominant-baseline="central">Q9 프록시 · LB</text><text class="ts" x="112" y="236.5" text-anchor="middle" dominant-baseline="central">장비 표에 일부</text></g>
+<g class="c-teal"><rect x="192" y="192" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="264" y="217.5" text-anchor="middle" dominant-baseline="central">Q10 접속 장애 구분</text><text class="ts" x="264" y="236.5" text-anchor="middle" dominant-baseline="central">에러 표 · 링크 · 포트</text></g>
+<g class="c-amber"><rect x="344" y="192" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="416" y="217.5" text-anchor="middle" dominant-baseline="central">Q11 SIP · RTP</text><text class="ts" x="416" y="236.5" text-anchor="middle" dominant-baseline="central">음성 패킷 · UDP</text></g>
+<g class="c-amber"><rect x="496" y="192" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="568" y="217.5" text-anchor="middle" dominant-baseline="central">Q12 미러링 vs 등록</text><text class="ts" x="568" y="236.5" text-anchor="middle" dominant-baseline="central">미러링 ✓ 등록 ✕</text></g>
+<rect x="40" y="283" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="62" y="290" dominant-baseline="central">답할 수 있음</text>
+<rect x="190" y="283" width="14" height="14" rx="3" style="fill:var(--am-s)"/>
+<text class="ts" x="212" y="290" dominant-baseline="central">일부만 정리됨</text>
+<rect x="350" y="283" width="14" height="14" rx="3" style="fill:var(--co-s)"/>
+<text class="ts" x="372" y="290" dominant-baseline="central">정리 없음</text>
+<text class="ts" x="40" y="316" dominant-baseline="central">✓ 4개 · 일부 5개 · 없음 3개 → 최종 관문 Q1은 DNS · TCP · HTTP를 채워야 답할 수 있다</text></svg></div>
+<div class="figcap"><b>그림 7.</b> 관문 질문별 준비 상태 (2026-12-07 기준).<ul class="read"><li>최종 관문 Q1(URL → 화면)은 DNS(Q7) · TCP 연결(Q5) · HTTP/TLS(Q8)를 다 엮어야 한다</li><li>관문(12/12~13)까지 남은 시간은 L1이 아니라 이 셋에 쓴다</li></ul></div>
+</div>
+<h2 id="overlap">3. 겹치는 내용과 읽는 순서</h2>
+<div class="panel"><p class="qa"><span>Q.</span>같은 내용이 여러 페이지에 흩어져 있지 않나?</p><div class="fig"><svg viewBox="0 0 680 332" role="img" aria-label="여러 페이지에 겹쳐 나오는 주제와 기준 페이지"><defs><marker id="m8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="20" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="42" text-anchor="middle" dominant-baseline="central">회선 · 패킷 교환</text></g>
+<a href="network-basics.html">
+<g class="c-teal"><rect x="190" y="20" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="32.5" text-anchor="middle" dominant-baseline="central">구조와 분류</text><text class="ts" x="245" y="51.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+</a>
+<a href="routing-qa.html">
+<g class="c-gray"><rect x="308" y="20" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="42" text-anchor="middle" dominant-baseline="central">라우팅 · ICMP</text></g>
+</a>
+<line class="arr" x1="172" y1="42" x2="186" y2="42" marker-end="url(#m8)"/>
+<g class="c-gray"><rect x="40" y="76" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="98" text-anchor="middle" dominant-baseline="central">패킷이란</text></g>
+<a href="packet.html">
+<g class="c-teal"><rect x="190" y="76" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="88.5" text-anchor="middle" dominant-baseline="central">패킷 · 음성</text><text class="ts" x="245" y="107.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+</a>
+<a href="traffic-loss.html">
+<g class="c-gray"><rect x="308" y="76" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="88.5" text-anchor="middle" dominant-baseline="central">트래픽 · 손실</text><text class="ts" x="363" y="107.5" text-anchor="middle" dominant-baseline="central">7장</text></g>
+</a>
+<line class="arr" x1="172" y1="98" x2="186" y2="98" marker-end="url(#m8)"/>
+<g class="c-gray"><rect x="40" y="132" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="154" text-anchor="middle" dominant-baseline="central">허브와 충돌</text></g>
+<a href="ethernet.html">
+<g class="c-teal"><rect x="190" y="132" width="106.5" height="44" rx="8" stroke-width="0.5"/><text class="th" x="243.25" y="144.5" text-anchor="middle" dominant-baseline="central">이더넷</text><text class="ts" x="243.25" y="163.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+</a>
+<a href="devices.html">
+<g class="c-gray"><rect x="304.5" y="132" width="106.5" height="44" rx="8" stroke-width="0.5"/><text class="th" x="357.75" y="144.5" text-anchor="middle" dominant-baseline="central">장비 · 공유기</text><text class="ts" x="357.75" y="163.5" text-anchor="middle" dominant-baseline="central">4장</text></g>
+</a>
+<a href="signal-noise.html">
+<g class="c-gray"><rect x="419" y="132" width="106.5" height="44" rx="8" stroke-width="0.5"/><text class="th" x="472.25" y="144.5" text-anchor="middle" dominant-baseline="central">신호와 잡음</text><text class="ts" x="472.25" y="163.5" text-anchor="middle" dominant-baseline="central">2장</text></g>
+</a>
+<a href="utp-cable.html">
+<g class="c-gray"><rect x="533.5" y="132" width="106.5" height="44" rx="8" stroke-width="0.5"/><text class="th" x="586.75" y="144.5" text-anchor="middle" dominant-baseline="central">UTP 케이블</text><text class="ts" x="586.75" y="163.5" text-anchor="middle" dominant-baseline="central">1장</text></g>
+</a>
+<line class="arr" x1="172" y1="154" x2="186" y2="154" marker-end="url(#m8)"/>
+<g class="c-gray"><rect x="40" y="188" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="210" text-anchor="middle" dominant-baseline="central">공유기 안의 기능</text></g>
+<a href="devices.html">
+<g class="c-teal"><rect x="190" y="188" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="200.5" text-anchor="middle" dominant-baseline="central">장비 · 공유기</text><text class="ts" x="245" y="219.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+</a>
+<a href="routing-qa.html">
+<g class="c-gray"><rect x="308" y="188" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="210" text-anchor="middle" dominant-baseline="central">라우팅 · ICMP</text></g>
+</a>
+<line class="arr" x1="172" y1="210" x2="186" y2="210" marker-end="url(#m8)"/>
+<g class="c-gray"><rect x="40" y="244" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="266" text-anchor="middle" dominant-baseline="central">tcpdump</text></g>
+<a href="link-troubleshoot.html">
+<g class="c-teal"><rect x="190" y="244" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="256.5" text-anchor="middle" dominant-baseline="central">링크 장애</text><text class="ts" x="245" y="275.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+</a>
+<a href="packet.html">
+<g class="c-gray"><rect x="308" y="244" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="256.5" text-anchor="middle" dominant-baseline="central">패킷 · 음성</text><text class="ts" x="363" y="275.5" text-anchor="middle" dominant-baseline="central">3장</text></g>
+</a>
+<line class="arr" x1="172" y1="266" x2="186" y2="266" marker-end="url(#m8)"/>
+<text class="ts" x="40" y="314" dominant-baseline="central">청록 = 그 주제의 기준 페이지 · 나머지는 짧게 언급하고 기준 페이지로 연결하면 된다</text></svg></div>
+<div class="figcap"><b>그림 8.</b> 여러 페이지에 겹쳐 나오는 주제 다섯 가지와 기준 페이지.<ul class="read"><li>겹친 내용끼리 서로 모순되는 곳은 없었다(사실관계 검토 기준)</li><li>복습할 때는 청록(기준) 페이지만 읽으면 된다</li></ul></div>
+</div>
+<div class="panel"><p class="qa"><span>Q.</span>처음부터 다시 본다면 어떤 순서가 좋은가?</p><div class="fig"><svg viewBox="0 0 680 356" role="img" aria-label="STAGE 2 추천 읽기 순서: 큰 그림에서 계층별로, 물리 계층은 부록"><defs><marker id="m9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><a href="why-network.html">
+<g class="c-teal"><rect x="40" y="24" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="108" y="49" text-anchor="middle" dominant-baseline="central">1. 왜 네트워크</text></g>
+</a>
+<a href="network-basics.html">
+<g class="c-teal"><rect x="192" y="24" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="260" y="49" text-anchor="middle" dominant-baseline="central">2. 구조와 분류</text></g>
+</a>
+<a href="osi-tcpip-qa.html">
+<g class="c-teal"><rect x="344" y="24" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="412" y="49" text-anchor="middle" dominant-baseline="central">3. OSI · TCP/IP</text></g>
+</a>
+<a href="pdu-protocols.html">
+<g class="c-teal"><rect x="496" y="24" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="564" y="49" text-anchor="middle" dominant-baseline="central">4. 데이터 단위</text></g>
+</a>
+<a href="packet.html">
+<g class="c-teal"><rect x="496" y="108" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="564" y="133" text-anchor="middle" dominant-baseline="central">5. 패킷 · 음성</text></g>
+</a>
+<a href="devices.html">
+<g class="c-teal"><rect x="344" y="108" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="412" y="133" text-anchor="middle" dominant-baseline="central">6. 장비 · 공유기</text></g>
+</a>
+<a href="arp-mac-ip.html">
+<g class="c-teal"><rect x="192" y="108" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="260" y="133" text-anchor="middle" dominant-baseline="central">7. ARP · MAC과 IP</text></g>
+</a>
+<a href="routing-qa.html">
+<g class="c-purple"><rect x="40" y="108" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="108" y="133" text-anchor="middle" dominant-baseline="central">8. 라우팅 · ICMP</text></g>
+</a>
+<a href="ip-port-nat-qa.html">
+<g class="c-purple"><rect x="40" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="108" y="217" text-anchor="middle" dominant-baseline="central">9. 포트 · UDP · NAT</text></g>
+</a>
+<a href="traffic-loss.html">
+<g class="c-teal"><rect x="192" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="260" y="217" text-anchor="middle" dominant-baseline="central">10. 트래픽 · 손실</text></g>
+</a>
+<a href="architecture.html">
+<g class="c-teal"><rect x="344" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="412" y="217" text-anchor="middle" dominant-baseline="central">11. 실무 · 금융권</text></g>
+</a>
+<line class="arr" x1="178" y1="49" x2="190" y2="49" marker-end="url(#m9)"/>
+<line class="arr" x1="330" y1="49" x2="342" y2="49" marker-end="url(#m9)"/>
+<line class="arr" x1="482" y1="49" x2="494" y2="49" marker-end="url(#m9)"/>
+<line class="arr" x1="564" y1="76" x2="564" y2="106" marker-end="url(#m9)"/>
+<line class="arr" x1="494" y1="133" x2="482" y2="133" marker-end="url(#m9)"/>
+<line class="arr" x1="342" y1="133" x2="330" y2="133" marker-end="url(#m9)"/>
+<line class="arr" x1="190" y1="133" x2="178" y2="133" marker-end="url(#m9)"/>
+<line class="arr" x1="108" y1="160" x2="108" y2="190" marker-end="url(#m9)"/>
+<line class="arr" x1="178" y1="217" x2="190" y2="217" marker-end="url(#m9)"/>
+<line class="arr" x1="330" y1="217" x2="342" y2="217" marker-end="url(#m9)"/>
+<rect x="496" y="192" width="136" height="50" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="564" y="208" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">12. TCP · DNS</text><text class="ts" x="564" y="227" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">HTTP · TLS 보강</text>
+<line class="arr" x1="482" y1="217" x2="494" y2="217" style="stroke-dasharray:4 3" marker-end="url(#m9)"/>
+<text class="ts" x="40" y="290" dominant-baseline="central" style="fill:var(--am-s)">부록 · 물리 계층 (장애 현장에서 필요할 때)</text>
+<a href="ethernet.html">
+<g class="c-gray"><rect x="40" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="96.5" y="324" text-anchor="middle" dominant-baseline="central">이더넷</text></g>
+</a>
+<a href="link-troubleshoot.html">
+<g class="c-gray"><rect x="161" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="217.5" y="324" text-anchor="middle" dominant-baseline="central">링크 장애</text></g>
+</a>
+<a href="signal-noise.html">
+<g class="c-gray"><rect x="282" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="338.5" y="324" text-anchor="middle" dominant-baseline="central">신호와 잡음</text></g>
+</a>
+<a href="utp-cable.html">
+<g class="c-gray"><rect x="403" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="459.5" y="324" text-anchor="middle" dominant-baseline="central">UTP 케이블</text></g>
+</a>
+<a href="sfp-fiber.html">
+<g class="c-gray"><rect x="524" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="580.5" y="324" text-anchor="middle" dominant-baseline="central">광 · SFP</text></g>
+</a></svg></div>
+<div class="figcap"><b>그림 9.</b> 추천 읽기 순서. 큰 그림 → 계층 위에서 아래로가 아니라, 패킷이 실제로 지나가는 순서에 가깝게 놓았다.<ul class="read"><li>물리 계층 5편은 부록: 현장 장애(링크 · 광 · 케이블)를 만났을 때 찾아보면 된다</li><li>12번은 아직 없는 페이지 — 관문 전에 채울 곳</li></ul></div>
+</div>
+<h2 id="fact">4. 사실관계 검토 결과 (2026-12-07)</h2>
+<div class="panel"><p class="qa"><span>Q.</span>정리본에 틀린 내용은 없나?</p><div class="ans"><p>15편의 본문 · 그림 속 글자 · 용어 사전 51개를 읽고, 연도 · 수치 · 표준 번호 · 인물을 대조했다. 국내 정책 연도는 금융위원회 보도자료로 확인했다. 아래 9곳을 고쳐 각 페이지에 반영했다.</p><ul class="chk"><li><span class="fx">수정</span><b>architecture · 용어 사전</b> — 망분리 의무화 시한: 전산센터 2014년 말, 본점 · 영업점은 은행 2015년 말 · 그 외 2016년 말(단계적). 기존 "2014년 말까지 금융회사 전산망 분리"는 범위가 넓었음</li><li><span class="fx">수정</span><b>architecture</b> — 2022년 망분리 완화: 2022년 11월 의결 · 2023년 1월 시행, "고유식별정보 · 개인신용정보를 다루지 않는" 연구 · 개발 환경이라는 조건 추가</li><li><span class="fx">수정</span><b>ethernet</b> — Ethernet II는 1980년 DIX 1.0이 아니라 1982년 DIX 2.0의 프레임 형식 (본문 · 그림 · 요약)</li><li><span class="fx">수정</span><b>ethernet</b> — 1000BASE-LX 거리: 표준 5km, 시중 모듈 대부분 10km로 둘 다 표기</li><li><span class="fx">수정</span><b>packet · pdu-protocols · 용어 사전</b> — "IP 헤더는 끝까지 그대로" → 끝까지 그대로인 것은 주소. TTL은 홉마다 1 감소, 헤더 체크섬은 다시 계산</li><li><span class="fx">수정</span><b>osi-tcpip-qa</b> — GOSIP: "1980년대 중반 의무화" → 1988년 발표 · 1990년 의무 적용</li><li><span class="fx">수정</span><b>traffic-loss</b> — TCP 손실 시 감속: 절반은 Reno 기준, 리눅스 기본 CUBIC은 30%</li><li><span class="fx">수정</span><b>ethernet 요약</b> — 충돌 소멸 시기: 전이중 표준화(1997)를 고려해 "1990" → "1990년대"</li></ul><p>확인했는데 맞았던 것 중 짚어 둘 것:</p><ul class="chk"><li><span class="ok">확인</span>2026년 1월 SaaS 망분리 예외 시행세칙 (금융위원회 보도 2026-01-19) — 맞음</li><li><span class="ok">확인</span>배런 연도: network-basics 1964 · pdu-protocols 1962 — 1962년 RAND 보고서와 1964년 연작이 각각 있어 둘 다 맞음</li><li><span class="ok">확인</span>계산 재확인: 마티스 공식 처리량 5개 값, BDP 2.5MB, G.711 218B × 50 = 87kbps, 대기 지연 1/(1−ρ), 최단 경로 A–B–D–E = 7, 100대 완전 연결 4,950가닥 — 모두 맞음</li><li><span class="ok">확인</span>연도 · 표준 번호 재확인: OSI 7498(1983 승인 · 1984 발행), 802.3(1983) · u(1995) · z/ab(1998~99) · ae(2002), RFC 768 · 791 · 792 · 793 · 826 · 1067 · 1122, 얼랑 1909, 혼잡 붕괴 1986(32kbps → 40bps), 3·20 사이버테러(2013) 등 — 맞음</li></ul></div>
+</div>
+<div class="panel"><p class="ptitle">핵심 정리</p><ul class="sum"><li>설계 진화 3부 그림 = 이슈 → 결정 → 개념. 새 개념은 이 세 칸 중 어디인지부터 묻는다</li><li>관문 전 우선순위: TCP 연결 · 종료 → DNS → HTTP/HTTPS · TLS → 프록시 · LB → 서브넷 계산</li><li>복습은 기준 페이지(청록)만, 물리 계층은 장애를 만났을 때</li></ul></div>
+<footer><a href="../">← dev-study 목차</a> · <a href="network-map.html">STAGE 2 전체 지도</a> · <a href="glossary.html">STAGE 2 용어 사전</a> · 참고: RFC 791 · 792 · 768 · 1122 · 950 · 1519 (CIDR) · 1631 · 1918 · 2663 · 6598 · 9000 · Jacobson (SIGCOMM 1988) · 금융위원회 보도자료 (2013-07-11, 2022-11-23, 2026-01-19) · 배경지식은 별도 자료로 보충해 직접 정리</footer>
+</main>
+<script src="glossary-link.js"></script>
+</body>
+</html>

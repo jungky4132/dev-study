@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237A5230'/%3E%3Cpath d='M7 12 L8.5 4.5 L13 9 Z M25 12 L23.5 4.5 L19 9 Z' fill='%23F3E6D3'/%3E%3Cellipse cx='16' cy='19' rx='9.5' ry='10' fill='%23F3E6D3'/%3E%3Cellipse cx='16' cy='25' rx='5' ry='3.6' fill='%23DDBF97'/%3E%3Ccircle cx='11.8' cy='15.5' r='4.2' fill='%23fff' stroke='%234A3220' stroke-width='1.2'/%3E%3Ccircle cx='20.2' cy='15.5' r='4.2' fill='%23fff' stroke='%234A3220' stroke-width='1.2'/%3E%3Ccircle cx='12.4' cy='15.9' r='2' fill='%232B1D12'/%3E%3Ccircle cx='20.8' cy='15.9' r='2' fill='%232B1D12'/%3E%3Cpath d='M14.6 19.2 L17.4 19.2 L16 21.8 Z' fill='%23EF9F27'/%3E%3C/svg%3E">
+<title>IP · UDP · 포트 · NAT 질문 정리</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap">
+<style>
+:root{--bg:#FAFAF8;--fg:#1F1E1B;--muted:#5F5E5A;--line:#73726c;--b:#B4B2A9;--card:#FFFFFF;--border:#D9D7CF;
+--pu-f:#EEEDFE;--pu-s:#534AB7;--pu-t:#3C3489;--te-f:#E1F5EE;--te-s:#0F6E56;--te-t:#085041;--co-f:#FAECE7;--pk-f:#FBEAF0;--pk-s:#993556;--pk-t:#72243E;--co-s:#993C1D;--co-t:#712B13;--gr-f:#F1EFE8;--gr-s:#5F5E5A;--gr-t:#444441;--am-f:#FAEEDA;--am-s:#854F0B;--am-t:#633806;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1A18;--fg:#ECEAE3;--muted:#B4B2A9;--line:#9c9a92;--b:#5F5E5A;--card:#242422;--border:#3A3936;
+--pu-f:#3C3489;--pu-s:#AFA9EC;--pu-t:#EEEDFE;--te-f:#085041;--te-s:#5DCAA5;--te-t:#E1F5EE;--co-f:#712B13;--pk-f:#72243E;--pk-s:#ED93B1;--pk-t:#FBEAF0;--co-s:#F0997B;--co-t:#FAECE7;--gr-f:#444441;--gr-s:#B4B2A9;--gr-t:#F1EFE8;--am-f:#633806;--am-s:#EF9F27;--am-t:#FAEEDA;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:24px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:2px solid var(--pu-s);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;margin-left:6px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--border);padding:0;border:none}
+.dot.on{background:var(--fg)}
+#stitle{font-size:17px;font-weight:500;margin-top:12px}
+#sdesc{font-size:15px;color:var(--muted);min-height:96px}
+.ptitle{font-size:17px;font-weight:500;margin:0 0 6px}
+.sum{margin:0;padding-left:20px;font-size:15px}.sum li{margin:3px 0}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
+.t{font-size:14px;fill:var(--fg)}.ts{font-size:12px;fill:var(--muted)}.th{font-size:14px;font-weight:500;fill:var(--fg)}
+.arr{stroke:var(--line);stroke-width:1.5;fill:none}
+.c-purple>rect,rect.c-purple{fill:var(--pu-f);stroke:var(--pu-s)}.c-purple>.th{fill:var(--pu-t)}.c-purple>.ts{fill:var(--pu-s)}
+.c-teal>rect,rect.c-teal{fill:var(--te-f);stroke:var(--te-s)}.c-teal>.th{fill:var(--te-t)}.c-teal>.ts{fill:var(--te-s)}
+.c-coral>rect,rect.c-coral{fill:var(--co-f);stroke:var(--co-s)}.c-coral>.th{fill:var(--co-t)}.c-coral>.ts{fill:var(--co-s)}
+.c-pink>rect{fill:var(--pk-f);stroke:var(--pk-s)}.c-pink>.th{fill:var(--pk-t)}.c-pink>.ts{fill:var(--pk-s)}
+.c-gray>rect,rect.c-gray{fill:var(--gr-f);stroke:var(--gr-s)}.c-gray>.th{fill:var(--gr-t)}.c-gray>.ts{fill:var(--gr-s)}
+.c-amber>rect,rect.c-amber{fill:var(--am-f);stroke:var(--am-s)}.c-amber>.th{fill:var(--am-t)}.c-amber>.ts{fill:var(--am-s)}
+.el{transition:opacity .3s}.dim .el{opacity:.13}.dim .el.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.el{transition:none}}
+footer{font-size:13px;color:var(--muted);margin-top:24px} a{color:var(--pu-s)}
+.qa{margin:0 0 6px;font-size:16px;font-weight:500}
+.qa span{color:var(--pu-s);margin-right:6px}
+.ans{font-size:15px;margin:0}
+.ans p{margin:6px 0}
+.ans ul{margin:6px 0;padding-left:20px}.ans li{margin:3px 0}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;overflow-x:auto;margin:8px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.figcap{font-size:13px;color:var(--muted);margin:8px 0 0}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.terms a{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--fg)}
+.terms a:hover{border-color:var(--pu-s);color:var(--pu-s)}
+
+.c-blue>rect,rect.c-blue{fill:var(--pu-f);stroke:var(--pu-s)}.c-blue>.th{fill:var(--pu-t)}.c-blue>.ts{fill:var(--pu-s)}
+.c-teal>circle{fill:var(--te-f);stroke:var(--te-s)}.c-gray>circle{fill:var(--gr-f);stroke:var(--gr-s)}.c-amber>circle{fill:var(--am-f);stroke:var(--am-s)}.c-coral>circle{fill:var(--co-f);stroke:var(--co-s)}.c-blue>circle,.c-purple>circle{fill:var(--pu-f);stroke:var(--pu-s)}
+.c-teal>.th{fill:var(--te-t)}.c-gray>.th{fill:var(--gr-t)}.c-amber>.th{fill:var(--am-t)}.c-coral>.th{fill:var(--co-t)}
+.fig{margin:6px 0 4px}.fig svg{width:100%;height:auto;display:block}
+.lbl{font-size:12px;fill:var(--muted)}
+.dash{stroke-dasharray:5 4}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--fg)}
+.toc a:hover{border-color:var(--pu-s);color:var(--pu-s)}
+h2{font-size:19px;font-weight:500;margin:28px 0 10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.tbl th,.tbl td{border-top:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{font-weight:500;color:var(--muted);font-size:13px}
+.hist{border-left:3px solid var(--am-s);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.hist b{color:var(--am-t)}
+.warn{background:var(--am-f);color:var(--am-t);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.tail{border-left:3px solid var(--pu-s);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.tail b{color:var(--pu-t)}
+
+:root{--zone:#EEF1DF;--zone-s:#8E9A6B;--zone-e:#D9DEC2;--zone-e2:#CDD3B3;--sv-t:#E9EAEC;--sv-l:#C9CCD1;--sv-r:#A9AEB6;--dev-s:#5C6168;
+--sv-tl:#BFE3D6;--sv-tr:#8FC9B5;--sv-al:#F1D9AE;--sv-ar:#DDBB82;--fw-t:#E9A08C;--fw-l:#C9553A;--fw-r:#A9442D;--fw-s:#7C2E1C;--flame:#F2A93B;
+--rt-t:#B7BCC4;--rt-s:#8C939C;--sw-t:#E4E7EA;--sw-l:#C4C9CF;--sw-r:#A5ACB4;--sw-a:#5C6168;--mon:#7DA7D9;--db-t:#C9D9EE;--db-s:#9DB5D6;
+--cloud:#F4F5F6;--person:#6FA8DC;--person-h:#F2C7A5;--bus:#7A7F87;--wan:#FBF4E6;--man:#EFEEFB}
+@media (prefers-color-scheme:dark){:root{--zone:#2B3022;--zone-s:#7E8A5E;--zone-e:#22261B;--zone-e2:#1C2016;--sv-t:#5A5E64;--sv-l:#44484E;--sv-r:#35393E;--dev-s:#9AA0A8;
+--sv-tl:#2E5E50;--sv-tr:#22483D;--sv-al:#6B5326;--sv-ar:#54401C;--fw-t:#A9553F;--fw-l:#8A3A26;--fw-r:#6E2E1E;--fw-s:#E39A86;--rt-t:#6A7078;--rt-s:#50555C;
+--sw-t:#55595F;--sw-l:#45494E;--sw-r:#383B40;--sw-a:#D6D9DD;--mon:#3E6A9E;--db-t:#3C5070;--db-s:#2E3E58;--cloud:#2A2B2D;--person:#3E78AE;--person-h:#C9A07F;--bus:#9AA0A8;--wan:#2E2818;--man:#26253A}}
+.zt{font-size:13px;font-weight:500;fill:var(--zone-s)}
+.dl{font-size:11.5px;fill:var(--fg)}
+.cap2{font-size:12px;fill:var(--muted)}
+
+.read{margin:6px 0 0;padding-left:18px}.read li{margin:2px 0}
+.figcap b{color:var(--fg);font-weight:500}
+.fig a:hover rect{stroke-width:1.5}
+.c-purple>circle{fill:var(--pu-f);stroke:var(--pu-s)}
+.leader{stroke:var(--line);stroke-width:.6;stroke-dasharray:3 3;fill:none}
+.chk{list-style:none;padding:0;margin:6px 0}.chk li{margin:4px 0;font-size:15px}
+.chk .fx{color:var(--co-s);font-weight:500;margin-right:6px}.chk .ok{color:var(--te-s);font-weight:500;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>IP · UDP · 포트 · NAT 질문 정리</h1>
+<p class="sub">UDP와 IP의 공통점 · 차이점, 포트의 개념과 bind 주소, 동적 포트 범위의 한계와 고갈, 포트 공간과 스캔 방어, IP와 IP 주소의 차이, NAT · NAPT · 포트포워딩의 관계를 그림 15장으로 정리 · STAGE 2 네트워크 · 2026-12-07</p>
+<ul class="toc"><li><a href="#udpip">UDP와 IP의 공통점 · 차이점</a></li><li><a href="#port">포트의 개념</a></li><li><a href="#eph">동적 포트 범위에 한계가 있는 이유</a></li><li><a href="#scan">포트 번호가 5자리를 넘으면 스캔을 막을 수 있나</a></li><li><a href="#ipaddr">IP와 IP 주소는 같은 말인가</a></li><li><a href="#nat">NAT · NAPT · 포트포워딩의 관계</a></li></ul>
+<div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>IP와 UDP는 둘 다 연결 · 보장 · 순서 · 재전송이 없다. 차이는 주소 대상(컴퓨터 vs 프로그램)과 읽는 쪽(모든 라우터 vs 양 끝)</li><li>포트 = 컴퓨터 안의 끝점 번호. 연결은 5-튜플로 구분해서 서버 포트 하나에 수만 연결이 붙는다</li><li>"포트가 열려 있다" = 듣고 있고(bind 주소 포함) + 방화벽이 통과시킨다. refused와 timeout으로 가른다</li><li>동적 포트 한계는 16비트 하나를 나눠 쓰기 때문. 실무 문제는 같은 목적지로의 포트 고갈</li><li>NAPT는 나갈 때 자동 항목, 포트포워딩은 들어올 때를 위한 수동 항목. NAT는 보안 장치가 아니다</li></ul></div>
+<h2 id="udpip">1. UDP와 IP의 공통점 · 차이점</h2>
+<div class="panel"><p class="qa"><span>Q.</span>UDP와 IP는 무엇이 같고 무엇이 다른가?</p><div class="fig"><svg viewBox="0 0 680 340" role="img" aria-label="IP와 UDP 헤더가 패킷 안에서 놓이는 자리와 각자 담는 정보"><defs><marker id="m31" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="40" width="100" height="44" rx="4" stroke-width="0.5"/><text class="th" x="90" y="62" text-anchor="middle" dominant-baseline="central">이더넷</text></g>
+<g class="c-purple"><rect x="140" y="40" width="180" height="44" rx="4" stroke-width="0.5"/><text class="th" x="230" y="62" text-anchor="middle" dominant-baseline="central">IP 헤더</text></g>
+<g class="c-teal"><rect x="320" y="40" width="120" height="44" rx="4" stroke-width="0.5"/><text class="th" x="380" y="62" text-anchor="middle" dominant-baseline="central">UDP 헤더</text></g>
+<g class="c-gray"><rect x="440" y="40" width="200" height="44" rx="4" stroke-width="0.5"/><text class="th" x="540" y="62" text-anchor="middle" dominant-baseline="central">데이터 (DNS · RTP 음성)</text></g>
+<line x1="230" y1="84" x2="185" y2="128" style="stroke:var(--line);stroke-width:.6;stroke-dasharray:3 3"/>
+<line x1="380" y1="84" x2="495" y2="128" style="stroke:var(--line);stroke-width:.6;stroke-dasharray:3 3"/>
+<g class="c-purple"><rect x="40" y="130" width="290" height="154" rx="10" stroke-width="0.5"/></g>
+<text class="th" x="60" y="152" dominant-baseline="central">IP 헤더 (20바이트 이상)</text>
+<text class="ts" x="60" y="180" dominant-baseline="central">출발 IP · 목적 IP</text>
+<text class="ts" x="60" y="200" dominant-baseline="central">TTL (홉마다 -1)</text>
+<text class="ts" x="60" y="220" dominant-baseline="central">프로토콜 = 17 (UDP라는 표시)</text>
+<text class="ts" x="60" y="240" dominant-baseline="central">헤더 체크섬 · 단편화 정보</text>
+<text class="th" x="60" y="266" dominant-baseline="central">경로상 모든 라우터가 읽음</text>
+<g class="c-teal"><rect x="350" y="130" width="290" height="154" rx="10" stroke-width="0.5"/></g>
+<text class="th" x="370" y="152" dominant-baseline="central">UDP 헤더 (8바이트 고정)</text>
+<text class="ts" x="370" y="180" dominant-baseline="central">출발 포트 · 목적 포트</text>
+<text class="ts" x="370" y="200" dominant-baseline="central">길이</text>
+<text class="ts" x="370" y="220" dominant-baseline="central">체크섬 (데이터까지 검사)</text>
+<text class="th" x="370" y="266" dominant-baseline="central">양 끝 호스트만 읽음</text>
+<text class="ts" x="340" y="312" text-anchor="middle" dominant-baseline="central">IP = "어느 컴퓨터로" · UDP = "그 컴퓨터의 어느 프로그램으로"</text></svg></div>
+<div class="figcap"><b>그림 1.</b> 진짜 구분 기준은 계층 번호가 아니라 "누가 읽느냐"다. 라우터가 읽으면 IP의 일, 끝단만 읽으면 전송 계층의 일.</div>
+<div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="IP와 UDP의 공통점과 차이점"><defs><marker id="m32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="22" dominant-baseline="central">공통점: 둘 다 "던지고 잊는다"</text>
+<g class="c-gray"><rect x="40" y="36" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="110" y="56" text-anchor="middle" dominant-baseline="central">연결 설정 없음</text></g>
+<g class="c-gray"><rect x="192" y="36" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="262" y="56" text-anchor="middle" dominant-baseline="central">전달 보장 없음</text></g>
+<g class="c-gray"><rect x="344" y="36" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="414" y="56" text-anchor="middle" dominant-baseline="central">순서 보장 없음</text></g>
+<g class="c-gray"><rect x="496" y="36" width="140" height="40" rx="8" stroke-width="0.5"/><text class="th" x="566" y="56" text-anchor="middle" dominant-baseline="central">재전송 없음</text></g>
+<text class="th" x="40" y="104" dominant-baseline="central">차이점</text>
+<text class="th" x="250" y="104" text-anchor="middle" dominant-baseline="central">IP (L3)</text>
+<text class="th" x="500" y="104" text-anchor="middle" dominant-baseline="central">UDP (L4)</text>
+<text class="ts" x="40" y="133" dominant-baseline="central">주소 대상</text>
+<g class="c-purple"><rect x="140" y="118" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="250" y="133" text-anchor="middle" dominant-baseline="central">컴퓨터 (IP 주소)</text></g>
+<g class="c-teal"><rect x="390" y="118" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="500" y="133" text-anchor="middle" dominant-baseline="central">프로그램 (포트)</text></g>
+<text class="ts" x="40" y="171" dominant-baseline="central">누가 읽나</text>
+<g class="c-purple"><rect x="140" y="156" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="250" y="171" text-anchor="middle" dominant-baseline="central">모든 라우터 + 양 끝</text></g>
+<g class="c-teal"><rect x="390" y="156" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="500" y="171" text-anchor="middle" dominant-baseline="central">양 끝 호스트만</text></g>
+<text class="ts" x="40" y="209" dominant-baseline="central">헤더</text>
+<g class="c-purple"><rect x="140" y="194" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="250" y="209" text-anchor="middle" dominant-baseline="central">20~60바이트 · TTL 있음</text></g>
+<g class="c-teal"><rect x="390" y="194" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="500" y="209" text-anchor="middle" dominant-baseline="central">8바이트 고정</text></g>
+<text class="ts" x="40" y="247" dominant-baseline="central">체크섬 범위</text>
+<g class="c-purple"><rect x="140" y="232" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="250" y="247" text-anchor="middle" dominant-baseline="central">헤더만 (IPv6는 없음)</text></g>
+<g class="c-teal"><rect x="390" y="232" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="500" y="247" text-anchor="middle" dominant-baseline="central">데이터까지 (IPv6 필수)</text></g>
+<text class="ts" x="40" y="285" dominant-baseline="central">단편화</text>
+<g class="c-purple"><rect x="140" y="270" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="250" y="285" text-anchor="middle" dominant-baseline="central">함 (MTU 초과 시)</text></g>
+<g class="c-teal"><rect x="390" y="270" width="220" height="30" rx="4" stroke-width="0.5"/><text class="th" x="500" y="285" text-anchor="middle" dominant-baseline="central">안 함 (IP에 맡김)</text></g></svg></div>
+<div class="figcap"><b>그림 2.</b> UDP는 IP의 성질을 거의 그대로 앱에 노출하는 얇은 껍질이다.<ul class="read"><li>UDP가 신뢰성을 떨어뜨리는 게 아니라, IP가 보장하지 않는 것을 보완하지 않을 뿐</li><li>"UDP는 빠르다"는 부정확: 비트가 빨리 가는 게 아니라 연결 설정 · 재전송을 기다리지 않는 것</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 524" role="img" aria-label="TCP, IP, UDP가 나뉜 역사"><defs><marker id="m33" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="454" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">1974</text>
+<g class="c-gray"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">TCP 하나가 전부 담당</text><text class="ts" x="144" y="64.5" dominant-baseline="central">주소, 라우팅, 신뢰성이 프로토콜 하나에 섞여 있음</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">1978</text>
+<g class="c-purple"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">TCP와 IP로 분리</text><text class="ts" x="144" y="128.5" dominant-baseline="central">음성 실험에서 나온 결론: 늦게 도착한 재전송 음성은 쓸모없다</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">1980</text>
+<g class="c-teal"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">UDP 표준 (RFC 768)</text><text class="ts" x="144" y="192.5" dominant-baseline="central">IP에 포트와 체크섬만 얹은, 3쪽짜리 규격</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">1981</text>
+<g class="c-purple"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">IPv4 표준 (RFC 791)</text><text class="ts" x="144" y="256.5" dominant-baseline="central">지금도 쓰는 그 IP 헤더</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">1983~87</text>
+<g class="c-teal"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">DNS: UDP 53번</text><text class="ts" x="144" y="320.5" dominant-baseline="central">질문 하나, 답 하나에 연결 설정까지 하면 낭비</text></g>
+<text class="ts" x="96" y="375" text-anchor="end" dominant-baseline="central">1993~96</text>
+<g class="c-teal"><rect x="130" y="350" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="365.5" dominant-baseline="central">DHCP · RTP도 UDP 위에서</text><text class="ts" x="144" y="384.5" dominant-baseline="central">아직 IP가 없는 클라이언트, 실시간 음성</text></g>
+<text class="ts" x="96" y="439" text-anchor="end" dominant-baseline="central">2021</text>
+<g class="c-teal"><rect x="130" y="414" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="429.5" dominant-baseline="central">QUIC (RFC 9000) · HTTP/3</text><text class="ts" x="144" y="448.5" dominant-baseline="central">UDP 위에 신뢰성을 앱이 직접 구현 (TCP를 우회)</text></g>
+<rect x="130" y="493" width="14" height="14" rx="3" style="fill:var(--gr-s)"/>
+<text class="ts" x="152" y="500" dominant-baseline="central">통합 시대</text>
+<rect x="241.36" y="493" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="263.36" y="500" dominant-baseline="central">IP</text>
+<rect x="317.68" y="493" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="339.68" y="500" dominant-baseline="central">UDP와 그 위의 프로토콜</text></svg></div>
+<div class="figcap"><b>그림 3.</b> 원래 하나였던 TCP가 1978년 음성 실험 때문에 갈라졌다.<ul class="read"><li>DHCP가 UDP인 이유: 클라이언트에 아직 IP가 없다</li><li>RTP는 UDP에 없는 순서 번호 · 타임스탬프를 자기 헤더에 넣는다</li></ul></div>
+</div>
+<h2 id="port">2. 포트의 개념</h2>
+<div class="panel"><p class="qa"><span>Q.</span>포트란 무엇이고, 서버 포트 하나로 어떻게 여러 연결을 받나?</p><div class="fig"><svg viewBox="0 0 680 390" role="img" aria-label="서버 안에서 커널이 목적 포트를 보고 프로그램에 나눠 주는 모습"><defs><marker id="m34" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="300" y="40" width="340" height="280" rx="14" fill="none" stroke="var(--b)" stroke-dasharray="5 4" stroke-width="0.8"/>
+<text class="th" x="316" y="60" dominant-baseline="central">홈서버 192.168.50.10</text>
+<g class="c-gray"><rect x="40" y="100" width="220" height="44" rx="8" stroke-width="0.5"/><text class="th" x="54" y="112.5" dominant-baseline="central">PC (탭 1)</text><text class="ts" x="54" y="131.5" dominant-baseline="central">192.168.50.7 : 51234 → 443</text></g>
+<line class="arr" x1="262" y1="122" x2="326" y2="122" marker-end="url(#m34)"/>
+<g class="c-gray"><rect x="40" y="170" width="220" height="44" rx="8" stroke-width="0.5"/><text class="th" x="54" y="182.5" dominant-baseline="central">노트북</text><text class="ts" x="54" y="201.5" dominant-baseline="central">192.168.50.8 : 51234 → 443</text></g>
+<line class="arr" x1="262" y1="192" x2="326" y2="192" marker-end="url(#m34)"/>
+<g class="c-gray"><rect x="40" y="240" width="220" height="44" rx="8" stroke-width="0.5"/><text class="th" x="54" y="252.5" dominant-baseline="central">PC (탭 2)</text><text class="ts" x="54" y="271.5" dominant-baseline="central">192.168.50.7 : 51235 → 443</text></g>
+<line class="arr" x1="262" y1="262" x2="326" y2="262" marker-end="url(#m34)"/>
+<g class="c-purple"><rect x="330" y="80" width="100" height="224" rx="8" stroke-width="0.5"/><text class="th" x="380" y="182.5" text-anchor="middle" dominant-baseline="central">커널</text><text class="ts" x="380" y="201.5" text-anchor="middle" dominant-baseline="central">포트 보고 분배</text></g>
+<g class="c-teal"><rect x="470" y="80" width="150" height="44" rx="8" stroke-width="0.5"/><text class="th" x="484" y="92.5" dominant-baseline="central">sshd</text><text class="ts" x="484" y="111.5" dominant-baseline="central">TCP 22</text></g>
+<line class="arr" x1="432" y1="102" x2="466" y2="102" style="opacity:0.3" marker-end="url(#m34)"/>
+<g class="c-teal"><rect x="470" y="140" width="150" height="44" rx="8" stroke-width="1.2"/><text class="th" x="484" y="152.5" dominant-baseline="central">웹 서버 (nginx)</text><text class="ts" x="484" y="171.5" dominant-baseline="central">TCP 443</text></g>
+<line class="arr" x1="432" y1="162" x2="466" y2="162" style="stroke:var(--te-s);stroke-width:2" marker-end="url(#m34)"/>
+<g class="c-teal"><rect x="470" y="200" width="150" height="44" rx="8" stroke-width="0.5"/><text class="th" x="484" y="212.5" dominant-baseline="central">STT 엔진</text><text class="ts" x="484" y="231.5" dominant-baseline="central">TCP 9000 (예시)</text></g>
+<line class="arr" x1="432" y1="222" x2="466" y2="222" style="opacity:0.3" marker-end="url(#m34)"/>
+<g class="c-teal"><rect x="470" y="260" width="150" height="44" rx="8" stroke-width="0.5"/><text class="th" x="484" y="272.5" dominant-baseline="central">DNS 서버</text><text class="ts" x="484" y="291.5" dominant-baseline="central">UDP 53</text></g>
+<line class="arr" x1="432" y1="282" x2="466" y2="282" style="opacity:0.3" marker-end="url(#m34)"/>
+<text class="ts" x="340" y="346" text-anchor="middle" dominant-baseline="central">세 연결 모두 목적 포트가 443이므로 같은 nginx로 감</text>
+<text class="ts" x="340" y="368" text-anchor="middle" dominant-baseline="central">섞이지 않는 이유: 출발 IP · 출발 포트까지 합친 5-튜플(+프로토콜)로 연결을 구분</text></svg></div>
+<div class="figcap"><b>그림 4.</b> 포트 = 한 컴퓨터 안에서 통신의 끝점(소켓)을 구분하는 16비트 번호. 물리적인 구멍이 아니라 커널의 번호표다.<ul class="read"><li>TCP와 UDP는 번호 공간이 따로다(TCP 53 ≠ UDP 53)</li><li>클라이언트 쪽 포트(51234 · 51235)는 OS가 매번 골라 주는 임시 포트</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label=""포트가 열려 있다"의 두 조건: 프로그램이 듣고 있고(bind), 방화벽이 통과시킨다"><defs><marker id="m35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="40" width="130" height="56" rx="8" stroke-width="0.5"/><text class="th" x="105" y="58.5" text-anchor="middle" dominant-baseline="central">다른 PC</text><text class="ts" x="105" y="77.5" text-anchor="middle" dominant-baseline="central">192.168.50.7</text></g>
+<rect x="210" y="20" width="430" height="250" rx="14" fill="none" stroke="var(--b)" stroke-dasharray="5 4" stroke-width="0.8"/>
+<text class="th" x="226" y="40" dominant-baseline="central">홈서버 192.168.50.10</text>
+<g class="c-coral"><rect x="230" y="60" width="90" height="180" rx="8" stroke-width="0.5"/><text class="th" x="275" y="140.5" text-anchor="middle" dominant-baseline="central">firewalld</text><text class="ts" x="275" y="159.5" text-anchor="middle" dominant-baseline="central">2번 조건</text></g>
+<g class="c-teal"><rect x="380" y="60" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="500" y="78.5" text-anchor="middle" dominant-baseline="central">sshd  0.0.0.0:22</text><text class="ts" x="500" y="97.5" text-anchor="middle" dominant-baseline="central">모든 주소에서 받음</text></g>
+<g class="c-amber"><rect x="380" y="130" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="500" y="148.5" text-anchor="middle" dominant-baseline="central">MariaDB  127.0.0.1:3306</text><text class="ts" x="500" y="167.5" text-anchor="middle" dominant-baseline="central">자기 자신만 받음</text></g>
+<g class="c-gray"><rect x="380" y="200" width="240" height="44" rx="8" stroke-width="0.5"/><text class="th" x="500" y="222" text-anchor="middle" dominant-baseline="central">아무도 안 듣는 포트 9000</text></g>
+<line class="arr" x1="172" y1="68" x2="228" y2="80" marker-end="url(#m35)"/>
+<line class="arr" x1="322" y1="88" x2="376" y2="88" style="stroke:var(--te-s)" marker-end="url(#m35)"/>
+<line class="arr" x1="322" y1="158" x2="376" y2="158" style="opacity:0.35" marker-end="url(#m35)"/>
+<line class="arr" x1="322" y1="222" x2="376" y2="222" style="opacity:0.35" marker-end="url(#m35)"/>
+<text class="ts" x="40" y="290" dominant-baseline="central">확인 순서: 서버에서 ss -tulnp (1번: 누가 어떤 주소로 듣나) → firewall-cmd --list-all (2번)</text>
+<text class="ts" x="40" y="312" dominant-baseline="central">→ 다른 PC에서 nc -zv 192.168.50.10 포트 (실제로 닿나)</text></svg></div>
+<div class="figcap"><b>그림 5.</b> 관문 Q6의 답: 0.0.0.0:22는 모든 주소에서 받고, 127.0.0.1:3306은 자기 자신만 받는다.<ul class="read"><li>클라이언트 에러로 가른다: refused = 듣는 프로그램 없음(1번) · timeout = 방화벽이 버림(2번)</li><li>STT 엔진을 설치했는데 "외부에서 안 붙는다"의 단골 원인 = 127.0.0.1 바인딩</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 460" role="img" aria-label="포트 개념의 역사"><defs><marker id="m36" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="390" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">1970~72</text>
+<g class="c-gray"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">NCP의 "소켓 번호"</text><text class="ts" x="144" y="64.5" dominant-baseline="central">ARPANET에서 프로그램을 구분하는 번호. 번호 관리 담당자 제안 (Postel)</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">1974</text>
+<g class="c-teal"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">TCP 설계에 "port" 등장</text><text class="ts" x="144" y="128.5" dominant-baseline="central">호스트 주소 + 포트 = 통신의 끝점</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">1980~81</text>
+<g class="c-teal"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">UDP · TCP 표준: 16비트 포트 (0~65535)</text><text class="ts" x="144" y="192.5" dominant-baseline="central">TCP와 UDP는 번호 공간이 따로 (TCP 53 ≠ UDP 53)</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">1983</text>
+<g class="c-purple"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">4.2BSD 소켓 API</text><text class="ts" x="144" y="256.5" dominant-baseline="central">bind · listen · connect: 프로그램이 포트를 잡는 표준 방법</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">1980년대 말~</text>
+<g class="c-purple"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">IANA가 번호 관리</text><text class="ts" x="144" y="320.5" dominant-baseline="central">잘 알려진 포트(22, 53, 80, 443 …)를 공식 등록</text></g>
+<text class="ts" x="96" y="375" text-anchor="end" dominant-baseline="central">1994~</text>
+<g class="c-purple"><rect x="130" y="350" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="365.5" dominant-baseline="central">NAT: 포트로 여러 PC를 구분</text><text class="ts" x="144" y="384.5" dominant-baseline="central">공인 IP 하나를 집 안 기기 여러 대가 공유 (공유기)</text></g>
+<rect x="130" y="429" width="14" height="14" rx="3" style="fill:var(--gr-s)"/>
+<text class="ts" x="152" y="436" dominant-baseline="central">전신</text>
+<rect x="214" y="429" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="236" y="436" dominant-baseline="central">프로토콜 규격</text>
+<rect x="349.36" y="429" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="371.36" y="436" dominant-baseline="central">구현 · 운영</text></svg></div>
+<div class="figcap"><b>그림 6.</b> 포트 개념의 역사.</div>
+<pre><code>ss -tulnp                       # 누가 어떤 주소 · 포트로 듣나
+firewall-cmd --list-all
+nc -zv 192.168.50.10 9000       # 다른 PC에서 실제로 닿나</code></pre>
+</div>
+<h2 id="eph">3. 동적 포트 범위에 한계가 있는 이유</h2>
+<div class="panel"><p class="qa"><span>Q.</span>동적(임시) 포트는 왜 범위 한계가 있나?</p><div class="fig"><svg viewBox="0 0 680 290" role="img" aria-label="포트 번호 0~65535 전체에서 임시(동적) 포트가 차지하는 구간"><defs><marker id="m37" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="50" dominant-baseline="central">IANA 권고</text>
+<g class="c-gray"><rect x="40" y="65" width="9.375" height="34" rx="2" stroke-width="0.5"/></g>
+<g class="c-gray"><rect x="49.375" y="65" width="440.625" height="34" rx="2" stroke-width="0.5"/><text class="th" x="269.688" y="82" text-anchor="middle" dominant-baseline="central">1024~49151 등록 포트</text></g>
+<g class="c-teal"><rect x="490" y="65" width="150" height="34" rx="2" stroke-width="0.5"/><text class="th" x="565" y="82" text-anchor="middle" dominant-baseline="central">49152~65535 동적</text></g>
+<line x1="44" y1="101" x2="44" y2="116" stroke="var(--line)" stroke-width="0.6" stroke-dasharray="4 3"/>
+<text class="ts" x="50" y="122" dominant-baseline="central">0~1023 잘 알려진 포트 (전체에서 아주 좁음)</text>
+<text class="th" x="40" y="158" dominant-baseline="central">리눅스 기본값</text>
+<g class="c-gray"><rect x="40" y="173" width="300" height="34" rx="2" stroke-width="0.5"/><text class="th" x="190" y="190" text-anchor="middle" dominant-baseline="central">0~32767 서버용으로 남겨 둠</text></g>
+<g class="c-purple"><rect x="340" y="173" width="258.472" height="34" rx="2" stroke-width="0.5"/><text class="th" x="469.236" y="190" text-anchor="middle" dominant-baseline="central">임시 포트 32768~60999</text></g>
+<g class="c-gray"><rect x="598.472" y="173" width="41.5283" height="34" rx="2" stroke-width="0.5"/></g>
+<line x1="620" y1="209" x2="620" y2="224" stroke="var(--line)" stroke-width="0.6" stroke-dasharray="4 3"/>
+<text class="ts" x="640" y="232" text-anchor="end" dominant-baseline="central">61000~: 옛 리눅스 NAT(마스커레이드)용으로 비워 둔 관례</text>
+<text class="ts" x="340" y="268" text-anchor="middle" dominant-baseline="central">전부 16비트 하나를 나눠 쓴다 → 임시용을 넓히면 서버용이 줄고, 겹치면 서비스가 포트를 못 잡는다</text></svg></div>
+<div class="figcap"><b>그림 7.</b> 16비트 하나를 나눠 쓰기 때문이다. 임시 포트가 서버 포트와 겹치면 서비스가 포트를 못 잡는다.<ul class="read"><li>STT 엔진 포트가 임시 범위 안에 있으면 net.ipv4.ip_local_reserved_ports로 빼 둔다</li><li>옛 BSD · Windows XP는 1024~5000(약 4천 개)이라 고갈이 잦았고, Vista부터 IANA 권고로 바뀌었다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 270" role="img" aria-label="임시 포트 고갈: 같은 목적지로 새 연결을 너무 많이 맺는 쪽에서 생긴다"><defs><marker id="m38" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="40" width="190" height="64" rx="8" stroke-width="0.5"/><text class="th" x="135" y="53" text-anchor="middle" dominant-baseline="central">웹관리자 (PHP)</text><text class="ts" x="135" y="72" text-anchor="middle" dominant-baseline="central">요청마다 새 연결</text><text class="ts" x="135" y="91" text-anchor="middle" dominant-baseline="central">출발 포트를 하나씩 소모</text></g>
+<g class="c-teal"><rect x="450" y="40" width="190" height="64" rx="8" stroke-width="0.5"/><text class="th" x="545" y="53" text-anchor="middle" dominant-baseline="central">STT 엔진</text><text class="ts" x="545" y="72" text-anchor="middle" dominant-baseline="central">192.168.50.20:9000</text><text class="ts" x="545" y="91" text-anchor="middle" dominant-baseline="central">포트 하나만 씀</text></g>
+<line class="arr" x1="232" y1="52" x2="446" y2="52" style="opacity:0.5" marker-end="url(#m38)"/>
+<line class="arr" x1="232" y1="62" x2="446" y2="62" style="opacity:0.5" marker-end="url(#m38)"/>
+<line class="arr" x1="232" y1="72" x2="446" y2="72" style="opacity:0.5" marker-end="url(#m38)"/>
+<line class="arr" x1="232" y1="82" x2="446" y2="82" style="opacity:0.5" marker-end="url(#m38)"/>
+<line class="arr" x1="232" y1="92" x2="446" y2="92" style="opacity:0.5" marker-end="url(#m38)"/>
+<g class="c-purple"><rect x="40" y="130" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="130" y="148.5" text-anchor="middle" dominant-baseline="central">임시 포트 28,232개</text><text class="ts" x="130" y="167.5" text-anchor="middle" dominant-baseline="central">32768~60999</text></g>
+<g class="c-amber"><rect x="250" y="130" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="148.5" text-anchor="middle" dominant-baseline="central">TIME_WAIT 약 60초</text><text class="ts" x="340" y="167.5" text-anchor="middle" dominant-baseline="central">끊은 뒤에도 포트를 잡음</text></g>
+<g class="c-coral"><rect x="460" y="130" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="550" y="148.5" text-anchor="middle" dominant-baseline="central">한계 ≈ 초당 470개</text><text class="ts" x="550" y="167.5" text-anchor="middle" dominant-baseline="central">넘으면 EADDRNOTAVAIL</text></g>
+<line class="arr" x1="222" y1="158" x2="246" y2="158" marker-end="url(#m38)"/>
+<line class="arr" x1="432" y1="158" x2="456" y2="158" marker-end="url(#m38)"/>
+<text class="ts" x="40" y="220" dominant-baseline="central">받는 서버는 443 하나만 쓰므로 고갈되지 않는다 · 한계는 "같은 목적지 IP:포트"별로 약 2.8만 개</text>
+<text class="ts" x="40" y="244" dominant-baseline="central">근본 해결: 연결 재사용(keep-alive · 커넥션 풀) · 보조: 범위 확장 · tcp_tw_reuse</text></svg></div>
+<div class="figcap"><b>그림 8.</b> 실제로 부딪히는 한계는 포트 고갈이다.</div>
+<pre><code>sysctl net.ipv4.ip_local_port_range
+ss -s                               # 상태별 연결 수
+ss -tan state time-wait | wc -l     # TIME_WAIT 개수</code></pre>
+</div>
+<h2 id="scan">4. 포트 번호가 5자리를 넘으면 스캔을 막을 수 있나</h2>
+<div class="panel"><p class="qa"><span>Q.</span>포트 공간을 키우면 포트 스캔 같은 것도 방어할 수 있지 않나?</p><div class="fig"><svg viewBox="0 0 680 280" role="img" aria-label="포트 공간 크기별로 호스트 하나를 전부 훑는 시간 (초당 1만 개 기준, 로그 눈금)"><defs><marker id="m39" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="60" dominant-baseline="central">16비트 (현재)</text>
+<g class="c-teal"><rect x="160" y="40" width="118" height="40" rx="4" stroke-width=".5"/></g>
+<text class="th" x="285.979" y="60" dominant-baseline="central">약 6.5초</text>
+<text class="th" x="40" y="122" dominant-baseline="central">24비트</text>
+<g class="c-purple"><rect x="160" y="102" width="289" height="40" rx="4" stroke-width=".5"/></g>
+<text class="th" x="456.989" y="122" dominant-baseline="central">약 28분</text>
+<text class="th" x="40" y="184" dominant-baseline="central">32비트</text>
+<g class="c-purple"><rect x="160" y="164" width="460" height="40" rx="4" stroke-width=".5"/></g>
+<text class="th" x="628" y="184" dominant-baseline="central">약 5일</text>
+<text class="ts" x="40" y="236" dominant-baseline="central">느려질 뿐 막히지는 않는다: 초당 100만 개로 쏘면 32비트도 약 72분 · 보통은 자주 쓰는 포트부터 찌른다</text>
+<text class="ts" x="40" y="260" dominant-baseline="central">진짜 방어 = 필요 없는 포트를 듣지 않기 · 127.0.0.1 바인딩 · 기본 차단 방화벽 · 탐지 · VPN</text></svg></div>
+<div class="figcap"><b>그림 9.</b> 절반은 맞는 직관이다. 공간이 커지면 무작정 훑는 비용은 커진다. 다만 방어는 아니다.<ul class="read"><li>16비트는 헤더에 박힌 크기라 바꾸면 전 세계 장비가 패킷을 못 읽는다 → QUIC도 UDP 위에 올라탔다</li><li>포트 번호는 정상 사용자도 알아야 하는 값이라 숨겨도 보안이 아니다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="공간 크기가 방어가 되는 경우와 안 되는 경우"><defs><marker id="m40" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="20" width="290" height="180" rx="14" fill="none" stroke="var(--b)" stroke-dasharray="5 4" stroke-width="0.8"/>
+<text class="th" x="56" y="40" dominant-baseline="central">물어보면 답을 듣는 공격</text>
+<rect x="350" y="20" width="290" height="180" rx="14" fill="none" stroke="var(--b)" stroke-dasharray="5 4" stroke-width="0.8"/>
+<text class="th" x="366" y="40" dominant-baseline="central">응답을 못 보고 맞혀야 하는 공격</text>
+<g class="c-coral"><rect x="60" y="56" width="250" height="44" rx="8" stroke-width="0.5"/><text class="th" x="185" y="68.5" text-anchor="middle" dominant-baseline="central">포트 스캔</text><text class="ts" x="185" y="87.5" text-anchor="middle" dominant-baseline="central">SYN → SYN-ACK / RST가 옴</text></g>
+<g class="c-gray"><rect x="60" y="116" width="250" height="56" rx="8" stroke-width="0.5"/><text class="th" x="185" y="134.5" text-anchor="middle" dominant-baseline="central">공간이 커지면</text><text class="ts" x="185" y="153.5" text-anchor="middle" dominant-baseline="central">시간만 더 든다 (방어 아님)</text></g>
+<g class="c-teal"><rect x="370" y="56" width="250" height="44" rx="8" stroke-width="0.5"/><text class="th" x="495" y="68.5" text-anchor="middle" dominant-baseline="central">DNS 캐시 포이즈닝 등</text><text class="ts" x="495" y="87.5" text-anchor="middle" dominant-baseline="central">출발 포트를 맞혀야 함</text></g>
+<g class="c-gray"><rect x="370" y="116" width="250" height="56" rx="8" stroke-width="0.5"/><text class="th" x="495" y="134.5" text-anchor="middle" dominant-baseline="central">공간이 크고 무작위면</text><text class="ts" x="495" y="153.5" text-anchor="middle" dominant-baseline="central">실제 방어가 됨 (임시 포트 무작위화)</text></g>
+<text class="ts" x="340" y="228" text-anchor="middle" dominant-baseline="central">같은 기준이 비밀번호 길이 · 세션 토큰 · API 키 길이에도 그대로 적용된다</text></svg></div>
+<div class="figcap"><b>그림 10.</b> 공간 크기가 방어가 되는 것은 공격자가 응답을 못 보고 맞혀야 할 때뿐이다.</div>
+</div>
+<h2 id="ipaddr">5. IP와 IP 주소는 같은 말인가</h2>
+<div class="panel"><p class="qa"><span>Q.</span>IP와 IP 주소는 같은 의미가 아닌 것 같은데?</p><div class="fig"><svg viewBox="0 0 680 320" role="img" aria-label="IP(프로토콜)와 IP 주소의 관계"><defs><marker id="m41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-purple"><rect x="40" y="30" width="600" height="170" rx="20" stroke-width="0.5"/></g>
+<text class="th" x="60" y="56" dominant-baseline="central">IP (Internet Protocol) = 통신 규칙 전체</text>
+<g class="c-teal"><rect x="60" y="80" width="176" height="100" rx="8" stroke-width="1"/><text class="th" x="148" y="111" text-anchor="middle" dominant-baseline="central">주소 체계</text><text class="ts" x="148" y="130" text-anchor="middle" dominant-baseline="central">32비트(v4) · 128비트(v6)</text><text class="ts" x="148" y="149" text-anchor="middle" dominant-baseline="central">IP 주소 = 여기서 정한 번호</text></g>
+<g class="c-gray"><rect x="252" y="80" width="176" height="100" rx="8" stroke-width="0.5"/><text class="th" x="340" y="111" text-anchor="middle" dominant-baseline="central">헤더 형식</text><text class="ts" x="340" y="130" text-anchor="middle" dominant-baseline="central">출발 · 목적 주소 칸</text><text class="ts" x="340" y="149" text-anchor="middle" dominant-baseline="central">TTL · 프로토콜 번호</text></g>
+<g class="c-gray"><rect x="444" y="80" width="176" height="100" rx="8" stroke-width="0.5"/><text class="th" x="532" y="111" text-anchor="middle" dominant-baseline="central">전달 규칙</text><text class="ts" x="532" y="130" text-anchor="middle" dominant-baseline="central">best-effort 전달</text><text class="ts" x="532" y="149" text-anchor="middle" dominant-baseline="central">TTL 감소 · 단편화</text></g>
+<g class="c-teal"><rect x="40" y="225" width="290" height="56" rx="8" stroke-width="0.5"/><text class="th" x="185" y="243.5" text-anchor="middle" dominant-baseline="central">"서버 IP 알려줘", "IP 차단"</text><text class="ts" x="185" y="262.5" text-anchor="middle" dominant-baseline="central">→ IP 주소를 말하는 것</text></g>
+<g class="c-purple"><rect x="350" y="225" width="290" height="56" rx="8" stroke-width="0.5"/><text class="th" x="495" y="243.5" text-anchor="middle" dominant-baseline="central">"IP 전화", "TCP/IP", "IPv6 도입"</text><text class="ts" x="495" y="262.5" text-anchor="middle" dominant-baseline="central">→ 프로토콜을 말하는 것</text></g>
+<text class="ts" x="340" y="306" text-anchor="middle" dominant-baseline="central">구분 요령: "몇 번?"으로 되물을 수 있으면 주소, "어떤 방식?"이면 프로토콜</text></svg></div>
+<div class="figcap"><b>그림 11.</b> 다른 개념이다. IP는 규칙 전체, IP 주소는 그 규칙 안에서 정한 번호다. 일상에서 "IP"를 "IP 주소"의 줄임말로 써서 섞인다.<ul class="read"><li>같은 패턴: "MAC 확인해 봐"(MAC 주소) · 리눅스 ip addr의 ip(명령어 이름)</li><li>방화벽 요청은 "IP 열어 주세요"가 아니라 "192.168.10.5 → 10.1.1.20, TCP 9000, 인바운드"처럼 5-튜플로</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 460" role="img" aria-label="IP 프로토콜과 IP 주소 체계의 변천"><defs><marker id="m42" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="390" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">1974</text>
+<g class="c-gray"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">TCP 안에 주소까지 포함</text><text class="ts" x="144" y="64.5" dominant-baseline="central">주소와 전송 규칙이 한 덩어리</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">1981</text>
+<g class="c-purple"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">IPv4 프로토콜 (RFC 791)</text><text class="ts" x="144" y="128.5" dominant-baseline="central">32비트 주소, 클래스 A/B/C로 대역을 나눔</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">1993</text>
+<g class="c-teal"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">CIDR</text><text class="ts" x="144" y="192.5" dominant-baseline="central">헤더(규칙)는 그대로 두고, 주소를 나누는 방식만 바꿈 (/24 표기)</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">1996</text>
+<g class="c-teal"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">사설 주소 (RFC 1918)</text><text class="ts" x="144" y="256.5" dominant-baseline="central">10/8 · 172.16/12 · 192.168/16: 같은 주소를 집집마다 재사용</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">1998</text>
+<g class="c-purple"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">IPv6 프로토콜 (RFC 2460)</text><text class="ts" x="144" y="320.5" dominant-baseline="central">규칙(헤더)을 통째로 새로 만듦: 128비트 주소, 헤더 체크섬 삭제</text></g>
+<text class="ts" x="96" y="375" text-anchor="end" dominant-baseline="central">2011</text>
+<g class="c-teal"><rect x="130" y="350" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="365.5" dominant-baseline="central">IANA의 IPv4 주소 배분 소진</text><text class="ts" x="144" y="384.5" dominant-baseline="central">주소는 바닥났지만 프로토콜은 멀쩡함 → NAT와 IPv6로 대응</text></g>
+<rect x="130" y="429" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="152" y="436" dominant-baseline="central">프로토콜(규칙)이 바뀜</text>
+<rect x="314.8" y="429" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="336.8" y="436" dominant-baseline="central">주소 체계만 바뀜</text></svg></div>
+<div class="figcap"><b>그림 12.</b> 규칙은 그대로 두고 주소 체계만 바꾼 적도(CIDR · 사설 주소), 규칙째 갈아엎은 적도(IPv6) 있다 — 둘이 따로 움직인다는 증거.</div>
+</div>
+<h2 id="nat">6. NAT · NAPT · 포트포워딩의 관계</h2>
+<div class="panel"><p class="qa"><span>Q.</span>NAT, NAPT, 포트포워딩은 어떻게 연결되나?</p><div class="fig"><svg viewBox="0 0 680 470" role="img" aria-label="공유기의 NAPT 변환표: 나갈 때 자동으로 생기는 항목과 포트포워딩으로 미리 넣은 항목"><defs><marker id="m43" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><polygon points="15.4,153.0 145.3,228.0 145.3,222.0 15.4,147.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:1"/><polygon points="257.9,163.0 145.3,228.0 145.3,222.0 257.9,157.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:1"/><polygon points="128.0,82.0 257.9,157.0 145.3,222.0 15.4,147.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><text class="zt" x="145.3" y="244.0" text-anchor="middle">집 안 192.168.50.0/24</text>
+<polygon points="457.1,138.0 543.7,188.0 543.7,182.0 457.1,132.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:1"/><polygon points="630.3,138.0 543.7,188.0 543.7,182.0 630.3,132.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:1"/><polygon points="543.7,82.0 630.3,132.0 543.7,182.0 457.1,132.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><text class="zt" x="543.7" y="204.0" text-anchor="middle">인터넷</text>
+<polygon points="114.1,108.0 131.5,118.0 131.5,82.0 114.1,72.0" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="148.8,108.0 131.5,118.0 131.5,82.0 148.8,72.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="131.5,62.0 148.8,72.0 131.5,82.0 114.1,72.0" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/><line x1="115.9" y1="100.0" x2="129.7" y2="108.0" style="stroke:var(--dev-s);stroke-width:.6"/><line x1="115.9" y1="91.0" x2="129.7" y2="99.0" style="stroke:var(--dev-s);stroke-width:.6"/><line x1="115.9" y1="82.0" x2="129.7" y2="90.0" style="stroke:var(--dev-s);stroke-width:.6"/>
+<polygon points="494.3,119.5 513.4,130.5 513.4,114.5 494.3,103.5" style="fill:var(--mon);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="516.0,129.0 513.4,130.5 513.4,114.5 516.0,113.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="496.9,102.0 516.0,113.0 513.4,114.5 494.3,103.5" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="496.9,133.0 505.6,138.0 505.6,135.0 496.9,130.0" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="512.5,134.0 505.6,138.0 505.6,135.0 512.5,131.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="503.9,126.0 512.5,131.0 505.6,135.0 496.9,130.0" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="502.6,130.2 505.2,131.8 505.2,125.8 502.6,124.2" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="506.9,130.8 505.2,131.8 505.2,125.8 506.9,124.8" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="504.3,123.2 506.9,124.8 505.2,125.8 502.6,124.2" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="535.0,137.0 552.4,147.0 552.4,107.0 535.0,97.0" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="569.7,137.0 552.4,147.0 552.4,107.0 569.7,97.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="552.4,87.0 569.7,97.0 552.4,107.0 535.0,97.0" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/><line x1="536.8" y1="128.0" x2="550.6" y2="136.0" style="stroke:var(--dev-s);stroke-width:.6"/><line x1="536.8" y1="118.0" x2="550.6" y2="126.0" style="stroke:var(--dev-s);stroke-width:.6"/><line x1="536.8" y1="108.0" x2="550.6" y2="116.0" style="stroke:var(--dev-s);stroke-width:.6"/>
+<polygon points="57.9,127.5 76.9,138.5 76.9,122.5 57.9,111.5" style="fill:var(--mon);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="79.5,137.0 76.9,138.5 76.9,122.5 79.5,121.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="60.5,110.0 79.5,121.0 76.9,122.5 57.9,111.5" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="60.5,141.0 69.1,146.0 69.1,143.0 60.5,138.0" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="76.0,142.0 69.1,146.0 69.1,143.0 76.0,139.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="67.4,134.0 76.0,139.0 69.1,143.0 60.5,138.0" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="66.1,138.2 68.7,139.8 68.7,133.8 66.1,132.2" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="70.4,138.8 68.7,139.8 68.7,133.8 70.4,132.8" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="67.8,131.2 70.4,132.8 68.7,133.8 66.1,132.2" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="171.3,169.0 197.3,184.0 197.3,176.0 171.3,161.0" style="fill:var(--sw-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="216.3,173.0 197.3,184.0 197.3,176.0 216.3,165.0" style="fill:var(--sw-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="190.4,150.0 216.3,165.0 197.3,176.0 171.3,161.0" style="fill:var(--rt-t);stroke:var(--dev-s);stroke-width:0.6"/><line x1="193.8" y1="154.0" x2="193.8" y2="140.0" style="stroke:var(--dev-s);stroke-width:1.6;stroke-linecap:round"/><line x1="209.4" y1="163.0" x2="209.4" y2="149.0" style="stroke:var(--dev-s);stroke-width:1.6;stroke-linecap:round"/><circle cx="176.5" cy="168.0" r="1.2" style="fill:var(--te-s)"/><circle cx="180.8" cy="170.5" r="1.2" style="fill:var(--te-s)"/><circle cx="185.2" cy="173.0" r="1.2" style="fill:var(--te-s)"/><circle cx="189.5" cy="175.5" r="1.2" style="fill:var(--te-s)"/>
+<polygon points="96.0,161.5 115.0,172.5 115.0,156.5 96.0,145.5" style="fill:var(--mon);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="117.6,171.0 115.0,172.5 115.0,156.5 117.6,155.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="98.6,144.0 117.6,155.0 115.0,156.5 96.0,145.5" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="98.6,175.0 107.2,180.0 107.2,177.0 98.6,172.0" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="114.1,176.0 107.2,180.0 107.2,177.0 114.1,173.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="105.5,168.0 114.1,173.0 107.2,177.0 98.6,172.0" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="104.2,172.2 106.8,173.8 106.8,167.8 104.2,166.2" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="108.5,172.8 106.8,173.8 106.8,167.8 108.5,166.8" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="105.9,165.2 108.5,166.8 106.8,167.8 104.2,166.2" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<text class="th" x="131.464" y="54" text-anchor="middle" dominant-baseline="central">홈서버 .10</text>
+<text class="th" x="52.6773" y="127.25" text-anchor="end" dominant-baseline="central">PC .7</text>
+<text class="th" x="106.782" y="211.25" text-anchor="middle" dominant-baseline="central">노트북 .8</text>
+<text class="th" x="211.818" y="141" dominant-baseline="central">공유기</text>
+<text class="th" x="552.352" y="79" text-anchor="middle" dominant-baseline="central">네이버</text>
+<text class="th" x="491.154" y="119.25" text-anchor="end" dominant-baseline="central">외부 사용자</text>
+<line class="arr" x1="74.6773" y1="131.25" x2="183.818" y2="165" style="stroke:var(--te-s);stroke-width:1.4" marker-end="url(#m43)"/>
+<line class="arr" x1="199.818" y1="155" x2="540.352" y2="123" style="stroke:var(--te-s);stroke-width:1.4" marker-end="url(#m43)"/>
+<line class="arr" x1="501.154" y1="127.25" x2="205.818" y2="167" style="stroke:var(--co-s);stroke-width:1.4" marker-end="url(#m43)"/>
+<line class="arr" x1="179.818" y1="157" x2="143.464" y2="88" style="stroke:var(--co-s);stroke-width:1.4" marker-end="url(#m43)"/>
+<rect x="40" y="268" width="600" height="150" rx="12" style="fill:var(--card);stroke:var(--border)"/>
+<text class="th" x="56" y="288" dominant-baseline="central">공유기 NAPT 표 (공인 IP 하나)</text>
+<g class="c-teal"><rect x="56" y="304" width="280" height="46" rx="8" stroke-width="0.5"/><text class="th" x="196" y="317.5" text-anchor="middle" dominant-baseline="central">.7:51234 ↔ 공인:40001</text><text class="ts" x="196" y="336.5" text-anchor="middle" dominant-baseline="central">자동 생성 · 나갈 때 · 끝나면 삭제</text></g>
+<g class="c-coral"><rect x="56" y="360" width="280" height="46" rx="8" stroke-width="1"/><text class="th" x="196" y="373.5" text-anchor="middle" dominant-baseline="central">.10:22 ↔ 공인:21022</text><text class="ts" x="196" y="392.5" text-anchor="middle" dominant-baseline="central">포트포워딩 · 수동 · 고정</text></g>
+<text class="ts" x="356" y="318" dominant-baseline="central" style="fill:var(--te-s)">안 → 밖: 출발 주소 · 포트를 바꿔 치기 (SNAT)</text>
+<text class="ts" x="356" y="342" dominant-baseline="central" style="fill:var(--co-s)">밖 → 안: 목적 주소 · 포트를 바꿔 치기 (DNAT)</text>
+<text class="ts" x="356" y="374" dominant-baseline="central">표에 없는 포트(예: 공인:50000)로 오면</text>
+<text class="ts" x="356" y="396" dominant-baseline="central">누구에게 줄지 몰라서 버림</text>
+<text class="ts" x="340" y="448" text-anchor="middle" dominant-baseline="central">NAT가 막아 주는 것은 부수 효과일 뿐 보안 장치가 아니다 · 포트포워딩은 일부러 뚫은 구멍</text></svg></div>
+<div class="figcap"><b>그림 13.</b> 세 개념은 공유기의 변환표 하나로 정리된다. 집 공유기가 하는 일은 엄밀히는 NAPT이고, 포트포워딩은 그 표에 들어오는 쪽 항목을 손으로 박아 둔 것이다.<ul class="read"><li>NAT(기본) = 주소만 1:1 · NAPT = 주소 + 포트, N:1 · 포트포워딩 = NAPT 표의 고정 항목</li><li>관문 Q4의 답: 외부 21022로 온 패킷을 공유기가 표에서 찾아 .10:22로 목적지를 바꿔 넘긴다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="홈서버 · 녹취 현장에서 NAT 때문에 생기는 문제 세 가지"><defs><marker id="m44" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-amber"><rect x="40" y="30" width="190" height="90" rx="8" stroke-width="0.5"/><text class="th" x="135" y="56" text-anchor="middle" dominant-baseline="central">헤어핀 NAT</text><text class="ts" x="135" y="75" text-anchor="middle" dominant-baseline="central">안에서 공인IP:21022 실패</text><text class="ts" x="135" y="94" text-anchor="middle" dominant-baseline="central">→ 안에서는 .10:22로 직접</text></g>
+<g class="c-coral"><rect x="245" y="30" width="190" height="90" rx="8" stroke-width="0.5"/><text class="th" x="340" y="56" text-anchor="middle" dominant-baseline="central">CGNAT</text><text class="ts" x="340" y="75" text-anchor="middle" dominant-baseline="central">WAN IP가 100.64.x.x</text><text class="ts" x="340" y="94" text-anchor="middle" dominant-baseline="central">→ 포트포워딩이 소용없음</text></g>
+<g class="c-purple"><rect x="450" y="30" width="190" height="90" rx="8" stroke-width="0.5"/><text class="th" x="545" y="56" text-anchor="middle" dominant-baseline="central">SIP 한쪽 통화</text><text class="ts" x="545" y="75" text-anchor="middle" dominant-baseline="central">SDP 본문 속 사설 IP는 안 바뀜</text><text class="ts" x="545" y="94" text-anchor="middle" dominant-baseline="central">→ SIP ALG · STUN · 끄기도</text></g>
+<text class="ts" x="40" y="160" dominant-baseline="central">녹취 미러링은 NAT 안쪽에서 받는지 바깥쪽에서 받는지에 따라 보이는 IP가 다르다</text>
+<text class="ts" x="40" y="184" dominant-baseline="central">→ 연동 설계 때 미러 지점을 먼저 정하고, 통화 구분 기준(IP + 포트)을 그 지점의 주소로 맞춘다</text>
+<text class="ts" x="40" y="216" dominant-baseline="central">확인: conntrack -L (리눅스가 NAT를 할 때 현재 변환표) · 공유기 WAN IP와 "내 IP 확인" 결과 비교</text></svg></div>
+<div class="figcap"><b>그림 14.</b> 현장에서 NAT 때문에 생기는 문제들.</div>
+<div class="fig"><svg viewBox="0 0 680 460" role="img" aria-label="NAT · NAPT · 포트포워딩의 역사"><defs><marker id="m45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="390" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">1994</text>
+<g class="c-gray"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">기본 NAT (RFC 1631)</text><text class="ts" x="144" y="64.5" dominant-baseline="central">IPv4 고갈에 대한 임시 대책: 사설 주소와 공인 주소를 1:1로 변환</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">1990년대 중반</text>
+<g class="c-teal"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">리눅스 IP 마스커레이드</text><text class="ts" x="144" y="128.5" dominant-baseline="central">PC 여러 대가 공인 IP 하나를 공유 (포트로 구분 = NAPT)</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">1999</text>
+<g class="c-teal"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">용어 정리 (RFC 2663)</text><text class="ts" x="144" y="192.5" dominant-baseline="central">NAT(주소만 바꿈)와 NAPT(주소와 포트를 함께 바꿈)를 구분</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">2001</text>
+<g class="c-coral"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">UPnP IGD</text><text class="ts" x="144" y="256.5" dominant-baseline="central">기기가 공유기에 포트포워딩을 자동으로 요청 (게임기 · 메신저)</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">2003</text>
+<g class="c-coral"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">STUN (RFC 3489)</text><text class="ts" x="144" y="320.5" dominant-baseline="central">VoIP가 NAT를 넘는 방법: 내 공인 주소와 포트를 알아내기</text></g>
+<text class="ts" x="96" y="375" text-anchor="end" dominant-baseline="central">2012</text>
+<g class="c-teal"><rect x="130" y="350" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="365.5" dominant-baseline="central">CGNAT (100.64.0.0/10)</text><text class="ts" x="144" y="384.5" dominant-baseline="central">ISP가 NAT를 한 번 더 함 → 집에서 포트포워딩을 해도 안 열림</text></g>
+<rect x="130" y="429" width="14" height="14" rx="3" style="fill:var(--gr-s)"/>
+<text class="ts" x="152" y="436" dominant-baseline="central">주소만 변환</text>
+<rect x="253.36" y="429" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="275.36" y="436" dominant-baseline="central">포트까지 변환 (NAPT)</text>
+<rect x="438.16" y="429" width="14" height="14" rx="3" style="fill:var(--co-s)"/>
+<text class="ts" x="460.16" y="436" dominant-baseline="central">들어오는 쪽 문제 해결</text></svg></div>
+<div class="figcap"><b>그림 15.</b> 모두 IPv4 주소 부족이라는 같은 문제에서 출발했다.</div>
+<pre><code># Rocky Linux를 라우터로 쓸 때 (firewalld)
+firewall-cmd --add-masquerade
+firewall-cmd --add-forward-port=port=21022:proto=tcp:toport=22:toaddr=192.168.50.10
+conntrack -L     # 현재 변환표 (conntrack-tools)</code></pre>
+</div>
+<div class="panel"><p class="ptitle">핵심 정리</p><ul class="sum"><li>계층 번호보다 "누가 읽느냐"로 구분한다 — TCP · QUIC · RTP의 위치가 저절로 정리된다</li><li>포트 학습에서 체화할 것: 5-튜플 · listen과 방화벽은 별개 층 · bind 주소</li><li>공간 크기는 "응답을 못 보는 공격"에만 방어가 된다 — 비밀번호 · 토큰 길이에도 같은 기준</li><li>용어를 만나면 규칙(프로토콜) · 번호(식별자) · 장비 · 도구 중 무엇인지부터 분류한다</li></ul></div>
+<footer><a href="../">← dev-study 목차</a> · <a href="network-map.html">STAGE 2 전체 지도</a> · <a href="glossary.html">STAGE 2 용어 사전</a> · 참고: RFC 768 · 791 · 793 · 1631 · 1918 · 2460 · 2663 · 3489 · 6056 · 6335 · 6598 · Kurose · Ross, Computer Networking · ip-sysctl (Linux 커널 문서) · 배경지식은 별도 자료로 보충해 직접 정리</footer>
+</main>
+<script src="glossary-link.js"></script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237A5230'/%3E%3Cpath d='M7 12 L8.5 4.5 L13 9 Z M25 12 L23.5 4.5 L19 9 Z' fill='%23F3E6D3'/%3E%3Cellipse cx='16' cy='19' rx='9.5' ry='10' fill='%23F3E6D3'/%3E%3Cellipse cx='16' cy='25' rx='5' ry='3.6' fill='%23DDBF97'/%3E%3Ccircle cx='11.8' cy='15.5' r='4.2' fill='%23fff' stroke='%234A3220' stroke-width='1.2'/%3E%3Ccircle cx='20.2' cy='15.5' r='4.2' fill='%23fff' stroke='%234A3220' stroke-width='1.2'/%3E%3Ccircle cx='12.4' cy='15.9' r='2' fill='%232B1D12'/%3E%3Ccircle cx='20.8' cy='15.9' r='2' fill='%232B1D12'/%3E%3Cpath d='M14.6 19.2 L17.4 19.2 L16 21.8 Z' fill='%23EF9F27'/%3E%3C/svg%3E">
+<title>홉 · 게이트웨이 · 라우팅 · ICMP · ARPANET 질문 정리</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap">
+<style>
+:root{--bg:#FAFAF8;--fg:#1F1E1B;--muted:#5F5E5A;--line:#73726c;--b:#B4B2A9;--card:#FFFFFF;--border:#D9D7CF;
+--pu-f:#EEEDFE;--pu-s:#534AB7;--pu-t:#3C3489;--te-f:#E1F5EE;--te-s:#0F6E56;--te-t:#085041;--co-f:#FAECE7;--pk-f:#FBEAF0;--pk-s:#993556;--pk-t:#72243E;--co-s:#993C1D;--co-t:#712B13;--gr-f:#F1EFE8;--gr-s:#5F5E5A;--gr-t:#444441;--am-f:#FAEEDA;--am-s:#854F0B;--am-t:#633806;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1A18;--fg:#ECEAE3;--muted:#B4B2A9;--line:#9c9a92;--b:#5F5E5A;--card:#242422;--border:#3A3936;
+--pu-f:#3C3489;--pu-s:#AFA9EC;--pu-t:#EEEDFE;--te-f:#085041;--te-s:#5DCAA5;--te-t:#E1F5EE;--co-f:#712B13;--pk-f:#72243E;--pk-s:#ED93B1;--pk-t:#FBEAF0;--co-s:#F0997B;--co-t:#FAECE7;--gr-f:#444441;--gr-s:#B4B2A9;--gr-t:#F1EFE8;--am-f:#633806;--am-s:#EF9F27;--am-t:#FAEEDA;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:24px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:2px solid var(--pu-s);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;margin-left:6px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--border);padding:0;border:none}
+.dot.on{background:var(--fg)}
+#stitle{font-size:17px;font-weight:500;margin-top:12px}
+#sdesc{font-size:15px;color:var(--muted);min-height:96px}
+.ptitle{font-size:17px;font-weight:500;margin:0 0 6px}
+.sum{margin:0;padding-left:20px;font-size:15px}.sum li{margin:3px 0}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
+.t{font-size:14px;fill:var(--fg)}.ts{font-size:12px;fill:var(--muted)}.th{font-size:14px;font-weight:500;fill:var(--fg)}
+.arr{stroke:var(--line);stroke-width:1.5;fill:none}
+.c-purple>rect,rect.c-purple{fill:var(--pu-f);stroke:var(--pu-s)}.c-purple>.th{fill:var(--pu-t)}.c-purple>.ts{fill:var(--pu-s)}
+.c-teal>rect,rect.c-teal{fill:var(--te-f);stroke:var(--te-s)}.c-teal>.th{fill:var(--te-t)}.c-teal>.ts{fill:var(--te-s)}
+.c-coral>rect,rect.c-coral{fill:var(--co-f);stroke:var(--co-s)}.c-coral>.th{fill:var(--co-t)}.c-coral>.ts{fill:var(--co-s)}
+.c-pink>rect{fill:var(--pk-f);stroke:var(--pk-s)}.c-pink>.th{fill:var(--pk-t)}.c-pink>.ts{fill:var(--pk-s)}
+.c-gray>rect,rect.c-gray{fill:var(--gr-f);stroke:var(--gr-s)}.c-gray>.th{fill:var(--gr-t)}.c-gray>.ts{fill:var(--gr-s)}
+.c-amber>rect,rect.c-amber{fill:var(--am-f);stroke:var(--am-s)}.c-amber>.th{fill:var(--am-t)}.c-amber>.ts{fill:var(--am-s)}
+.el{transition:opacity .3s}.dim .el{opacity:.13}.dim .el.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.el{transition:none}}
+footer{font-size:13px;color:var(--muted);margin-top:24px} a{color:var(--pu-s)}
+.qa{margin:0 0 6px;font-size:16px;font-weight:500}
+.qa span{color:var(--pu-s);margin-right:6px}
+.ans{font-size:15px;margin:0}
+.ans p{margin:6px 0}
+.ans ul{margin:6px 0;padding-left:20px}.ans li{margin:3px 0}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;overflow-x:auto;margin:8px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.figcap{font-size:13px;color:var(--muted);margin:8px 0 0}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.terms a{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--fg)}
+.terms a:hover{border-color:var(--pu-s);color:var(--pu-s)}
+
+.c-blue>rect,rect.c-blue{fill:var(--pu-f);stroke:var(--pu-s)}.c-blue>.th{fill:var(--pu-t)}.c-blue>.ts{fill:var(--pu-s)}
+.c-teal>circle{fill:var(--te-f);stroke:var(--te-s)}.c-gray>circle{fill:var(--gr-f);stroke:var(--gr-s)}.c-amber>circle{fill:var(--am-f);stroke:var(--am-s)}.c-coral>circle{fill:var(--co-f);stroke:var(--co-s)}.c-blue>circle,.c-purple>circle{fill:var(--pu-f);stroke:var(--pu-s)}
+.c-teal>.th{fill:var(--te-t)}.c-gray>.th{fill:var(--gr-t)}.c-amber>.th{fill:var(--am-t)}.c-coral>.th{fill:var(--co-t)}
+.fig{margin:6px 0 4px}.fig svg{width:100%;height:auto;display:block}
+.lbl{font-size:12px;fill:var(--muted)}
+.dash{stroke-dasharray:5 4}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:13px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--fg)}
+.toc a:hover{border-color:var(--pu-s);color:var(--pu-s)}
+h2{font-size:19px;font-weight:500;margin:28px 0 10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.tbl th,.tbl td{border-top:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{font-weight:500;color:var(--muted);font-size:13px}
+.hist{border-left:3px solid var(--am-s);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.hist b{color:var(--am-t)}
+.warn{background:var(--am-f);color:var(--am-t);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.tail{border-left:3px solid var(--pu-s);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.tail b{color:var(--pu-t)}
+
+:root{--zone:#EEF1DF;--zone-s:#8E9A6B;--zone-e:#D9DEC2;--zone-e2:#CDD3B3;--sv-t:#E9EAEC;--sv-l:#C9CCD1;--sv-r:#A9AEB6;--dev-s:#5C6168;
+--sv-tl:#BFE3D6;--sv-tr:#8FC9B5;--sv-al:#F1D9AE;--sv-ar:#DDBB82;--fw-t:#E9A08C;--fw-l:#C9553A;--fw-r:#A9442D;--fw-s:#7C2E1C;--flame:#F2A93B;
+--rt-t:#B7BCC4;--rt-s:#8C939C;--sw-t:#E4E7EA;--sw-l:#C4C9CF;--sw-r:#A5ACB4;--sw-a:#5C6168;--mon:#7DA7D9;--db-t:#C9D9EE;--db-s:#9DB5D6;
+--cloud:#F4F5F6;--person:#6FA8DC;--person-h:#F2C7A5;--bus:#7A7F87;--wan:#FBF4E6;--man:#EFEEFB}
+@media (prefers-color-scheme:dark){:root{--zone:#2B3022;--zone-s:#7E8A5E;--zone-e:#22261B;--zone-e2:#1C2016;--sv-t:#5A5E64;--sv-l:#44484E;--sv-r:#35393E;--dev-s:#9AA0A8;
+--sv-tl:#2E5E50;--sv-tr:#22483D;--sv-al:#6B5326;--sv-ar:#54401C;--fw-t:#A9553F;--fw-l:#8A3A26;--fw-r:#6E2E1E;--fw-s:#E39A86;--rt-t:#6A7078;--rt-s:#50555C;
+--sw-t:#55595F;--sw-l:#45494E;--sw-r:#383B40;--sw-a:#D6D9DD;--mon:#3E6A9E;--db-t:#3C5070;--db-s:#2E3E58;--cloud:#2A2B2D;--person:#3E78AE;--person-h:#C9A07F;--bus:#9AA0A8;--wan:#2E2818;--man:#26253A}}
+.zt{font-size:13px;font-weight:500;fill:var(--zone-s)}
+.dl{font-size:11.5px;fill:var(--fg)}
+.cap2{font-size:12px;fill:var(--muted)}
+
+.read{margin:6px 0 0;padding-left:18px}.read li{margin:2px 0}
+.figcap b{color:var(--fg);font-weight:500}
+.fig a:hover rect{stroke-width:1.5}
+.c-purple>circle{fill:var(--pu-f);stroke:var(--pu-s)}
+.leader{stroke:var(--line);stroke-width:.6;stroke-dasharray:3 3;fill:none}
+.chk{list-style:none;padding:0;margin:6px 0}.chk li{margin:4px 0;font-size:15px}
+.chk .fx{color:var(--co-s);font-weight:500;margin-right:6px}.chk .ok{color:var(--te-s);font-weight:500;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>홉 · 게이트웨이 · 라우팅 · ICMP · ARPANET 질문 정리</h1>
+<p class="sub">홉의 의미, 게이트웨이가 없을 때, DHCP 임대의 주체, 라우팅 테이블을 가진 쪽, 라우팅의 개념과 역사, IMP의 라우팅, 회선 · 패킷 교환, ICMP, ARPANET의 탄생과 운영을 그림 22장으로 정리 · STAGE 2 네트워크 · 2026-12-07</p>
+<ul class="toc"><li><a href="#boot">PC가 켜져서 웹에 닿기까지</a></li><li><a href="#hop">홉의 의미</a></li><li><a href="#gw">게이트웨이가 없으면</a></li><li><a href="#dhcp">DHCP 임대의 주체</a></li><li><a href="#rtable">라우팅 테이블은 누가 가지고 있나</a></li><li><a href="#routing">라우팅의 개념 · 왜 필요한가 · 역사</a></li><li><a href="#imp">ARPANET의 IMP는 어떻게 라우팅했나</a></li><li><a href="#cs">회선 교환과 패킷 교환</a></li><li><a href="#icmp">ICMP의 개념과 역사</a></li><li><a href="#arpanet">ARPANET은 왜 생겼고 어떻게 운영됐나</a></li></ul>
+<div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>홉 = 라우터 하나를 지나는 것. 지날 때마다 TTL −1, MAC 새로, IP 주소는 그대로</li><li>게이트웨이 = 대역 밖으로 나가는 유일한 출구. 없으면 외부로는 패킷이 아예 안 나간다(Network is unreachable)</li><li>DHCP 임대의 주체 = DHCP 서버라는 역할. 공유기는 라우터 · 스위치 · DHCP · DNS 포워더 · NAT · AP를 한 상자에 넣은 것</li><li>라우팅 테이블은 IP를 쓰는 모든 장비가 가진다. 각자 다음 홉만 정하고, 전체 경로를 아는 장비는 없다</li><li>IMP는 신뢰를 망이 책임졌고 TCP/IP는 끝단에 넘겼다. ICMP는 버리기만 하는 IP의 유일한 피드백 통로</li></ul></div>
+<h2 id="boot">1. PC가 켜져서 웹에 닿기까지</h2>
+<div class="panel"><p class="qa"><span>Q.</span>라우터에서 홉 단위의 의미, 게이트웨이가 없을 때, DNS · ARP와의 관계를 한 흐름으로 보면?</p><div class="fig"><svg viewBox="0 0 680 396" role="img" aria-label="PC가 켜져서 웹 서버에 닿기까지의 다섯 단계"><defs><marker id="m10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="326" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">단계 1</text>
+<g class="c-teal"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">DHCP 임대 (DORA, 브로드캐스트)</text><text class="ts" x="144" y="64.5" dominant-baseline="central">공유기 DHCP 서버에게 IP · 마스크 · 게이트웨이 · DNS를 받음</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">단계 2</text>
+<g class="c-gray"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">목적지가 같은 대역인가? (라우팅 테이블)</text><text class="ts" x="144" y="128.5" dominant-baseline="central">IP AND 마스크로 비교 → 다른 대역이면 게이트웨이로</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">단계 3</text>
+<g class="c-teal"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">ARP: 게이트웨이(192.168.50.1)의 MAC은?</text><text class="ts" x="144" y="192.5" dominant-baseline="central">네이버 서버의 MAC은 묻지 않음. 같은 대역 안에서만 물음</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">단계 4</text>
+<g class="c-purple"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">DNS 질의: naver.com의 IP는?</text><text class="ts" x="144" y="256.5" dominant-baseline="central">질의 패킷도 게이트웨이 MAC으로 나감 (DNS도 IP 통신)</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">단계 5</text>
+<g class="c-purple"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">실제 전송: 라우터를 하나 지날 때마다 1홉</text><text class="ts" x="144" y="320.5" dominant-baseline="central">TTL 64 → 63 → 62 … 0이 되면 폐기</text></g>
+<rect x="130" y="365" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="152" y="372" dominant-baseline="central">L2: 같은 대역 안 (브로드캐스트 · MAC)</text>
+<rect x="402.16" y="365" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="424.16" y="372" dominant-baseline="central">L3: 라우터를 넘어감 (IP)</text></svg></div>
+<div class="figcap"><b>그림 1.</b> 오늘 질문이 모두 이 다섯 단계 안에 있다.<ul class="read"><li>청록(1 · 3단계)은 같은 대역 안에서 끝나는 일, 보라(4 · 5단계)는 라우터를 넘어가는 일</li><li>2단계 판단(같은 대역인가)이 갈림길: 다르면 3단계에서 상대가 아니라 게이트웨이의 MAC을 묻는다</li></ul></div>
+</div>
+<h2 id="hop">2. 홉의 의미</h2>
+<div class="panel"><p class="qa"><span>Q.</span>라우터에서 "홉 단위"란 정확히 무엇인가?</p><div class="fig"><svg viewBox="0 0 680 430" role="img" aria-label="홉: PC에서 공유기와 ISP 라우터를 거쳐 네이버 서버로 갈 때 구간마다 바뀌는 헤더"><defs><marker id="m11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><polygon points="50.7,142.0 120.0,182.0 120.0,176.0 50.7,136.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:1"/><polygon points="189.3,142.0 120.0,182.0 120.0,176.0 189.3,136.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:1"/><polygon points="120.0,96.0 189.3,136.0 120.0,176.0 50.7,136.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><text class="zt" x="120.0" y="198.0" text-anchor="middle">집 LAN 192.168.50.0/24</text>
+<polygon points="275.9,142.0 345.2,182.0 345.2,176.0 275.9,136.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:1"/><polygon points="414.4,142.0 345.2,182.0 345.2,176.0 414.4,136.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:1"/><polygon points="345.2,96.0 414.4,136.0 345.2,176.0 275.9,136.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><text class="zt" x="345.2" y="198.0" text-anchor="middle">ISP 망</text>
+<polygon points="501.1,142.0 570.3,182.0 570.3,176.0 501.1,136.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:1"/><polygon points="639.6,142.0 570.3,182.0 570.3,176.0 639.6,136.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:1"/><polygon points="570.3,96.0 639.6,136.0 570.3,176.0 501.1,136.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><text class="zt" x="570.3" y="198.0" text-anchor="middle">네이버 IDC</text>
+<polygon points="87.1,116.0 106.1,127.0 106.1,111.0 87.1,100.0" style="fill:var(--mon);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="108.7,125.5 106.1,127.0 106.1,111.0 108.7,109.5" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="89.7,98.5 108.7,109.5 106.1,111.0 87.1,100.0" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="89.7,129.5 98.3,134.5 98.3,131.5 89.7,126.5" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="105.3,130.5 98.3,134.5 98.3,131.5 105.3,127.5" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="96.6,122.5 105.3,127.5 98.3,131.5 89.7,126.5" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="95.3,126.8 97.9,128.2 97.9,122.2 95.3,120.8" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="99.6,127.2 97.9,128.2 97.9,122.2 99.6,121.2" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="97.1,119.8 99.6,121.2 97.9,122.2 95.3,120.8" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="322.6,134.0 348.6,149.0 348.6,135.0 322.6,120.0" style="fill:var(--sw-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="367.7,138.0 348.6,149.0 348.6,135.0 367.7,124.0" style="fill:var(--sw-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="341.7,109.0 367.7,124.0 348.6,135.0 322.6,120.0" style="fill:var(--rt-t);stroke:var(--dev-s);stroke-width:0.6"/><circle cx="327.8" cy="133.0" r="1.2" style="fill:var(--te-s)"/><circle cx="332.2" cy="135.5" r="1.2" style="fill:var(--te-s)"/><circle cx="336.5" cy="138.0" r="1.2" style="fill:var(--te-s)"/><circle cx="340.8" cy="140.5" r="1.2" style="fill:var(--te-s)"/>
+<polygon points="553.0,136.0 570.3,146.0 570.3,102.0 553.0,92.0" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="587.7,136.0 570.3,146.0 570.3,102.0 587.7,92.0" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="570.3,82.0 587.7,92.0 570.3,102.0 553.0,92.0" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/><line x1="554.7" y1="126.0" x2="568.6" y2="134.0" style="stroke:var(--dev-s);stroke-width:.6"/><line x1="554.7" y1="115.0" x2="568.6" y2="123.0" style="stroke:var(--dev-s);stroke-width:.6"/><line x1="554.7" y1="104.0" x2="568.6" y2="112.0" style="stroke:var(--dev-s);stroke-width:.6"/>
+<polygon points="123.5,142.0 149.4,157.0 149.4,149.0 123.5,134.0" style="fill:var(--sw-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="168.5,146.0 149.4,157.0 149.4,149.0 168.5,138.0" style="fill:var(--sw-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="142.5,123.0 168.5,138.0 149.4,149.0 123.5,134.0" style="fill:var(--rt-t);stroke:var(--dev-s);stroke-width:0.6"/><line x1="146.0" y1="127.0" x2="146.0" y2="113.0" style="stroke:var(--dev-s);stroke-width:1.6;stroke-linecap:round"/><line x1="161.6" y1="136.0" x2="161.6" y2="122.0" style="stroke:var(--dev-s);stroke-width:1.6;stroke-linecap:round"/><circle cx="128.7" cy="141.0" r="1.2" style="fill:var(--te-s)"/><circle cx="133.0" cy="143.5" r="1.2" style="fill:var(--te-s)"/><circle cx="137.3" cy="146.0" r="1.2" style="fill:var(--te-s)"/><circle cx="141.7" cy="148.5" r="1.2" style="fill:var(--te-s)"/>
+<text class="th" x="87.9164" y="107.75" text-anchor="end" dominant-baseline="central">내 PC (.7)</text>
+<text class="th" x="159.981" y="104" dominant-baseline="central">공유기 · 1홉</text>
+<text class="th" x="345.167" y="100" text-anchor="middle" dominant-baseline="central">ISP 라우터 · 2홉</text>
+<text class="th" x="570.333" y="72" text-anchor="middle" dominant-baseline="central">네이버 서버</text>
+<line class="arr" x1="94.8853" y1="117.5" x2="145.981" y2="136" style="stroke:var(--te-s);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#m11)"/>
+<line class="arr" x1="145.981" y1="136" x2="345.167" y2="122" style="stroke:var(--te-s);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#m11)"/>
+<line class="arr" x1="345.167" y1="122" x2="570.333" y2="114" style="stroke:var(--te-s);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#m11)"/>
+<rect x="40" y="252" width="190" height="112" rx="8" style="fill:var(--card);stroke:var(--border)"/>
+<text class="th" x="54" y="272" dominant-baseline="central">구간 1: PC → 공유기</text>
+<text class="ts" x="54" y="298" dominant-baseline="central" style="fill:var(--te-s)">목적 IP: 네이버 (그대로)</text>
+<text class="ts" x="54" y="320" dominant-baseline="central" style="fill:var(--co-s)">목적 MAC: 공유기</text>
+<text class="ts" x="54" y="342" dominant-baseline="central" style="fill:var(--am-s)">TTL 64</text>
+<rect x="245" y="252" width="190" height="112" rx="8" style="fill:var(--card);stroke:var(--border)"/>
+<text class="th" x="259" y="272" dominant-baseline="central">구간 2: 공유기 → ISP</text>
+<text class="ts" x="259" y="298" dominant-baseline="central" style="fill:var(--te-s)">목적 IP: 네이버 (그대로)</text>
+<text class="ts" x="259" y="320" dominant-baseline="central" style="fill:var(--co-s)">목적 MAC: ISP 라우터</text>
+<text class="ts" x="259" y="342" dominant-baseline="central" style="fill:var(--am-s)">TTL 63</text>
+<rect x="450" y="252" width="190" height="112" rx="8" style="fill:var(--card);stroke:var(--border)"/>
+<text class="th" x="464" y="272" dominant-baseline="central">구간 3: ISP → 서버</text>
+<text class="ts" x="464" y="298" dominant-baseline="central" style="fill:var(--te-s)">목적 IP: 네이버 (그대로)</text>
+<text class="ts" x="464" y="320" dominant-baseline="central" style="fill:var(--co-s)">목적 MAC: 네이버 서버</text>
+<text class="ts" x="464" y="342" dominant-baseline="central" style="fill:var(--am-s)">TTL 62</text>
+<text class="ts" x="340" y="392" text-anchor="middle" dominant-baseline="central">IP 주소는 끝까지 그대로 · MAC은 구간마다 새로 · TTL은 라우터를 지날 때마다 1씩 감소</text>
+<text class="ts" x="340" y="414" text-anchor="middle" dominant-baseline="central">스위치(공유기 안 LAN 포트 포함)는 홉에 들어가지 않는다</text></svg></div>
+<div class="figcap"><b>그림 2.</b> 홉 = 라우터 하나를 지나는 것. 지날 때마다 헤더에서 바뀌는 것과 안 바뀌는 것이 정해져 있다.<ul class="read"><li>라우터는 넘길 때 TTL을 1 줄이고 MAC 헤더를 새로 쓴다</li><li>TTL은 루프 방지용 수명 · traceroute는 TTL을 1, 2, 3…으로 보내 홉을 센다</li><li>홉 수는 중계 횟수일 뿐 거리 · 속도가 아니다</li></ul></div>
+<pre><code>traceroute -n 8.8.8.8     # 홉마다 한 줄
+ip route                  # default via 192.168.50.1 = 게이트웨이</code></pre>
+</div>
+<h2 id="gw">3. 게이트웨이가 없으면</h2>
+<div class="panel"><p class="qa"><span>Q.</span>기본 게이트웨이가 없으면 어떻게 되나? DNS · ARP와 엮으면?</p><div class="fig"><svg viewBox="0 0 680 300" role="img" aria-label="기본 게이트웨이가 없을 때 목적지별로 일어나는 일"><defs><marker id="m12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="20" width="220" height="52" rx="8" stroke-width="0.5"/><text class="th" x="150" y="46" text-anchor="middle" dominant-baseline="central">같은 대역 (192.168.50.10)</text></g>
+<line class="arr" x1="262" y1="46" x2="296" y2="46" marker-end="url(#m12)"/>
+<g class="c-teal"><rect x="300" y="20" width="340" height="52" rx="8" stroke-width="0.5"/><text class="th" x="470" y="36.5" text-anchor="middle" dominant-baseline="central">정상 통신</text><text class="ts" x="470" y="55.5" text-anchor="middle" dominant-baseline="central">ARP로 상대 MAC을 직접 얻음</text></g>
+<g class="c-gray"><rect x="40" y="86" width="220" height="52" rx="8" stroke-width="0.5"/><text class="th" x="150" y="112" text-anchor="middle" dominant-baseline="central">다른 대역 (8.8.8.8)</text></g>
+<line class="arr" x1="262" y1="112" x2="296" y2="112" marker-end="url(#m12)"/>
+<g class="c-coral"><rect x="300" y="86" width="340" height="52" rx="8" stroke-width="0.5"/><text class="th" x="470" y="102.5" text-anchor="middle" dominant-baseline="central">Network is unreachable</text><text class="ts" x="470" y="121.5" text-anchor="middle" dominant-baseline="central">경로가 없어 패킷을 아예 안 내보냄</text></g>
+<g class="c-gray"><rect x="40" y="152" width="220" height="52" rx="8" stroke-width="0.5"/><text class="th" x="150" y="178" text-anchor="middle" dominant-baseline="central">DNS 서버 = 8.8.8.8</text></g>
+<line class="arr" x1="262" y1="178" x2="296" y2="178" marker-end="url(#m12)"/>
+<g class="c-coral"><rect x="300" y="152" width="340" height="52" rx="8" stroke-width="0.5"/><text class="th" x="470" y="168.5" text-anchor="middle" dominant-baseline="central">DNS 실패</text><text class="ts" x="470" y="187.5" text-anchor="middle" dominant-baseline="central">이름 조회 자체가 못 나감</text></g>
+<g class="c-gray"><rect x="40" y="218" width="220" height="52" rx="8" stroke-width="0.5"/><text class="th" x="150" y="244" text-anchor="middle" dominant-baseline="central">DNS 서버 = 공유기</text></g>
+<line class="arr" x1="262" y1="244" x2="296" y2="244" marker-end="url(#m12)"/>
+<g class="c-amber"><rect x="300" y="218" width="340" height="52" rx="8" stroke-width="0.5"/><text class="th" x="470" y="234.5" text-anchor="middle" dominant-baseline="central">이름은 풀림 · 접속 실패</text><text class="ts" x="470" y="253.5" text-anchor="middle" dominant-baseline="central">공유기가 대신 물어 줌, 그 뒤가 막힘</text></g>
+<text class="ts" x="40" y="290" dominant-baseline="central">ARP는 같은 대역 안에서만 쓸 수 있다 → 대역 밖으로 나가는 유일한 출구가 게이트웨이</text></svg></div>
+<div class="figcap"><b>그림 3.</b> 목적지에 따라 결과가 네 가지로 갈린다.<ul class="read"><li>외부 IP로는 ARP조차 하지 않는다 — 원래도 외부로 갈 때는 게이트웨이 MAC만 묻기 때문</li><li>마지막 줄(이름은 풀리는데 접속 실패)은 현장 진단에 쓸모 있다: nslookup은 되는데 curl이 안 되면 DNS가 아니라 라우팅을 본다</li></ul></div>
+<pre><code># 같은 LAN 또는 콘솔에서만 (외부 SSH로 붙어 있으면 끊긴다)
+sudo ip route del default
+ping 8.8.8.8          # Network is unreachable
+ping 192.168.50.1     # 같은 대역이라 정상
+sudo nmcli con up &lt;연결이름&gt;   # 복구</code></pre>
+</div>
+<h2 id="dhcp">4. DHCP 임대의 주체</h2>
+<div class="panel"><p class="qa"><span>Q.</span>DHCP는 임대한다는데, 빌려주는 주체는 누구인가? 내부망에는 공유기밖에 없는데?</p><div class="fig"><svg viewBox="0 0 680 360" role="img" aria-label="공유기는 역할 여러 개를 한 상자에 넣은 것이고, DHCP 임대는 두 층으로 일어난다"><defs><marker id="m13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="20" width="380" height="220" rx="14" fill="none" stroke="var(--b)" stroke-dasharray="5 4" stroke-width="0.8"/>
+<text class="th" x="56" y="40" dominant-baseline="central">공유기 한 대 = 역할 여러 개</text>
+<g class="c-purple"><rect x="60" y="50" width="164" height="52" rx="8" stroke-width="0.5"/><text class="th" x="142" y="66.5" text-anchor="middle" dominant-baseline="central">라우터</text><text class="ts" x="142" y="85.5" text-anchor="middle" dominant-baseline="central">LAN ↔ WAN · 1홉</text></g>
+<g class="c-gray"><rect x="236" y="50" width="164" height="52" rx="8" stroke-width="0.5"/><text class="th" x="318" y="66.5" text-anchor="middle" dominant-baseline="central">스위치</text><text class="ts" x="318" y="85.5" text-anchor="middle" dominant-baseline="central">LAN 포트들</text></g>
+<g class="c-teal"><rect x="60" y="112" width="164" height="52" rx="8" stroke-width="0.5"/><text class="th" x="142" y="128.5" text-anchor="middle" dominant-baseline="central">DHCP 서버</text><text class="ts" x="142" y="147.5" text-anchor="middle" dominant-baseline="central">IP 임대 (dnsmasq 등)</text></g>
+<g class="c-gray"><rect x="236" y="112" width="164" height="52" rx="8" stroke-width="0.5"/><text class="th" x="318" y="128.5" text-anchor="middle" dominant-baseline="central">DNS 포워더</text><text class="ts" x="318" y="147.5" text-anchor="middle" dominant-baseline="central">대신 물어 줌</text></g>
+<g class="c-purple"><rect x="60" y="174" width="164" height="52" rx="8" stroke-width="0.5"/><text class="th" x="142" y="190.5" text-anchor="middle" dominant-baseline="central">NAT</text><text class="ts" x="142" y="209.5" text-anchor="middle" dominant-baseline="central">사설 ↔ 공인</text></g>
+<g class="c-gray"><rect x="236" y="174" width="164" height="52" rx="8" stroke-width="0.5"/><text class="th" x="318" y="190.5" text-anchor="middle" dominant-baseline="central">무선 AP</text><text class="ts" x="318" y="209.5" text-anchor="middle" dominant-baseline="central">Wi-Fi</text></g>
+<g class="c-teal"><rect x="460" y="30" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="550" y="46.5" text-anchor="middle" dominant-baseline="central">ISP의 DHCP 서버</text><text class="ts" x="550" y="65.5" text-anchor="middle" dominant-baseline="central">공인 IP를 빌려줌</text></g>
+<line class="arr" x1="550" y1="84" x2="550" y2="112" marker-end="url(#m13)"/>
+<g class="c-purple"><rect x="460" y="116" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="550" y="132.5" text-anchor="middle" dominant-baseline="central">공유기 WAN 쪽</text><text class="ts" x="550" y="151.5" text-anchor="middle" dominant-baseline="central">손님 (공인 IP 임대)</text></g>
+<g class="c-teal"><rect x="460" y="186" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="550" y="202.5" text-anchor="middle" dominant-baseline="central">공유기 LAN 쪽</text><text class="ts" x="550" y="221.5" text-anchor="middle" dominant-baseline="central">주인 (사설 IP 임대)</text></g>
+<line class="arr" x1="550" y1="240" x2="550" y2="268" marker-end="url(#m13)"/>
+<g class="c-gray"><rect x="460" y="272" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="550" y="288.5" text-anchor="middle" dominant-baseline="central">PC · 홈서버 · 폰</text><text class="ts" x="550" y="307.5" text-anchor="middle" dominant-baseline="central">192.168.50.x 임대</text></g>
+<line x1="452" y1="177" x2="648" y2="177" stroke="var(--line)" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text class="th" x="40" y="270" dominant-baseline="central">빌려주는 주체 = DHCP 서버라는 역할(프로그램)</text>
+<text class="ts" x="40" y="294" dominant-baseline="central">집에서는 그 프로그램이 공유기 안에서 돌 뿐이다</text>
+<text class="ts" x="40" y="318" dominant-baseline="central">회사는 Windows Server · Kea · L3 스위치가 맡고,</text>
+<text class="ts" x="40" y="340" dominant-baseline="central">다른 대역이면 DHCP relay가 대신 전달한다</text></svg></div>
+<div class="figcap"><b>그림 4.</b> 공유기를 "장비 하나"로 보면 헷갈린다. 역할로 쪼개면 답이 보인다.<ul class="read"><li>빌려주는 주체는 DHCP 서버라는 역할(프로그램) · 집에서는 공유기 안에서 돌 뿐</li><li>임대는 두 층: 공유기 WAN 쪽 공인 IP도 ISP의 DHCP 서버에게 빌린 것</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 210" role="img" aria-label="DHCP 임대 기한과 갱신 시점: 50%에 유니캐스트 갱신, 87.5%에 브로드캐스트 재요청"><defs><marker id="m14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="60" y="70" width="280" height="26" rx="4" style="fill:var(--te-f);stroke:var(--te-s);stroke-width:.5"/>
+<rect x="340" y="70" width="210" height="26" style="fill:var(--am-f);stroke:var(--am-s);stroke-width:.5"/>
+<rect x="550" y="70" width="70" height="26" rx="4" style="fill:var(--co-f);stroke:var(--co-s);stroke-width:.5"/>
+<line x1="60" y1="62" x2="60" y2="104" stroke="var(--line)" stroke-width="1"/>
+<text class="th" x="60" y="50" dominant-baseline="central">0%</text>
+<text class="ts" x="60" y="122" dominant-baseline="central">임대 시작 (DORA)</text>
+<line x1="340" y1="62" x2="340" y2="104" stroke="var(--line)" stroke-width="1"/>
+<text class="th" x="340" y="50" text-anchor="middle" dominant-baseline="central">T1 50%</text>
+<text class="ts" x="340" y="122" text-anchor="middle" dominant-baseline="central">같은 서버에 갱신 요청</text>
+<line x1="550" y1="62" x2="550" y2="104" stroke="var(--line)" stroke-width="1"/>
+<text class="th" x="550" y="50" text-anchor="end" dominant-baseline="central">T2 87.5%</text>
+<text class="ts" x="550" y="122" text-anchor="end" dominant-baseline="central">아무 서버에 재요청</text>
+<line x1="620" y1="62" x2="620" y2="128" stroke="var(--line)" stroke-width="1"/>
+<text class="th" x="620" y="50" text-anchor="end" dominant-baseline="central">100%</text>
+<text class="ts" x="620" y="142" text-anchor="end" dominant-baseline="central">연장 못 하면 반납</text>
+<text class="ts" x="200" y="83" text-anchor="middle" dominant-baseline="central" style="fill:var(--te-t)">사용</text>
+<text class="ts" x="445" y="83" text-anchor="middle" dominant-baseline="central" style="fill:var(--am-t)">갱신 시도 (유니캐스트)</text>
+<text class="ts" x="60" y="168" dominant-baseline="central">왜 "임대"인가: 주소 풀은 유한하고 기기는 들어왔다 나간다 → 기한을 두고, 연장하지 않으면 풀로 회수</text>
+<text class="ts" x="60" y="192" dominant-baseline="central">고객사 서버를 고정 IP로 두는 이유: IP가 바뀌면 방화벽 정책 · 녹취 연동 · 라이선스가 한꺼번에 깨진다</text></svg></div>
+<div class="figcap"><b>그림 5.</b> 임대에는 기한이 있고, 기한 중간에 연장을 시도한다.<ul class="read"><li>DHCP가 UDP 브로드캐스트를 쓰는 이유: 클라이언트는 아직 IP가 없다(0.0.0.0 → 255.255.255.255)</li></ul></div>
+<pre><code>nmcli -f DHCP4 device show    # 받은 임대 내용 (서버 · 기한 · DNS)
+sudo tcpdump -n -e -i &lt;nic&gt; port 67 or port 68    # DORA 실물</code></pre>
+</div>
+<h2 id="rtable">5. 라우팅 테이블은 누가 가지고 있나</h2>
+<div class="panel"><p class="qa"><span>Q.</span>라우팅 테이블은 라우터만 갖나?</p><div class="fig"><svg viewBox="0 0 680 420" role="img" aria-label="라우팅 테이블은 IP로 통신하는 모든 장비가 각자 가진다"><defs><marker id="m15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><polygon points="89.4,291.0 193.3,351.0 193.3,345.0 89.4,285.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:1"/><polygon points="253.9,316.0 193.3,351.0 193.3,345.0 253.9,310.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:1"/><polygon points="150.0,250.0 253.9,310.0 193.3,345.0 89.4,285.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><text class="zt" x="193.3" y="367.0" text-anchor="middle">집 LAN</text>
+<polygon points="383.8,291.0 461.8,336.0 461.8,330.0 383.8,285.0" style="fill:var(--zone-e);stroke:var(--zone-s);stroke-width:1"/><polygon points="522.4,301.0 461.8,336.0 461.8,330.0 522.4,295.0" style="fill:var(--zone-e2);stroke:var(--zone-s);stroke-width:1"/><polygon points="444.4,250.0 522.4,295.0 461.8,330.0 383.8,285.0" style="fill:var(--zone);stroke:var(--zone-s);stroke-width:1"/><text class="zt" x="461.8" y="352.0" text-anchor="middle">ISP 망</text>
+<polygon points="134.4,265.0 153.5,276.0 153.5,260.0 134.4,249.0" style="fill:var(--mon);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="156.1,274.5 153.5,276.0 153.5,260.0 156.1,258.5" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="137.0,247.5 156.1,258.5 153.5,260.0 134.4,249.0" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="137.0,278.5 145.7,283.5 145.7,280.5 137.0,275.5" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="152.6,279.5 145.7,283.5 145.7,280.5 152.6,276.5" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="143.9,271.5 152.6,276.5 145.7,280.5 137.0,275.5" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="142.6,275.8 145.2,277.2 145.2,271.2 142.6,269.8" style="fill:var(--sv-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="147.0,276.2 145.2,277.2 145.2,271.2 147.0,270.2" style="fill:var(--sv-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="144.4,268.8 147.0,270.2 145.2,271.2 142.6,269.8" style="fill:var(--sv-t);stroke:var(--dev-s);stroke-width:0.6"/>
+<polygon points="428.0,289.5 457.4,306.5 457.4,292.5 428.0,275.5" style="fill:var(--sw-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="478.2,294.5 457.4,306.5 457.4,292.5 478.2,280.5" style="fill:var(--sw-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="448.8,263.5 478.2,280.5 457.4,292.5 428.0,275.5" style="fill:var(--rt-t);stroke:var(--dev-s);stroke-width:0.6"/><circle cx="433.2" cy="288.5" r="1.2" style="fill:var(--te-s)"/><circle cx="437.5" cy="291.0" r="1.2" style="fill:var(--te-s)"/><circle cx="441.9" cy="293.5" r="1.2" style="fill:var(--te-s)"/><circle cx="446.2" cy="296.0" r="1.2" style="fill:var(--te-s)"/>
+<polygon points="182.9,311.0 208.9,326.0 208.9,318.0 182.9,303.0" style="fill:var(--sw-l);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="227.9,315.0 208.9,326.0 208.9,318.0 227.9,307.0" style="fill:var(--sw-r);stroke:var(--dev-s);stroke-width:0.6"/><polygon points="202.0,292.0 227.9,307.0 208.9,318.0 182.9,303.0" style="fill:var(--rt-t);stroke:var(--dev-s);stroke-width:0.6"/><line x1="205.4" y1="296.0" x2="205.4" y2="282.0" style="stroke:var(--dev-s);stroke-width:1.6;stroke-linecap:round"/><line x1="221.0" y1="305.0" x2="221.0" y2="291.0" style="stroke:var(--dev-s);stroke-width:1.6;stroke-linecap:round"/><circle cx="188.1" cy="310.0" r="1.2" style="fill:var(--te-s)"/><circle cx="192.4" cy="312.5" r="1.2" style="fill:var(--te-s)"/><circle cx="196.8" cy="315.0" r="1.2" style="fill:var(--te-s)"/><circle cx="201.1" cy="317.5" r="1.2" style="fill:var(--te-s)"/>
+<g class="c-gray"><rect x="40" y="20" width="180" height="128" rx="8" stroke-width="0.5"/></g>
+<text class="th" x="130" y="40" text-anchor="middle" dominant-baseline="central">내 PC (호스트)</text>
+<text class="ts" x="130" y="66" text-anchor="middle" dominant-baseline="central">192.168.50.0/24 → 직접</text>
+<text class="ts" x="130" y="86" text-anchor="middle" dominant-baseline="central">기본 → 192.168.50.1</text>
+<text class="ts" x="130" y="134" text-anchor="middle" dominant-baseline="central" style="fill:var(--am-s)">채우는 주체: 자동 + DHCP</text>
+<line class="leader" x1="130" y1="150" x2="145.237" y2="244.75" style="stroke:var(--line);stroke-width:.6;stroke-dasharray:3 3"/>
+<g class="c-purple"><rect x="250" y="20" width="180" height="128" rx="8" stroke-width="0.5"/></g>
+<text class="th" x="340" y="40" text-anchor="middle" dominant-baseline="central">공유기</text>
+<text class="ts" x="340" y="66" text-anchor="middle" dominant-baseline="central">192.168.50.0/24 → LAN</text>
+<text class="ts" x="340" y="86" text-anchor="middle" dominant-baseline="central">ISP 대역 → WAN</text>
+<text class="ts" x="340" y="106" text-anchor="middle" dominant-baseline="central">기본 → ISP 라우터</text>
+<text class="ts" x="340" y="134" text-anchor="middle" dominant-baseline="central" style="fill:var(--am-s)">채우는 주체: 자동 + DHCP(WAN)</text>
+<line class="leader" x1="340" y1="150" x2="205.426" y2="273" style="stroke:var(--line);stroke-width:.6;stroke-dasharray:3 3"/>
+<g class="c-purple"><rect x="460" y="20" width="180" height="128" rx="8" stroke-width="0.5"/></g>
+<text class="th" x="550" y="40" text-anchor="middle" dominant-baseline="central">ISP 코어 라우터</text>
+<text class="ts" x="550" y="66" text-anchor="middle" dominant-baseline="central">수십만 개 대역 → 이웃</text>
+<text class="ts" x="550" y="86" text-anchor="middle" dominant-baseline="central">기본 경로 없음</text>
+<text class="ts" x="550" y="106" text-anchor="middle" dominant-baseline="central">(모르면 폐기)</text>
+<text class="ts" x="550" y="134" text-anchor="middle" dominant-baseline="central" style="fill:var(--am-s)">채우는 주체: OSPF · BGP</text>
+<line class="leader" x1="550" y1="150" x2="453.109" y2="262" style="stroke:var(--line);stroke-width:.6;stroke-dasharray:3 3"/>
+<text class="ts" x="340" y="398" text-anchor="middle" dominant-baseline="central">각자 자기 표만 보고 다음 홉 하나만 정한다 · 전체 경로를 아는 장비는 없다</text></svg></div>
+<div class="figcap"><b>그림 6.</b> IP로 통신하는 장비는 모두 자기 표를 가진다. 첫 번째 라우팅 결정은 패킷이 PC를 떠나기 전에 이미 내려진다.<ul class="read"><li>"Network is unreachable"은 라우터가 아니라 내 PC의 표가 낸 에러</li><li>인터넷 코어 라우터에는 기본 경로가 없다 — 모든 대역을 BGP로 알고 있어 모르는 곳은 버린다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="최장 일치: 목적지와 가장 길게 맞는 경로를 고른다"><defs><marker id="m16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="20" width="200" height="56" rx="8" stroke-width="0.5"/><text class="th" x="140" y="38.5" text-anchor="middle" dominant-baseline="central">목적지 10.10.5.7</text><text class="ts" x="140" y="57.5" text-anchor="middle" dominant-baseline="central">어느 줄을 탈까?</text></g>
+<g class="c-gray"><rect x="300" y="20" width="340" height="50" rx="8" stroke-width="0.5"/><text class="th" x="470" y="35.5" text-anchor="middle" dominant-baseline="central">0.0.0.0/0 → 기본 게이트웨이</text><text class="ts" x="470" y="54.5" text-anchor="middle" dominant-baseline="central">0비트 일치 (모두 맞음)</text></g>
+<line class="arr" x1="242" y1="48" x2="296" y2="45" style="opacity:0.35" marker-end="url(#m16)"/>
+<g class="c-gray"><rect x="300" y="82" width="340" height="50" rx="8" stroke-width="0.5"/><text class="th" x="470" y="97.5" text-anchor="middle" dominant-baseline="central">10.0.0.0/8 → 라우터 A</text><text class="ts" x="470" y="116.5" text-anchor="middle" dominant-baseline="central">8비트 일치</text></g>
+<line class="arr" x1="242" y1="48" x2="296" y2="107" style="opacity:0.35" marker-end="url(#m16)"/>
+<g class="c-teal"><rect x="300" y="144" width="340" height="50" rx="8" stroke-width="1"/><text class="th" x="470" y="159.5" text-anchor="middle" dominant-baseline="central">10.10.0.0/16 → 라우터 B</text><text class="ts" x="470" y="178.5" text-anchor="middle" dominant-baseline="central">16비트 일치 → 선택</text></g>
+<line class="arr" x1="242" y1="48" x2="296" y2="169" style="opacity:1" marker-end="url(#m16)"/>
+<text class="ts" x="40" y="214" dominant-baseline="central">기본 경로(/0)는 모든 주소와 맞지만 가장 짧다 → 맞는 줄이 하나도 없을 때만 쓰인다</text>
+<text class="ts" x="40" y="238" dominant-baseline="central">확인: ip route get 10.10.5.7  (커널이 어느 줄을 고르는지 직접 알려 줌)</text></svg></div>
+<div class="figcap"><b>그림 7.</b> 표에서 줄을 고르는 규칙: 가장 길게 일치하는 줄.<ul class="read"><li>다중 NIC 서버(녹취망 · 업무망)는 기본 경로를 하나만 두고, 나머지 대역은 정적 경로로 지정한다</li></ul></div>
+</div>
+<h2 id="routing">6. 라우팅의 개념 · 왜 필요한가 · 역사</h2>
+<div class="panel"><p class="qa"><span>Q.</span>라우팅이란 무엇이고, 왜 필요해졌나?</p><div class="fig"><svg viewBox="0 0 680 290" role="img" aria-label="모든 기기를 직접 잇는 방식과 라우터가 중계하는 방식 비교"><defs><marker id="m17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="170" y1="55" x2="237" y2="103" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="170" y1="55" x2="211" y2="182" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="170" y1="55" x2="129" y2="182" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="170" y1="55" x2="103" y2="103" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="237" y1="103" x2="211" y2="182" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="237" y1="103" x2="129" y2="182" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="237" y1="103" x2="103" y2="103" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="211" y1="182" x2="129" y2="182" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="211" y1="182" x2="103" y2="103" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="129" y1="182" x2="103" y2="103" stroke="var(--line)" stroke-width="0.8"/>
+<g class="c-gray"><circle cx="170" cy="55" r="13" stroke-width=".5"/></g>
+<g class="c-gray"><circle cx="237" cy="103" r="13" stroke-width=".5"/></g>
+<g class="c-gray"><circle cx="211" cy="182" r="13" stroke-width=".5"/></g>
+<g class="c-gray"><circle cx="129" cy="182" r="13" stroke-width=".5"/></g>
+<g class="c-gray"><circle cx="103" cy="103" r="13" stroke-width=".5"/></g>
+<line x1="400" y1="70" x2="460" y2="125" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="400" y1="180" x2="460" y2="125" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="460" y1="215" x2="460" y2="125" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="630" y1="70" x2="580" y2="125" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="630" y1="180" x2="580" y2="125" stroke="var(--line)" stroke-width="0.8"/>
+<line x1="460" y1="125" x2="580" y2="125" stroke="var(--line)" stroke-width="0.8"/>
+<g class="c-gray"><circle cx="400" cy="70" r="13" stroke-width=".5"/></g>
+<g class="c-gray"><circle cx="400" cy="180" r="13" stroke-width=".5"/></g>
+<g class="c-gray"><circle cx="630" cy="70" r="13" stroke-width=".5"/></g>
+<g class="c-gray"><circle cx="630" cy="180" r="13" stroke-width=".5"/></g>
+<g class="c-gray"><circle cx="460" cy="215" r="13" stroke-width=".5"/></g>
+<g class="c-purple"><rect x="436" y="110" width="48" height="30" rx="4" stroke-width="0.5"/><text class="th" x="460" y="125" text-anchor="middle" dominant-baseline="central">R1</text></g>
+<g class="c-purple"><rect x="556" y="110" width="48" height="30" rx="4" stroke-width="0.5"/><text class="th" x="580" y="125" text-anchor="middle" dominant-baseline="central">R2</text></g>
+<text class="th" x="170" y="240" text-anchor="middle" dominant-baseline="central">모두 직접 연결</text>
+<text class="ts" x="170" y="262" text-anchor="middle" dominant-baseline="central">5대 → 10줄 · 1000대 → 약 50만 줄</text>
+<text class="th" x="515" y="240" text-anchor="middle" dominant-baseline="central">라우터가 중계</text>
+<text class="ts" x="515" y="262" text-anchor="middle" dominant-baseline="central">선은 적게 · 길은 라우터가 찾음</text></svg></div>
+<div class="figcap"><b>그림 8.</b> 모두를 직접 잇는 건 불가능하다. 선을 줄이는 순간 "길은 누가 찾나"가 문제가 되고, 그 답이 라우팅이다.<ul class="read"><li>규모: 직접 연결은 선이 n²로 늘어난다</li><li>이질성: 서로 다른 망을 넘어도 유효한 주소(IP)와 길을 정하는 장치가 필요</li><li>장애 내성: 중앙 없이 각자 다음 홉만 정하면 일부가 죽어도 우회</li><li>브로드캐스트 한계: 대역 안에 가두고 밖은 라우터가 맡는다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 230" role="img" aria-label="라우팅(길 만들기)과 포워딩(길 따라 보내기)은 다른 일이다"><defs><marker id="m18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-purple"><rect x="40" y="20" width="290" height="70" rx="8" stroke-width="0.5"/><text class="th" x="185" y="36" text-anchor="middle" dominant-baseline="central">라우팅 · 제어 평면</text><text class="ts" x="185" y="55" text-anchor="middle" dominant-baseline="central">라우팅 테이블을 만든다</text><text class="ts" x="185" y="74" text-anchor="middle" dominant-baseline="central">가끔 (망이 바뀔 때)</text></g>
+<g class="c-teal"><rect x="350" y="20" width="290" height="70" rx="8" stroke-width="0.5"/><text class="th" x="495" y="36" text-anchor="middle" dominant-baseline="central">포워딩 · 데이터 평면</text><text class="ts" x="495" y="55" text-anchor="middle" dominant-baseline="central">패킷마다 표를 찾아 넘긴다</text><text class="ts" x="495" y="74" text-anchor="middle" dominant-baseline="central">초당 수백만 번</text></g>
+<g class="c-gray"><rect x="40" y="120" width="290" height="56" rx="8" stroke-width="0.5"/><text class="th" x="185" y="138.5" text-anchor="middle" dominant-baseline="central">비유: 내비가 지도를 갱신</text><text class="ts" x="185" y="157.5" text-anchor="middle" dominant-baseline="central">정적 · RIP · OSPF · BGP</text></g>
+<g class="c-gray"><rect x="350" y="120" width="290" height="56" rx="8" stroke-width="0.5"/><text class="th" x="495" y="138.5" text-anchor="middle" dominant-baseline="central">비유: 갈림길에서 방향 고르기</text><text class="ts" x="495" y="157.5" text-anchor="middle" dominant-baseline="central">최장 일치 · TTL -1 · MAC 새로</text></g>
+<line class="arr" x1="332" y1="55" x2="348" y2="55" marker-end="url(#m18)"/>
+<text class="ts" x="340" y="210" text-anchor="middle" dominant-baseline="central">오늘 본 ip route get · TTL 감소 · 최장 일치는 모두 포워딩, 표를 채우는 방법이 좁은 의미의 라우팅</text></svg></div>
+<div class="figcap"><b>그림 9.</b> 라우팅이라는 말에는 두 층이 있다.</div>
+<div class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="라우팅 테이블을 채우는 네 가지 방법"><defs><marker id="m19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="30" width="140" height="84" rx="8" stroke-width="0.5"/><text class="th" x="110" y="53" text-anchor="middle" dominant-baseline="central">정적 경로</text><text class="ts" x="110" y="72" text-anchor="middle" dominant-baseline="central">사람이 직접 적음</text><text class="ts" x="110" y="91" text-anchor="middle" dominant-baseline="central">고객사 서버에서 주로</text></g>
+<g class="c-teal"><rect x="192" y="30" width="140" height="84" rx="8" stroke-width="0.5"/><text class="th" x="262" y="53" text-anchor="middle" dominant-baseline="central">거리 벡터 (RIP)</text><text class="ts" x="262" y="72" text-anchor="middle" dominant-baseline="central">이웃의 소문을 믿음</text><text class="ts" x="262" y="91" text-anchor="middle" dominant-baseline="central">홉 수 기준 · 최대 15</text></g>
+<g class="c-purple"><rect x="344" y="30" width="140" height="84" rx="8" stroke-width="0.5"/><text class="th" x="414" y="53" text-anchor="middle" dominant-baseline="central">링크 상태 (OSPF)</text><text class="ts" x="414" y="72" text-anchor="middle" dominant-baseline="central">모두 같은 지도</text><text class="ts" x="414" y="91" text-anchor="middle" dominant-baseline="central">각자 다익스트라</text></g>
+<g class="c-coral"><rect x="496" y="30" width="140" height="84" rx="8" stroke-width="0.5"/><text class="th" x="566" y="53" text-anchor="middle" dominant-baseline="central">경로 벡터 (BGP)</text><text class="ts" x="566" y="72" text-anchor="middle" dominant-baseline="central">기관 간 정책 · 계약</text><text class="ts" x="566" y="91" text-anchor="middle" dominant-baseline="central">ISP · 대기업 사이</text></g>
+<line class="arr" x1="40" y1="140" x2="636" y2="140" marker-end="url(#m19)"/>
+<text class="ts" x="40" y="160" dominant-baseline="central">단순 · 작은 망</text>
+<text class="ts" x="636" y="160" text-anchor="end" dominant-baseline="central">복잡 · 큰 망 · 정책</text>
+<text class="ts" x="40" y="200" dominant-baseline="central">현업에서 체화할 것: 정적 경로와 다중 NIC 서버의 라우팅. 나머지는 "왜 따로 있는지"까지만</text>
+<text class="ts" x="40" y="224" dominant-baseline="central">다중 NIC에서 기본 경로를 엉뚱한 NIC에 잡으면 응답이 다른 길로 나가는 비대칭 라우팅이 생긴다</text></svg></div>
+<div class="figcap"><b>그림 10.</b> 표를 채우는 방법은 역사 순서대로 네 가지.<ul class="read"><li>다익스트라(알고리즘 STAGE)가 OSPF와 바로 연결된다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 588" role="img" aria-label="라우팅이 필요해진 역사"><defs><marker id="m20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="518" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">~1960</text>
+<g class="c-gray"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">전화망: 회선 교환</text><text class="ts" x="144" y="64.5" dominant-baseline="central">통화 동안 선 하나를 독점. 교환기 하나가 죽으면 끊김</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">1962~64</text>
+<g class="c-teal"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">Baran(RAND): 분산형 네트워크</text><text class="ts" x="144" y="128.5" dominant-baseline="central">공격에도 살아남도록, 메시지를 쪼개 각자 우회로를 찾게 함</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">1965</text>
+<g class="c-teal"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">Davies(영국 NPL): "패킷"이라는 이름</text><text class="ts" x="144" y="192.5" dominant-baseline="central">저장 후 전달: 받아서 보고 다음으로 넘김</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">1969</text>
+<g class="c-teal"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">ARPANET: IMP = 최초의 라우터</text><text class="ts" x="144" y="256.5" dominant-baseline="central">4개 노드로 시작. 이웃끼리 거리표를 주고받아 길을 정함</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">1974</text>
+<g class="c-purple"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">Cerf · Kahn: TCP/IP 설계</text><text class="ts" x="144" y="320.5" dominant-baseline="central">서로 다른 네트워크를 잇는 "네트워크의 네트워크"</text></g>
+<text class="ts" x="96" y="375" text-anchor="end" dominant-baseline="central">1983</text>
+<g class="c-purple"><rect x="130" y="350" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="365.5" dominant-baseline="central">ARPANET, 1월 1일 TCP/IP로 일제 전환</text><text class="ts" x="144" y="384.5" dominant-baseline="central">"게이트웨이"(지금의 라우터)가 망과 망을 연결</text></g>
+<text class="ts" x="96" y="439" text-anchor="end" dominant-baseline="central">1988~89</text>
+<g class="c-purple"><rect x="130" y="414" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="429.5" dominant-baseline="central">RIP · OSPF · BGP 표준화</text><text class="ts" x="144" y="448.5" dominant-baseline="central">이웃의 소문 → 전체 지도 → 기관 간 정책</text></g>
+<text class="ts" x="96" y="503" text-anchor="end" dominant-baseline="central">1993</text>
+<g class="c-purple"><rect x="130" y="478" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="493.5" dominant-baseline="central">CIDR 도입</text><text class="ts" x="144" y="512.5" dominant-baseline="central">라우팅 테이블 폭증 대응: 대역을 묶어서 한 줄로 요약</text></g>
+<rect x="130" y="557" width="14" height="14" rx="3" style="fill:var(--gr-s)"/>
+<text class="ts" x="152" y="564" dominant-baseline="central">패킷 이전</text>
+<rect x="241.36" y="557" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="263.36" y="564" dominant-baseline="central">패킷 교환의 탄생</text>
+<rect x="392.08" y="557" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="414.08" y="564" dominant-baseline="central">인터넷 (망과 망의 연결)</text></svg></div>
+<div class="figcap"><b>그림 11.</b> 라우팅이 필요해진 역사.</div>
+</div>
+<h2 id="imp">7. ARPANET의 IMP는 어떻게 라우팅했나</h2>
+<div class="panel"><p class="qa"><span>Q.</span>IMP는 어떻게 길을 골랐고, 지금과 무엇이 달랐나?</p><div class="fig"><svg viewBox="0 0 680 290" role="img" aria-label="ARPANET IMP를 통한 메시지 전달: 망이 재전송과 순서를 책임졌다"><defs><marker id="m21" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="40" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="90" y="55.5" text-anchor="middle" dominant-baseline="central">Host A</text><text class="ts" x="90" y="74.5" text-anchor="middle" dominant-baseline="central">대학 컴퓨터</text></g>
+<g class="c-teal"><rect x="165" y="40" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="215" y="55.5" text-anchor="middle" dominant-baseline="central">IMP 1</text><text class="ts" x="215" y="74.5" text-anchor="middle" dominant-baseline="central">DDP-516</text></g>
+<g class="c-teal"><rect x="290" y="40" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="340" y="55.5" text-anchor="middle" dominant-baseline="central">IMP 2</text><text class="ts" x="340" y="74.5" text-anchor="middle" dominant-baseline="central">DDP-516</text></g>
+<g class="c-teal"><rect x="415" y="40" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="465" y="55.5" text-anchor="middle" dominant-baseline="central">IMP 3</text><text class="ts" x="465" y="74.5" text-anchor="middle" dominant-baseline="central">DDP-516</text></g>
+<g class="c-gray"><rect x="540" y="40" width="100" height="50" rx="8" stroke-width="0.5"/><text class="th" x="590" y="55.5" text-anchor="middle" dominant-baseline="central">Host B</text><text class="ts" x="590" y="74.5" text-anchor="middle" dominant-baseline="central">대학 컴퓨터</text></g>
+<line class="arr" x1="142" y1="65" x2="162" y2="65" marker-end="url(#m21)"/>
+<line class="arr" x1="267" y1="65" x2="287" y2="65" marker-end="url(#m21)"/>
+<line class="arr" x1="392" y1="65" x2="412" y2="65" marker-end="url(#m21)"/>
+<line class="arr" x1="517" y1="65" x2="537" y2="65" marker-end="url(#m21)"/>
+<text class="ts" x="215" y="118" text-anchor="middle" dominant-baseline="central">메시지 분할</text>
+<text class="ts" x="215" y="138" text-anchor="middle" dominant-baseline="central">약 1000비트 패킷</text>
+<text class="ts" x="340" y="118" text-anchor="middle" dominant-baseline="central">저장 후 표 조회</text>
+<text class="ts" x="340" y="138" text-anchor="middle" dominant-baseline="central">다음 IMP로 전달</text>
+<text class="ts" x="340" y="158" text-anchor="middle" dominant-baseline="central">이전 IMP에 ACK</text>
+<text class="ts" x="465" y="118" text-anchor="middle" dominant-baseline="central">패킷 재조립</text>
+<text class="ts" x="465" y="138" text-anchor="middle" dominant-baseline="central">Host B에 전달</text>
+<path class="arr" d="M465 172 L465 200 L90 200 L90 95" style="stroke:var(--te-s);stroke-dasharray:4 3" marker-end="url(#m21)"/>
+<text class="ts" x="280" y="220" text-anchor="middle" dominant-baseline="central">RFNM: "다음 메시지 보내도 됨"</text>
+<text class="ts" x="340" y="258" text-anchor="middle" dominant-baseline="central">재전송 · 순서 · 흐름 제어를 네트워크(IMP)가 책임 → 지금의 IP와 정반대</text></svg></div>
+<div class="figcap"><b>그림 12.</b> IMP망은 신뢰성을 네트워크가 책임졌다. TCP/IP는 이걸 뒤집어 끝단(TCP)에 맡겼다(end-to-end 원칙).</div>
+<div class="fig"><svg viewBox="0 0 680 300" role="img" aria-label="거리 벡터와 링크 상태: 이웃의 소문을 믿느냐, 모두가 같은 지도를 보느냐"><defs><marker id="m22" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="40" y="20" width="290" height="230" rx="14" fill="none" stroke="var(--b)" stroke-dasharray="5 4" stroke-width="0.8"/>
+<text class="th" x="56" y="40" dominant-baseline="central">거리 벡터 (1969~)</text>
+<rect x="350" y="20" width="290" height="230" rx="14" fill="none" stroke="var(--b)" stroke-dasharray="5 4" stroke-width="0.8"/>
+<text class="th" x="366" y="40" dominant-baseline="central">링크 상태 (1979~)</text>
+<g class="c-gray"><rect x="60" y="56" width="110" height="40" rx="8" stroke-width="0.5"/><text class="th" x="115" y="76" text-anchor="middle" dominant-baseline="central">A: UCLA까지 2</text></g>
+<g class="c-gray"><rect x="200" y="56" width="110" height="40" rx="8" stroke-width="0.5"/><text class="th" x="255" y="76" text-anchor="middle" dominant-baseline="central">C: UCLA까지 5</text></g>
+<g class="c-teal"><rect x="130" y="130" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="185" y="142.5" text-anchor="middle" dominant-baseline="central">B</text><text class="ts" x="185" y="161.5" text-anchor="middle" dominant-baseline="central">A 경유 3 선택</text></g>
+<line class="arr" x1="115" y1="98" x2="170" y2="128" marker-end="url(#m22)"/>
+<line class="arr" x1="255" y1="98" x2="205" y2="128" style="opacity:0.35" marker-end="url(#m22)"/>
+<text class="ts" x="185" y="200" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">약점: 나쁜 소식이 느리게 퍼짐</text>
+<text class="ts" x="185" y="222" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">(루프 · count to infinity)</text>
+<g class="c-purple"><rect x="370" y="56" width="250" height="40" rx="8" stroke-width="0.5"/><text class="th" x="495" y="76" text-anchor="middle" dominant-baseline="central">① 각자 링크 지연을 실측</text></g>
+<g class="c-purple"><rect x="370" y="106" width="250" height="40" rx="8" stroke-width="0.5"/><text class="th" x="495" y="126" text-anchor="middle" dominant-baseline="central">② 망 전체에 플러딩</text></g>
+<g class="c-purple"><rect x="370" y="156" width="250" height="40" rx="8" stroke-width="0.5"/><text class="th" x="495" y="176" text-anchor="middle" dominant-baseline="central">③ 각자 다익스트라로 계산</text></g>
+<text class="ts" x="495" y="222" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">약점: 지도가 오염되면 전체가 쓰러짐</text>
+<text class="ts" x="340" y="276" text-anchor="middle" dominant-baseline="central">링크 상태 설계가 지금의 OSPF · IS-IS의 직계 조상 · 1980년 손상된 갱신 메시지로 ARPANET 전체가 몇 시간 마비</text></svg></div>
+<div class="figcap"><b>그림 13.</b> 20년 동안 알고리즘이 한 번 크게 바뀌었다.<ul class="read"><li>거리 벡터 예: B는 A(2) · C(5)의 소문을 듣고 A 경유 3을 고른다</li><li>1980년 마비 사고 이후 링크 상태 프로토콜에 순서 번호 · 수명 · 체크섬 방어가 들어갔다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 588" role="img" aria-label="ARPANET IMP 라우팅 알고리즘의 변천"><defs><marker id="m23" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="518" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">1969</text>
+<g class="c-gray"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">첫 IMP 설치 (UCLA → SRI)</text><text class="ts" x="144" y="64.5" dominant-baseline="central">BBN이 제작, 연말에 4개 노드. 첫 메시지 "LO"에서 시스템 다운</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">1969~</text>
+<g class="c-teal"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">거리 벡터 라우팅 (분산 Bellman-Ford)</text><text class="ts" x="144" y="128.5" dominant-baseline="central">큐 길이로 지연을 추정. 이웃과 거리표를 주기적으로 교환</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">1970년대</text>
+<g class="c-teal"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">한계가 드러남</text><text class="ts" x="144" y="192.5" dominant-baseline="central">루프, count to infinity, 혼잡에 따라 경로가 출렁임</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">1979</text>
+<g class="c-purple"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">링크 상태 SPF 방식으로 교체</text><text class="ts" x="144" y="256.5" dominant-baseline="central">링크 지연을 실측 → 망 전체에 플러딩 → 각자 다익스트라</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">1980</text>
+<g class="c-purple"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">ARPANET 전체 마비 (RFC 789)</text><text class="ts" x="144" y="320.5" dominant-baseline="central">고장 IMP의 손상된 갱신 메시지가 끝없이 순환, 몇 시간 불통</text></g>
+<text class="ts" x="96" y="375" text-anchor="end" dominant-baseline="central">1983</text>
+<g class="c-gray"><rect x="130" y="350" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="365.5" dominant-baseline="central">TCP/IP로 전환</text><text class="ts" x="144" y="384.5" dominant-baseline="central">IMP망은 인터넷을 이루는 "망 하나"로 격하</text></g>
+<text class="ts" x="96" y="439" text-anchor="end" dominant-baseline="central">1987</text>
+<g class="c-purple"><rect x="130" y="414" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="429.5" dominant-baseline="central">라우팅 메트릭 개정</text><text class="ts" x="144" y="448.5" dominant-baseline="central">부하가 높을 때 경로가 한쪽으로 쏠렸다 돌아오는 진동을 완화</text></g>
+<text class="ts" x="96" y="503" text-anchor="end" dominant-baseline="central">1990</text>
+<g class="c-gray"><rect x="130" y="478" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="493.5" dominant-baseline="central">ARPANET 해체</text><text class="ts" x="144" y="512.5" dominant-baseline="central">역할은 NSFNET 등으로 넘어감</text></g>
+<rect x="130" y="557" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="152" y="564" dominant-baseline="central">거리 벡터 시대</text>
+<rect x="268.72" y="557" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="290.72" y="564" dominant-baseline="central">링크 상태 시대</text>
+<rect x="407.44" y="557" width="14" height="14" rx="3" style="fill:var(--gr-s)"/>
+<text class="ts" x="429.44" y="564" dominant-baseline="central">주요 사건</text></svg></div>
+<div class="figcap"><b>그림 14.</b> IMP 라우팅의 변천.</div>
+</div>
+<h2 id="cs">8. 회선 교환과 패킷 교환</h2>
+<div class="panel"><p class="qa"><span>Q.</span>회선 교환과 패킷 교환은 자세히 무엇이 다른가?</p><div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="회선 교환과 패킷 교환이 같은 선을 쓰는 방식을 시간축으로 비교"><defs><marker id="m24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="45" dominant-baseline="central">회선 교환 (전화망)</text>
+<g class="c-gray"><rect x="40" y="65" width="66" height="40" rx="4" stroke-width="0.5"/><text class="th" x="73" y="85" text-anchor="middle" dominant-baseline="central">설정</text></g>
+<rect x="110" y="65" width="446" height="40" rx="4" style="fill:none;stroke:var(--te-s);stroke-width:.8;stroke-dasharray:4 3"/>
+<g class="c-teal"><rect x="120" y="71" width="60" height="28" rx="3" stroke-width="0.5"/><text class="th" x="150" y="85" text-anchor="middle" dominant-baseline="central">A</text></g>
+<g class="c-teal"><rect x="250" y="71" width="40" height="28" rx="3" stroke-width="0.5"/><text class="th" x="270" y="85" text-anchor="middle" dominant-baseline="central">A</text></g>
+<g class="c-teal"><rect x="420" y="71" width="70" height="28" rx="3" stroke-width="0.5"/><text class="th" x="455" y="85" text-anchor="middle" dominant-baseline="central">A</text></g>
+<g class="c-gray"><rect x="560" y="65" width="80" height="40" rx="4" stroke-width="0.5"/><text class="th" x="600" y="85" text-anchor="middle" dominant-baseline="central">해제</text></g>
+<text class="ts" x="333" y="124" text-anchor="middle" dominant-baseline="central">A가 말하지 않는 빈 시간에도 선 전체를 독점 (B · C는 못 씀)</text>
+<text class="th" x="40" y="165" dominant-baseline="central">패킷 교환 (인터넷)</text>
+<g class="c-teal"><rect x="40" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="57" y="205" text-anchor="middle" dominant-baseline="central">A</text></g>
+<g class="c-purple"><rect x="80" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="97" y="205" text-anchor="middle" dominant-baseline="central">B</text></g>
+<g class="c-teal"><rect x="120" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="137" y="205" text-anchor="middle" dominant-baseline="central">A</text></g>
+<g class="c-coral"><rect x="160" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="177" y="205" text-anchor="middle" dominant-baseline="central">C</text></g>
+<g class="c-purple"><rect x="240" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="257" y="205" text-anchor="middle" dominant-baseline="central">B</text></g>
+<g class="c-teal"><rect x="280" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="297" y="205" text-anchor="middle" dominant-baseline="central">A</text></g>
+<g class="c-coral"><rect x="320" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="337" y="205" text-anchor="middle" dominant-baseline="central">C</text></g>
+<g class="c-coral"><rect x="360" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="377" y="205" text-anchor="middle" dominant-baseline="central">C</text></g>
+<g class="c-teal"><rect x="400" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="417" y="205" text-anchor="middle" dominant-baseline="central">A</text></g>
+<g class="c-purple"><rect x="440" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="457" y="205" text-anchor="middle" dominant-baseline="central">B</text></g>
+<g class="c-teal"><rect x="520" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="537" y="205" text-anchor="middle" dominant-baseline="central">A</text></g>
+<g class="c-coral"><rect x="560" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="577" y="205" text-anchor="middle" dominant-baseline="central">C</text></g>
+<g class="c-purple"><rect x="600" y="185" width="34" height="40" rx="3" stroke-width="0.5"/><text class="th" x="617" y="205" text-anchor="middle" dominant-baseline="central">B</text></g>
+<text class="ts" x="340" y="244" text-anchor="middle" dominant-baseline="central">설정 없이 바로 전송 · 여러 사용자가 한 선을 번갈아 씀 (통계적 다중화)</text>
+<line class="arr" x1="40" y1="276" x2="636" y2="276" marker-end="url(#m24)"/>
+<text class="ts" x="636" y="298" text-anchor="end" dominant-baseline="central">시간</text>
+<text class="ts" x="40" y="298" dominant-baseline="central">A · B · C = 서로 다른 사용자</text></svg></div>
+<div class="figcap"><b>그림 15.</b> 본질적인 차이는 혼잡할 때 드러난다: 회선 교환은 새 통화를 거절하고 들어온 통화는 보장, 패킷 교환은 다 받고 아무도 보장하지 않는다.</div>
+<div class="fig"><svg viewBox="0 0 680 260" role="img" aria-label="1 Mbps 회선 하나로 받을 수 있는 사용자 수: 회선 교환 10명, 패킷 교환 35명"><defs><marker id="m25" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="ts" x="40" y="30" dominant-baseline="central">조건: 사용자는 활동할 때 100 kbps, 전체 시간의 10%만 활동 (Kurose · Ross 교과서 예시)</text>
+<text class="th" x="40" y="80" dominant-baseline="central">회선 교환</text>
+<g class="c-gray"><rect x="150" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="163" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="176" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="189" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="202" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="215" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="228" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="241" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="254" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-gray"><rect x="267" y="60" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<text class="th" x="286" y="80" dominant-baseline="central">10명</text>
+<text class="th" x="40" y="150" dominant-baseline="central">패킷 교환</text>
+<g class="c-teal"><rect x="150" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="163" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="176" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="189" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="202" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="215" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="228" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="241" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="254" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="267" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="280" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="293" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="306" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="319" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="332" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="345" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="358" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="371" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="384" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="397" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="410" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="423" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="436" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="449" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="462" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="475" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="488" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="501" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="514" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="527" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="540" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="553" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="566" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="579" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<g class="c-teal"><rect x="592" y="130" width="10" height="40" rx="2" stroke-width=".5"/></g>
+<text class="th" x="611" y="150" dominant-baseline="central">35명</text>
+<text class="ts" x="40" y="214" dominant-baseline="central">패킷 교환에서 11명 이상이 동시에 몰릴 확률 ≈ 0.0004 → 모두가 동시에 쓰지는 않는다는 확률에 거는 것</text>
+<text class="ts" x="40" y="238" dominant-baseline="central">대가: 몰리는 순간에는 줄을 서야 한다(지연 · 지터) · 넘치면 버려진다(손실)</text></svg></div>
+<div class="figcap"><b>그림 16.</b> 컴퓨터 트래픽은 몰렸다 끊기기(bursty) 때문에 통계적 다중화가 압도적으로 유리하다.<ul class="read"><li>녹취 연동과 연결: E1 · 아날로그 국선 = 회선 교환(채널을 따서 녹취), SIP/RTP = 패킷 교환(미러링으로 복사)</li><li>VoIP의 끊김 · 지터는 패킷 교환이 품질을 보장하지 않아서 생긴다 → QoS · 지터 버퍼로 흉내</li></ul></div>
+</div>
+<h2 id="icmp">9. ICMP의 개념과 역사</h2>
+<div class="panel"><p class="qa"><span>Q.</span>ICMP는 무엇이고 왜 생겼나?</p><div class="fig"><svg viewBox="0 0 680 350" role="img" aria-label="ICMP 패킷 구조와 메시지 종류"><defs><marker id="m26" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="30" width="200" height="44" rx="4" stroke-width="0.5"/><text class="th" x="140" y="52" text-anchor="middle" dominant-baseline="central">IP 헤더 (프로토콜 = 1)</text></g>
+<g class="c-teal"><rect x="240" y="30" width="200" height="44" rx="4" stroke-width="0.5"/><text class="th" x="340" y="52" text-anchor="middle" dominant-baseline="central">ICMP 타입 · 코드</text></g>
+<g class="c-gray"><rect x="440" y="30" width="200" height="44" rx="4" stroke-width="0.5"/><text class="th" x="540" y="52" text-anchor="middle" dominant-baseline="central">내용 (포트 없음)</text></g>
+<g class="c-teal"><rect x="40" y="100" width="290" height="170" rx="12" stroke-width="0.5"/></g>
+<text class="th" x="60" y="124" dominant-baseline="central">질의 · 응답 (진단용)</text>
+<text class="ts" x="60" y="156" dominant-baseline="central">타입 8 Echo Request → ping 보냄</text>
+<text class="ts" x="60" y="178" dominant-baseline="central">타입 0 Echo Reply → ping 응답</text>
+<text class="ts" x="60" y="200" dominant-baseline="central">옛 질의형(타임스탬프 등)은</text>
+<text class="ts" x="60" y="222" dominant-baseline="central">지금은 거의 쓰지 않음</text>
+<g class="c-coral"><rect x="350" y="100" width="290" height="170" rx="12" stroke-width="0.5"/></g>
+<text class="th" x="370" y="124" dominant-baseline="central">오류 보고 (라우터 · 목적지가 보냄)</text>
+<text class="ts" x="370" y="156" dominant-baseline="central">타입 3 목적지 도달 불가</text>
+<text class="ts" x="370" y="180" dominant-baseline="central">  코드 1 호스트 · 3 포트 · 4 단편화 필요</text>
+<text class="ts" x="370" y="204" dominant-baseline="central">타입 11 시간 초과 (TTL 0) → traceroute</text>
+<text class="ts" x="370" y="228" dominant-baseline="central">타입 5 리다이렉트 (더 나은 게이트웨이)</text>
+<text class="ts" x="340" y="300" text-anchor="middle" dominant-baseline="central">오류 메시지에는 원래 패킷의 IP 헤더 + 앞 8바이트(포트 포함)를 동봉</text>
+<text class="ts" x="340" y="322" text-anchor="middle" dominant-baseline="central">→ 보낸 쪽 커널이 어느 연결(소켓)의 문제인지 찾아냄 · ICMP 오류에 대한 ICMP 오류는 보내지 않음</text></svg></div>
+<div class="figcap"><b>그림 17.</b> ICMP = IP 계층의 보고 · 진단 채널. IP 위에 실리지만 계층은 L3이고 포트가 없다. 라우터가 직접 만들어 보내는 메시지다.</div>
+<div class="fig"><svg viewBox="0 0 680 300" role="img" aria-label="클라이언트 에러 메시지로 원인 위치 읽기: 누가 무엇을 돌려보냈나"><defs><marker id="m27" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="20" dominant-baseline="central">에러 메시지</text>
+<text class="th" x="250" y="20" dominant-baseline="central">돌아온 것</text>
+<text class="th" x="404" y="20" dominant-baseline="central">뜻</text>
+<g class="c-gray"><rect x="40" y="36" width="190" height="46" rx="8" stroke-width="0.5"/><text class="th" x="135" y="59" text-anchor="middle" dominant-baseline="central">Connection refused</text></g>
+<g class="c-amber"><rect x="240" y="36" width="150" height="46" rx="8" stroke-width="0.5"/><text class="th" x="315" y="59" text-anchor="middle" dominant-baseline="central">TCP RST</text></g>
+<text class="ts" x="404" y="59" dominant-baseline="central">도착했지만 듣는 프로그램 없음</text>
+<g class="c-gray"><rect x="40" y="94" width="190" height="46" rx="8" stroke-width="0.5"/><text class="th" x="135" y="117" text-anchor="middle" dominant-baseline="central">응답 없이 timed out</text></g>
+<g class="c-coral"><rect x="240" y="94" width="150" height="46" rx="8" stroke-width="0.5"/><text class="th" x="315" y="117" text-anchor="middle" dominant-baseline="central">아무것도 안 옴</text></g>
+<text class="ts" x="404" y="117" dominant-baseline="central">중간에서 조용히 버림 (DROP)</text>
+<g class="c-gray"><rect x="40" y="152" width="190" height="46" rx="8" stroke-width="0.5"/><text class="th" x="135" y="175" text-anchor="middle" dominant-baseline="central">No route to host</text></g>
+<g class="c-purple"><rect x="240" y="152" width="150" height="46" rx="8" stroke-width="0.5"/><text class="th" x="315" y="175" text-anchor="middle" dominant-baseline="central">ICMP 타입 3</text></g>
+<text class="ts" x="404" y="175" dominant-baseline="central">firewalld 기본 거절 또는 경로 없음</text>
+<g class="c-gray"><rect x="40" y="210" width="190" height="46" rx="8" stroke-width="0.5"/><text class="th" x="135" y="233" text-anchor="middle" dominant-baseline="central">UDP 포트 닫힘</text></g>
+<g class="c-purple"><rect x="240" y="210" width="150" height="46" rx="8" stroke-width="0.5"/><text class="th" x="315" y="233" text-anchor="middle" dominant-baseline="central">ICMP 타입 3 코드 3</text></g>
+<text class="ts" x="404" y="233" dominant-baseline="central">UDP엔 RST가 없어 ICMP로 알림</text>
+<text class="ts" x="40" y="284" dominant-baseline="central">Rocky Linux에서는 방화벽에 막혀도 "No route to host"가 흔하다 → 라우팅 문제로 착각하지 말 것</text></svg></div>
+<div class="figcap"><b>그림 18.</b> 현장에서 보는 에러 메시지가 무엇에서 왔는지 알면 원인 위치가 보인다.<ul class="read"><li>ICMP를 통째로 막으면 "단편화 필요"까지 막혀 큰 전송만 멈춘다(PMTU 블랙홀) → 타입 3(특히 코드 4) · 11은 허용</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 588" role="img" aria-label="ICMP의 역사"><defs><marker id="m28" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="518" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">1970년대</text>
+<g class="c-gray"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">ARPANET: IMP가 직접 통보</text><text class="ts" x="144" y="64.5" dominant-baseline="central">신뢰형 망이라 "목적지 죽음" 같은 소식을 망이 알려 줌</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">1981</text>
+<g class="c-teal"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">ICMP 표준 (RFC 792, Postel)</text><text class="ts" x="144" y="128.5" dominant-baseline="central">IPv4와 같은 해. 버리기만 하는 IP에 "무슨 일이 있었나" 알리는 통로</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">1983</text>
+<g class="c-teal"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">ping 탄생 (Mike Muuss)</text><text class="ts" x="144" y="192.5" dominant-baseline="central">잠수함 소나 소리에서 딴 이름. Echo 요청과 응답을 이용</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">1987</text>
+<g class="c-teal"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">traceroute (Van Jacobson)</text><text class="ts" x="144" y="256.5" dominant-baseline="central">TTL을 일부러 1, 2, 3…으로 보내고 시간 초과 메시지를 모음</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">1990</text>
+<g class="c-teal"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">경로 MTU 탐색 (RFC 1191)</text><text class="ts" x="144" y="320.5" dominant-baseline="central">"단편화 필요" 오류로 경로상 최대 패킷 크기를 알아냄</text></g>
+<text class="ts" x="96" y="375" text-anchor="end" dominant-baseline="central">1996~98</text>
+<g class="c-coral"><rect x="130" y="350" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="365.5" dominant-baseline="central">Ping of Death · Smurf 공격</text><text class="ts" x="144" y="384.5" dominant-baseline="central">ICMP 악용 → 방화벽에서 ICMP를 통째로 막는 관행이 시작됨</text></g>
+<text class="ts" x="96" y="439" text-anchor="end" dominant-baseline="central">1998</text>
+<g class="c-teal"><rect x="130" y="414" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="429.5" dominant-baseline="central">ICMPv6</text><text class="ts" x="144" y="448.5" dominant-baseline="central">IPv6에서는 필수. ARP 대신 이웃 탐색(ND)까지 맡음</text></g>
+<text class="ts" x="96" y="503" text-anchor="end" dominant-baseline="central">2012</text>
+<g class="c-gray"><rect x="130" y="478" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="493.5" dominant-baseline="central">Source Quench 공식 폐기 (RFC 6633)</text><text class="ts" x="144" y="512.5" dominant-baseline="central">"천천히 보내" 신호는 효과가 없었음. 혼잡 제어는 TCP의 몫</text></g>
+<rect x="130" y="557" width="14" height="14" rx="3" style="fill:var(--gr-s)"/>
+<text class="ts" x="152" y="564" dominant-baseline="central">배경 · 퇴장</text>
+<rect x="248.32" y="557" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="270.32" y="564" dominant-baseline="central">ICMP의 활용</text>
+<rect x="380.32" y="557" width="14" height="14" rx="3" style="fill:var(--co-s)"/>
+<text class="ts" x="402.32" y="564" dominant-baseline="central">악용과 그 여파</text></svg></div>
+<div class="figcap"><b>그림 19.</b> 버리기만 하는 IP에 "왜 버렸는지" 알리는 통로가 IP와 같은 해(1981) 짝으로 생겼다.</div>
+<pre><code>ping -M do -s 1472 8.8.8.8     # 1472 + 28 = 1500, 경로 MTU 시험
+tracepath 8.8.8.8
+sudo tcpdump -n -v icmp        # 다른 창에서 traceroute → time exceeded 확인</code></pre>
+</div>
+<h2 id="arpanet">10. ARPANET은 왜 생겼고 어떻게 운영됐나</h2>
+<div class="panel"><p class="qa"><span>Q.</span>ARPANET은 군사기술인가? 왜 생겼고 어떻게 운영됐나?</p><div class="fig"><svg viewBox="0 0 680 588" role="img" aria-label="ARPANET의 탄생과 운영"><defs><marker id="m29" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="110" y1="40" x2="110" y2="518" stroke="var(--b)" stroke-width="1"/>
+<text class="ts" x="96" y="55" text-anchor="end" dominant-baseline="central">1957~58</text>
+<g class="c-gray"><rect x="130" y="30" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="45.5" dominant-baseline="central">스푸트니크 충격 → ARPA 설립</text><text class="ts" x="144" y="64.5" dominant-baseline="central">소련에 기술로 뒤처지지 않으려고 만든 국방부 연구 지원 기관</text></g>
+<text class="ts" x="96" y="119" text-anchor="end" dominant-baseline="central">1962~63</text>
+<g class="c-purple"><rect x="130" y="94" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="109.5" dominant-baseline="central">Licklider: "은하 간 컴퓨터 네트워크" 구상</text><text class="ts" x="144" y="128.5" dominant-baseline="central">ARPA 정보처리기술실(IPTO) 초대 책임자</text></g>
+<text class="ts" x="96" y="183" text-anchor="end" dominant-baseline="central">1966</text>
+<g class="c-purple"><rect x="130" y="158" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="173.5" dominant-baseline="central">Taylor의 터미널 3대</text><text class="ts" x="144" y="192.5" dominant-baseline="central">시스템마다 터미널이 따로 → "하나로 잇자"며 예산 확보</text></g>
+<text class="ts" x="96" y="247" text-anchor="end" dominant-baseline="central">1969</text>
+<g class="c-teal"><rect x="130" y="222" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="237.5" dominant-baseline="central">BBN이 IMP 제작, 4개 노드 개통</text><text class="ts" x="144" y="256.5" dominant-baseline="central">UCLA · SRI · UCSB · 유타대. 같은 해 RFC 1 발행</text></g>
+<text class="ts" x="96" y="311" text-anchor="end" dominant-baseline="central">1971~72</text>
+<g class="c-teal"><rect x="130" y="286" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="301.5" dominant-baseline="central">NCP · 이메일(@) · 공개 시연(ICCC)</text><text class="ts" x="144" y="320.5" dominant-baseline="central">실용성 입증. 정작 트래픽은 계획에 없던 이메일이 압도</text></g>
+<text class="ts" x="96" y="375" text-anchor="end" dominant-baseline="central">1975</text>
+<g class="c-teal"><rect x="130" y="350" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="365.5" dominant-baseline="central">운영을 국방통신국(DCA)으로 이관</text><text class="ts" x="144" y="384.5" dominant-baseline="central">연구용 실험망 → 국방부가 운영하는 인프라</text></g>
+<text class="ts" x="96" y="439" text-anchor="end" dominant-baseline="central">1983</text>
+<g class="c-teal"><rect x="130" y="414" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="429.5" dominant-baseline="central">TCP/IP 전환 · MILNET 분리</text><text class="ts" x="144" y="448.5" dominant-baseline="central">군사 트래픽은 따로 떼어 내고, 남은 ARPANET은 연구망으로</text></g>
+<text class="ts" x="96" y="503" text-anchor="end" dominant-baseline="central">1990</text>
+<g class="c-gray"><rect x="130" y="478" width="510" height="50" rx="8" stroke-width="0.5"/><text class="th" x="144" y="493.5" dominant-baseline="central">ARPANET 해체</text><text class="ts" x="144" y="512.5" dominant-baseline="central">NSFNET 등으로 역할이 넘어감 → 이후 상업 인터넷으로</text></g>
+<rect x="130" y="557" width="14" height="14" rx="3" style="fill:var(--gr-s)"/>
+<text class="ts" x="152" y="564" dominant-baseline="central">배경 · 끝</text>
+<rect x="236.32" y="557" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="258.32" y="564" dominant-baseline="central">구상</text>
+<rect x="320.32" y="557" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="342.32" y="564" dominant-baseline="central">구축 · 운영</text></svg></div>
+<div class="figcap"><b>그림 20.</b> "군사기술"은 반만 맞다. 돈은 국방부(ARPA)가 냈지만 목적은 비싼 연구용 컴퓨터를 함께 쓰는 것이었다.<ul class="read"><li>핵공격 생존망은 RAND의 Baran 연구 · ARPANET은 그 설계 아이디어(분산 · 패킷)를 빌렸다</li><li>군사 트래픽은 1983년 MILNET으로 분리됐다</li></ul></div>
+<div class="fig"><svg viewBox="0 0 680 375" role="img" aria-label="ARPANET 운영 구조 (1969년 4개 노드)"><defs><marker id="m30" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="30" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="130" y="48.5" text-anchor="middle" dominant-baseline="central">ARPA (국방부)</text><text class="ts" x="130" y="67.5" text-anchor="middle" dominant-baseline="central">자금 · 기획 · 참여 기관 선정</text></g>
+<g class="c-coral"><rect x="250" y="30" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="48.5" text-anchor="middle" dominant-baseline="central">BBN 제어 센터 (NCC)</text><text class="ts" x="340" y="67.5" text-anchor="middle" dominant-baseline="central">원격 감시 · 소프트웨어 배포</text></g>
+<g class="c-coral"><rect x="460" y="30" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="550" y="48.5" text-anchor="middle" dominant-baseline="central">SRI 정보 센터 (NIC)</text><text class="ts" x="550" y="67.5" text-anchor="middle" dominant-baseline="central">주소록 · RFC 문서 배포</text></g>
+<line x1="130" y1="88" x2="130" y2="118" stroke="var(--line)" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="340" y1="88" x2="340" y2="118" stroke="var(--line)" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="550" y1="88" x2="550" y2="118" stroke="var(--line)" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="40" y="120" width="600" height="200" rx="16" fill="none" stroke="var(--b)" stroke-dasharray="5 4" stroke-width="0.8"/>
+<line x1="130" y1="187" x2="130" y2="253" stroke="var(--line)" stroke-width="1"/>
+<line x1="180" y1="170" x2="290" y2="212" stroke="var(--line)" stroke-width="1"/>
+<line x1="180" y1="270" x2="290" y2="228" stroke="var(--line)" stroke-width="1"/>
+<line x1="390" y1="220" x2="500" y2="220" stroke="var(--line)" stroke-width="1"/>
+<g class="c-teal"><rect x="80" y="143" width="100" height="44" rx="8" stroke-width="0.5"/><text class="th" x="130" y="155.5" text-anchor="middle" dominant-baseline="central">UCSB</text><text class="ts" x="130" y="174.5" text-anchor="middle" dominant-baseline="central">IMP + 호스트</text></g>
+<g class="c-teal"><rect x="80" y="253" width="100" height="44" rx="8" stroke-width="0.5"/><text class="th" x="130" y="265.5" text-anchor="middle" dominant-baseline="central">UCLA</text><text class="ts" x="130" y="284.5" text-anchor="middle" dominant-baseline="central">IMP + 호스트</text></g>
+<g class="c-teal"><rect x="290" y="198" width="100" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="210.5" text-anchor="middle" dominant-baseline="central">SRI</text><text class="ts" x="340" y="229.5" text-anchor="middle" dominant-baseline="central">IMP + 호스트</text></g>
+<g class="c-teal"><rect x="500" y="198" width="100" height="44" rx="8" stroke-width="0.5"/><text class="th" x="550" y="210.5" text-anchor="middle" dominant-baseline="central">유타대</text><text class="ts" x="550" y="229.5" text-anchor="middle" dominant-baseline="central">IMP + 호스트</text></g>
+<text class="ts" x="620" y="300" text-anchor="end" dominant-baseline="central">AT&amp;T 50kbps 전용선</text>
+<text class="ts" x="340" y="348" text-anchor="middle" dominant-baseline="central">자금은 ARPA, 운영은 BBN, 정보는 SRI · 1975년부터 국방통신국(DCA)이 운영을 넘겨받음</text></svg></div>
+<div class="figcap"><b>그림 21.</b> 운영 구조. BBN의 NCC는 IMP를 원격으로 감시하고 소프트웨어까지 망으로 배포했다 — 지금의 NOC · 원격 유지보수의 원형.<ul class="read"><li>SRI NIC의 HOSTS.TXT 한 파일 → 감당 못 해 1983년 DNS · /etc/hosts가 그 흔적</li><li>접속은 ARPA 계약 기관만 · 상업 이용 금지 → CSNET · NSFNET → 상업 인터넷</li></ul></div>
+</div>
+<div class="panel"><p class="ptitle">핵심 정리</p><ul class="sum"><li>포워딩(최장 일치 · TTL · MAC 교체)은 체화, 라우팅 프로토콜(RIP · OSPF · BGP)은 "왜 따로 있나"까지만</li><li>에러 메시지로 위치를 읽는다: refused = 도착했지만 듣는 프로그램 없음 · timed out = 중간에서 버림 · No route to host = ICMP 거절(firewalld 기본)</li><li>회선 교환은 보장 대신 거절, 패킷 교환은 수용 대신 무보장 — 같은 고민이 커넥션 풀 · 서버 예약 · 스레드 모델에서 반복된다</li><li>"ARPANET = 군사기술" 같은 한 줄 통념보다 "누가 무슨 문제를 풀려고 만들었나"를 먼저 묻는다</li></ul></div>
+<footer><a href="../">← dev-study 목차</a> · <a href="network-map.html">STAGE 2 전체 지도</a> · <a href="glossary.html">STAGE 2 용어 사전</a> · 참고: RFC 791 · 792 · 2131 (DHCP) · 1191 · 6633 · 789 (1980 ARPANET 장애) · McQuillan 외, "The New Routing Algorithm for the ARPANET" (1980) · Kurose · Ross, Computer Networking · Hafner · Lyon, Where Wizards Stay Up Late · 배경지식은 별도 자료로 보충해 직접 정리</footer>
+</main>
+<script src="glossary-link.js"></script>
+</body>
+</html>

@@ -25,6 +25,7 @@
 - [STAGE 1 관문 정리 · 핵심 6문항과 꼬리 질문](https://jungky4132.github.io/dev-study/stage1/gate-review.html) — 관문 점검에서 나온 6문항의 최종 답과, 답하다 막혔던 꼬리 질문(크롬 탭 · Apache 403 · printf → write · 2차원 배열과 캐시 등) 정리
 
 ## STAGE 2 · 네트워크 기초
+- [STAGE 2 네트워크 전체 지도](https://jungky4132.github.io/dev-study/stage2/network-map.html) — 네트워크 설계 진화(이슈 → 설계 결정 → 개념), 정리 17편의 계층별 위치와 빈칸, 관문 질문별 준비 상태, 추천 읽기 순서, 사실관계 검토 결과(그림 9장)
 - [왜 개발자가 네트워크를 공부해야 하나](https://jungky4132.github.io/dev-study/stage2/why-network.html) — 요청 하나가 브라우저에서 DB까지 지나가는 길과 구간별 장애 증상(timed out vs refused), 성능 · 보안 · 고객사 방화벽 신청 · 녹취 업무와의 연결
 - [네트워크의 구조와 분류](https://jungky4132.github.io/dev-study/stage2/network-basics.html) — 호스트 · 장비 · 매체, 그래프 자료구조(인접 리스트 · 행렬 · 최단 경로)와 토폴로지, LAN · MAN · WAN과 회선 · 메시지 · 패킷 교환으로 나눈 이유와 역사
 - [패킷: 개념 · 구조 · 보는 법 · 음성 패킷](https://jungky4132.github.io/dev-study/stage2/packet.html) — 데이터를 쪼개는 이유, 캡슐화 구조, tcpdump · Wireshark로 보는 법, 전화 음성이 RTP 패킷으로 흐르고 녹취되는 과정
@@ -39,7 +40,9 @@
 - [신호와 잡음: 전압 파동 · 중첩 · 반사 · 잡음 상쇄](https://jungky4132.github.io/dev-study/stage2/signal-noise.html) — 전압 파동, 중첩과 충돌 판정, 반사와 종단 저항, 최소 프레임과 왕복 시간, 차동 신호와 꼬임, 자석과 잡음원
 - [UTP 케이블: 4쌍 · 핀 배치 · 크로스 · 케이블 관리](https://jungky4132.github.io/dev-study/stage2/utp-cable.html) — 4쌍의 유래와 쌍 사용법, 3·6번 한 쌍과 split pair, MDI/MDI-X, 케이블 타이 손상
 - [링크와 장애 구간 좁히기: 링크 업 · LED · tcpdump · 보고 수준](https://jungky4132.github.io/dev-study/stage2/link-troubleshoot.html) — 링크 업 과정과 UP/LOWER_UP, 계층별 확인 순서, LED, tcpdump, TCP 손실 감지, 장애 보고 4단계
-- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 51개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
+- [홉 · 게이트웨이 · 라우팅 · ICMP · ARPANET 질문 정리](https://jungky4132.github.io/dev-study/stage2/routing-qa.html) — 홉, 게이트웨이가 없을 때, DHCP 임대의 주체, 라우팅 테이블, 라우팅의 개념과 역사, IMP, 회선 · 패킷 교환, ICMP, ARPANET(그림 21장)
+- [IP · UDP · 포트 · NAT 질문 정리](https://jungky4132.github.io/dev-study/stage2/ip-port-nat-qa.html) — UDP와 IP, 포트와 bind 주소, 동적 포트 한계와 고갈, 포트 공간과 스캔, IP와 IP 주소, NAT · NAPT · 포트포워딩(그림 15장)
+- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 67개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
 - [LLM 인프라 · KV 캐시 · 파인튜닝 · Whisper 정리](https://jungky4132.github.io/dev-study/ai/llm-stt-finetune.html) — 상용 LLM에 데이터센터가 필요한 이유, KV 캐시 메모리 계산, 학습과 파인튜닝의 원리, LoRA · QLoRA와 GPU 메모리, Whisper 파인튜닝 순서, 속기록 100시간으로 학습 데이터 만들기, 개인정보 마스킹(질문 9개 · 그림 9장)

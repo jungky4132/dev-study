@@ -46,7 +46,8 @@ details.stage>ul{padding:0 12px 12px}
 <li><a class="card" href="stage1/gate-review.html">STAGE 1 관문 정리 · 핵심 6문항과 꼬리 질문<span>관문 점검에서 나온 6문항(프로세스와 스레드 · 권한 755 · 시스템 콜 · 캐시 · 한글 깨짐 · 서비스 자동 시작)의 최종 답과, 답하다 막혔던 꼬리 질문(크롬 탭 · Apache 403 · printf → write · 2차원 배열과 캐시 등) 정리</span></a></li></ul>
 </details>
 <details class="stage" id="s2" open><summary><span class="st">STAGE 2 · 네트워크 기초</span><span class="cnt">15개</span></summary>
-<ul><li><a class="card" href="stage2/why-network.html">왜 개발자가 네트워크를 공부해야 하나<span>요청 하나가 브라우저에서 DB까지 지나가는 길과 구간별 장애 증상(timed out vs refused), 성능 · 보안 · 고객사 방화벽 신청 · 녹취 업무와의 연결</span></a></li>
+<ul><li><a class="card" href="stage2/network-map.html">STAGE 2 네트워크 전체 지도<span>네트워크 설계가 역사적 이슈에 따라 어떻게 진화했고 어떤 개념이 나왔는지(이슈 → 설계 결정 → 개념), 지금까지 정리한 17편의 계층별 위치와 빈칸, 관문 질문별 준비 상태, 추천 읽기 순서, 사실관계 검토 결과를 그림 9장으로 정리</span></a></li>
+<li><a class="card" href="stage2/why-network.html">왜 개발자가 네트워크를 공부해야 하나<span>요청 하나가 브라우저에서 DB까지 지나가는 길과 구간별 장애 증상(timed out vs refused), 성능 · 보안 · 고객사 방화벽 신청 · 녹취 업무와의 연결</span></a></li>
 <li><a class="card" href="stage2/network-basics.html">네트워크의 구조와 분류<span>호스트 · 장비 · 매체, 그래프 자료구조(인접 리스트 · 행렬 · 최단 경로)와 토폴로지, LAN · MAN · WAN과 회선 · 메시지 · 패킷 교환으로 나눈 이유와 역사</span></a></li>
 <li><a class="card" href="stage2/packet.html">패킷: 개념 · 구조 · 보는 법 · 음성 패킷<span>데이터를 쪼개는 이유, 캡슐화 구조, tcpdump · Wireshark로 보는 법, 전화 음성이 RTP 패킷으로 흐르고 녹취되는 과정</span></a></li>
 <li><a class="card" href="stage2/devices.html">네트워크 장비 종류와 역할<span>계층별로 장비가 무엇을 보고 판단하는지, 허브와 스위치의 차이, 집 공유기에 들어 있는 기능들</span></a></li>
@@ -60,7 +61,9 @@ details.stage>ul{padding:0 12px 12px}
 <li><a class="card" href="stage2/signal-noise.html">신호와 잡음: 전압 파동 · 중첩 · 반사 · 잡음 상쇄<span>케이블 위의 신호가 파동이라는 것, 두 신호가 만나면 더해지는 중첩과 충돌 판정, 반사와 종단 저항, 최소 프레임이 왕복 시간에서 나오는 이유, 차동 신호와 꼬임의 잡음 상쇄, 자석과 잡음원을 그림 7장으로 정리</span></a></li>
 <li><a class="card" href="stage2/utp-cable.html">UTP 케이블: 4쌍 · 핀 배치 · 크로스 · 케이블 관리<span>UTP와 허브의 차이, 4쌍이 전화 배선에서 온 이유와 10/100M · 1G의 쌍 사용법, 3·6번이 한 쌍인 이유와 split pair, MDI/MDI-X와 크로스 케이블, 케이블 타이 과조임 손상을 그림 6장으로 정리</span></a></li>
 <li><a class="card" href="stage2/link-troubleshoot.html">링크와 장애 구간 좁히기: 링크 업 · LED · tcpdump · 보고 수준<span>링크가 올라오는 과정과 ip link의 UP/LOWER_UP, 링크 업이 보장하는 범위, 포트 LED 읽는 법, tcpdump가 필요한 이유, L2에서 버려진 패킷을 TCP가 알아채는 원리, 장애 보고 수준 4단계를 그림 7장으로 정리</span></a></li>
-<li><a class="card" href="stage2/glossary.html">STAGE 2 용어 사전 · 네트워크<span>네트워크 용어 51개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리</span></a></li></ul>
+<li><a class="card" href="stage2/routing-qa.html">홉 · 게이트웨이 · 라우팅 · ICMP · ARPANET 질문 정리<span>홉의 의미, 게이트웨이가 없을 때, DHCP 임대의 주체, 라우팅 테이블을 가진 쪽, 라우팅의 개념과 역사, IMP의 라우팅, 회선 · 패킷 교환, ICMP, ARPANET의 탄생과 운영을 그림 21장으로 정리</span></a></li>
+<li><a class="card" href="stage2/ip-port-nat-qa.html">IP · UDP · 포트 · NAT 질문 정리<span>UDP와 IP의 공통점 · 차이점, 포트의 개념과 bind 주소, 동적 포트 범위의 한계와 고갈, 포트 공간과 스캔 방어, IP와 IP 주소의 차이, NAT · NAPT · 포트포워딩의 관계를 그림 15장으로 정리</span></a></li>
+<li><a class="card" href="stage2/glossary.html">STAGE 2 용어 사전 · 네트워크<span>네트워크 용어 67개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리</span></a></li></ul>
 </details>
 <details class="stage" id="sx1" open><summary><span class="st">특별 정리 · AI 인프라와 STT 파인튜닝</span><span class="cnt">2개</span></summary>
 <ul><li><a class="card" href="ai/llm-stt-finetune.html">LLM 인프라 · KV 캐시 · 파인튜닝 · Whisper 정리<span>상용 LLM에 왜 데이터센터가 필요한지, KV 캐시가 메모리를 얼마나 쓰는지, 학습과 파인튜닝의 원리, LoRA · QLoRA와 GPU 메모리, Whisper 파인튜닝 순서, 속기록 100시간으로 학습 데이터 만들기, 개인정보 마스킹을 질문 9개 · 그림 9장으로 정리</span></a></li>
