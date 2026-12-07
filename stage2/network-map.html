@@ -94,9 +94,9 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>STAGE 2 네트워크 전체 지도</h1>
-<p class="sub">네트워크 설계가 역사적 이슈에 따라 어떻게 진화했고 그 설계에서 어떤 개념이 나왔는지, 지금까지 정리한 17편이 어디에 놓이고 어디가 비었는지, 사실관계 검토 결과를 그림 9장으로 정리 · STAGE 2 네트워크 · 2026-12-07</p>
+<p class="sub">네트워크 설계가 역사적 이슈에 따라 어떻게 진화했고 그 설계에서 어떤 개념이 나왔는지, 지금까지 정리한 21편이 어디에 놓이고 어디가 비었는지, 사실관계 검토 결과를 그림 9장으로 정리 · STAGE 2 네트워크 · 2026-12-07</p>
 <ul class="toc"><li><a href="#evo">설계 진화</a></li><li><a href="#layer">페이지 지도 · 관문</a></li><li><a href="#overlap">겹침 · 읽는 순서</a></li><li><a href="#fact">사실관계 검토</a></li></ul>
-<div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>네트워크 설계는 "누가 책임지나"가 옮겨 간 역사다: 망(전화 · ARPANET) → 끝단(TCP/IP) → 다시 중간 장비(NAT · 방화벽)</li><li>개념은 설계 결정에서 나온다. TTL · ICMP · UDP · 포트는 "중간은 단순"에서, DNS · 서브넷 · 계층 라우팅은 "나누어 맡기기"에서, NAT · DHCP는 "주소 고갈 덧대기"에서</li><li>정리본 17편 중 L1이 가장 두껍고, 관문이 묻는 L4~L7(TCP 연결 · DNS · HTTP/TLS · 프록시)이 비어 있다</li><li>사실관계 검토로 9곳을 고쳤다(망분리 시한 · Ethernet II 연도 · "IP 헤더 그대로" 표현 등)</li></ul></div>
+<div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>네트워크 설계는 "누가 책임지나"가 옮겨 간 역사다: 망(전화 · ARPANET) → 끝단(TCP/IP) → 다시 중간 장비(NAT · 방화벽)</li><li>개념은 설계 결정에서 나온다. TTL · ICMP · UDP · 포트는 "중간은 단순"에서, DNS · 서브넷 · 계층 라우팅은 "나누어 맡기기"에서, NAT · DHCP는 "주소 고갈 덧대기"에서</li><li>정리본 21편 중 L1이 가장 두껍고, 관문이 묻는 L4~L7(TCP 연결 · DNS · HTTP/TLS · 프록시)이 비어 있다</li><li>사실관계 검토로 8가지 항목(12곳)을 고쳤다(망분리 시한 · Ethernet II 연도 · "IP 헤더 그대로" 표현 등)</li></ul></div>
 <h2 id="evo">1. 네트워크 설계는 어떻게 진화했나</h2>
 <div class="panel"><p class="qa"><span>Q.</span>네트워크의 전체 설계는 어떤 이슈 때문에 어떻게 바뀌었고, 그 설계에서 어떤 개념이 나왔나?</p><div class="fig"><svg viewBox="0 0 680 235" role="img" aria-label="네트워크 설계 진화 개요: 책임의 위치가 망에서 끝단으로, 다시 중간 장비로 옮겨 온 흐름"><defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="35" y="50" width="110" height="80" rx="8" stroke-width="0.5"/><text class="th" x="90" y="71" text-anchor="middle" dominant-baseline="central">회선 교환</text><text class="ts" x="90" y="90" text-anchor="middle" dominant-baseline="central">1960년대 이전</text><text class="ts" x="90" y="109" text-anchor="middle" dominant-baseline="central">망이 선을 독점</text></g>
 <g class="c-purple"><rect x="160" y="50" width="110" height="80" rx="8" stroke-width="0.5"/><text class="th" x="215" y="71" text-anchor="middle" dominant-baseline="central">패킷 교환</text><text class="ts" x="215" y="90" text-anchor="middle" dominant-baseline="central">1969 ARPANET</text><text class="ts" x="215" y="109" text-anchor="middle" dominant-baseline="central">망이 책임짐</text></g>
@@ -227,7 +227,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <div class="figcap"><b>그림 5.</b> 오늘까지 공부한 개념을 "어느 설계 결정에서 나왔나"로 묶은 지도.<ul class="read"><li>새 개념을 만나면 이 네 열 중 어디에 들어가는지부터 묻는다: 어떤 이슈 · 어떤 결정 · 원칙인가 타협인가</li></ul></div>
 </div>
 <h2 id="layer">2. 지금까지 정리한 페이지 지도</h2>
-<div class="panel"><p class="qa"><span>Q.</span>정리본 17편은 각각 어느 계층을 다루고, 어디가 비어 있나?</p><div class="fig"><svg viewBox="0 0 680 470" role="img" aria-label="STAGE 2 정리 페이지를 계층별로 배치한 지도: 청록은 기존 정리, 보라는 오늘 정리, 주황 점선은 아직 없는 주제"><defs><marker id="m6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="46" dominant-baseline="central">전체 · 모델</text>
+<div class="panel"><p class="qa"><span>Q.</span>정리본 21편은 각각 어느 계층을 다루고, 어디가 비어 있나?</p><div class="fig"><svg viewBox="0 0 680 528" role="img" aria-label="STAGE 2 정리 페이지를 계층별로 배치한 지도: 청록은 기존 정리, 보라는 오늘 정리, 주황 점선은 아직 없는 주제"><defs><marker id="m6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text class="th" x="40" y="46" dominant-baseline="central">전체 · 모델</text>
 <a href="why-network.html">
 <g class="c-teal"><rect x="150" y="24" width="115" height="44" rx="8" stroke-width="0.5"/><text class="th" x="207.5" y="46" text-anchor="middle" dominant-baseline="central">왜 네트워크</text></g>
 </a>
@@ -261,50 +261,63 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <a href="routing-qa.html">
 <g class="c-purple"><rect x="150" y="198" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="210.5" text-anchor="middle" dominant-baseline="central">라우팅 · ICMP</text><text class="ts" x="228.333" y="229.5" text-anchor="middle" dominant-baseline="central">오늘</text></g>
 </a>
-<a href="arp-mac-ip.html">
-<g class="c-teal"><rect x="316.667" y="198" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="220" text-anchor="middle" dominant-baseline="central">ARP · MAC과 IP</text></g>
+<a href="ip-packet-journey.html">
+<g class="c-teal"><rect x="316.667" y="198" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="220" text-anchor="middle" dominant-baseline="central">IP 패킷의 여행</text></g>
 </a>
-<rect x="483.333" y="198" width="156.667" height="44" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="561.667" y="220" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">서브넷 계산 /24</text>
+<a href="ipv4-subnet.html">
+<g class="c-teal"><rect x="483.333" y="198" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="561.667" y="220" text-anchor="middle" dominant-baseline="central">IPv4 · 서브넷</text></g>
+</a>
 <line x1="40" y1="191" x2="640" y2="191" stroke="var(--border)" stroke-width="0.5"/>
-<text class="th" x="40" y="278" dominant-baseline="central">L2 링크</text>
-<a href="ethernet.html">
-<g class="c-teal"><rect x="150" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="278" text-anchor="middle" dominant-baseline="central">이더넷</text></g>
+<text class="th" x="40" y="278" dominant-baseline="central">L2~L3 주소</text>
+<a href="arp-mac-ip.html">
+<g class="c-teal"><rect x="150" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="278" text-anchor="middle" dominant-baseline="central">ARP · MAC과 IP</text></g>
 </a>
-<a href="devices.html">
-<g class="c-teal"><rect x="316.667" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="278" text-anchor="middle" dominant-baseline="central">장비 · 공유기</text></g>
+<a href="arp-broadcast-qa.html">
+<g class="c-teal"><rect x="316.667" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="278" text-anchor="middle" dominant-baseline="central">ARP 꼬리 질문</text></g>
 </a>
-<a href="link-troubleshoot.html">
-<g class="c-teal"><rect x="483.333" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="561.667" y="278" text-anchor="middle" dominant-baseline="central">링크 장애</text></g>
+<a href="mac-uuid-license.html">
+<g class="c-teal"><rect x="483.333" y="256" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="561.667" y="278" text-anchor="middle" dominant-baseline="central">MAC · 라이선스</text></g>
 </a>
 <line x1="40" y1="249" x2="640" y2="249" stroke="var(--border)" stroke-width="0.5"/>
-<text class="th" x="40" y="336" dominant-baseline="central">L1 물리</text>
-<a href="signal-noise.html">
-<g class="c-teal"><rect x="150" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="336" text-anchor="middle" dominant-baseline="central">신호와 잡음</text></g>
+<text class="th" x="40" y="336" dominant-baseline="central">L2 링크</text>
+<a href="ethernet.html">
+<g class="c-teal"><rect x="150" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="336" text-anchor="middle" dominant-baseline="central">이더넷</text></g>
 </a>
-<a href="utp-cable.html">
-<g class="c-teal"><rect x="316.667" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="336" text-anchor="middle" dominant-baseline="central">UTP 케이블</text></g>
+<a href="devices.html">
+<g class="c-teal"><rect x="316.667" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="336" text-anchor="middle" dominant-baseline="central">장비 · 공유기</text></g>
 </a>
-<a href="sfp-fiber.html">
-<g class="c-teal"><rect x="483.333" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="561.667" y="336" text-anchor="middle" dominant-baseline="central">광 · SFP</text></g>
+<a href="link-troubleshoot.html">
+<g class="c-teal"><rect x="483.333" y="314" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="561.667" y="336" text-anchor="middle" dominant-baseline="central">링크 장애</text></g>
 </a>
 <line x1="40" y1="307" x2="640" y2="307" stroke="var(--border)" stroke-width="0.5"/>
-<text class="th" x="40" y="394" dominant-baseline="central">실무 구성</text>
-<a href="architecture.html">
-<g class="c-teal"><rect x="150" y="372" width="490" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="394" text-anchor="middle" dominant-baseline="central">실무 · 금융권</text></g>
+<text class="th" x="40" y="394" dominant-baseline="central">L1 물리</text>
+<a href="signal-noise.html">
+<g class="c-teal"><rect x="150" y="372" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="228.333" y="394" text-anchor="middle" dominant-baseline="central">신호와 잡음</text></g>
+</a>
+<a href="utp-cable.html">
+<g class="c-teal"><rect x="316.667" y="372" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="394" text-anchor="middle" dominant-baseline="central">UTP 케이블</text></g>
+</a>
+<a href="sfp-fiber.html">
+<g class="c-teal"><rect x="483.333" y="372" width="156.667" height="44" rx="8" stroke-width="0.5"/><text class="th" x="561.667" y="394" text-anchor="middle" dominant-baseline="central">광 · SFP</text></g>
 </a>
 <line x1="40" y1="365" x2="640" y2="365" stroke="var(--border)" stroke-width="0.5"/>
-<rect x="150" y="441" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
-<text class="ts" x="172" y="448" dominant-baseline="central">기존 정리</text>
-<rect x="270" y="441" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
-<text class="ts" x="292" y="448" dominant-baseline="central">오늘 정리</text>
-<rect x="390" y="441" width="14" height="14" rx="3" style="fill:none;stroke:var(--co-s);stroke-dasharray:3 2"/>
-<text class="ts" x="412" y="448" dominant-baseline="central">아직 없음 (관문 전 보강)</text></svg></div>
-<div class="figcap"><b>그림 6.</b> 계층별로 놓은 정리 페이지. 상자를 누르면 해당 페이지로 간다.<ul class="read"><li>L1 물리가 4편(신호 · UTP · 광 · 이더넷 일부)으로 가장 두껍다</li><li>L7 응용(DNS · HTTP · TLS · 프록시)과 L4 TCP 연결, L3 서브넷 계산이 비어 있다 — 관문이 묻는 곳이 정확히 여기다</li></ul></div>
+<text class="th" x="40" y="452" dominant-baseline="central">실무 구성</text>
+<a href="architecture.html">
+<g class="c-teal"><rect x="150" y="430" width="490" height="44" rx="8" stroke-width="0.5"/><text class="th" x="395" y="452" text-anchor="middle" dominant-baseline="central">실무 · 금융권</text></g>
+</a>
+<line x1="40" y1="423" x2="640" y2="423" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="150" y="499" width="14" height="14" rx="3" style="fill:var(--te-s)"/>
+<text class="ts" x="172" y="506" dominant-baseline="central">기존 정리</text>
+<rect x="270" y="499" width="14" height="14" rx="3" style="fill:var(--pu-s)"/>
+<text class="ts" x="292" y="506" dominant-baseline="central">오늘 정리</text>
+<rect x="390" y="499" width="14" height="14" rx="3" style="fill:none;stroke:var(--co-s);stroke-dasharray:3 2"/>
+<text class="ts" x="412" y="506" dominant-baseline="central">아직 없음 (관문 전 보강)</text></svg></div>
+<div class="figcap"><b>그림 6.</b> 계층별로 놓은 정리 페이지. 상자를 누르면 해당 페이지로 간다.<ul class="read"><li>L1 물리가 4편(신호 · UTP · 광 · 이더넷 일부)으로 가장 두껍다</li><li>L7 응용(DNS · HTTP · TLS · 프록시)과 L4 TCP 연결이 비어 있다 — 관문이 묻는 곳이 정확히 여기다 · 서브넷 계산은 12/6 정리로 채워졌다</li></ul></div>
 </div>
 <div class="panel"><p class="qa"><span>Q.</span>관문 질문 12개에 지금 답할 수 있나?</p><div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="STAGE 2 관문 질문 12개의 현재 준비 상태"><defs><marker id="m7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-coral"><rect x="40" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="112" y="45.5" text-anchor="middle" dominant-baseline="central">Q1 URL → 화면</text><text class="ts" x="112" y="64.5" text-anchor="middle" dominant-baseline="central">DNS · TCP · HTTP 필요</text></g>
 <g class="c-teal"><rect x="192" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="264" y="45.5" text-anchor="middle" dominant-baseline="central">Q2 계층 · 캡슐화</text><text class="ts" x="264" y="64.5" text-anchor="middle" dominant-baseline="central">OSI · 패킷 · PDU</text></g>
-<g class="c-amber"><rect x="344" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="416" y="45.5" text-anchor="middle" dominant-baseline="central">Q3 /24 · 게이트웨이</text><text class="ts" x="416" y="64.5" text-anchor="middle" dominant-baseline="central">게이트웨이 ✓ 계산 ✕</text></g>
-<g class="c-teal"><rect x="496" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="568" y="45.5" text-anchor="middle" dominant-baseline="central">Q4 포트포워딩</text><text class="ts" x="568" y="64.5" text-anchor="middle" dominant-baseline="central">오늘 NAT 정리</text></g>
+<g class="c-teal"><rect x="344" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="416" y="45.5" text-anchor="middle" dominant-baseline="central">Q3 /24 · 게이트웨이</text><text class="ts" x="416" y="64.5" text-anchor="middle" dominant-baseline="central">IPv4 · 서브넷 정리</text></g>
+<g class="c-teal"><rect x="496" y="20" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="568" y="45.5" text-anchor="middle" dominant-baseline="central">Q4 포트포워딩</text><text class="ts" x="568" y="64.5" text-anchor="middle" dominant-baseline="central">NAT 정리 2편</text></g>
 <g class="c-amber"><rect x="40" y="106" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="112" y="131.5" text-anchor="middle" dominant-baseline="central">Q5 TCP vs UDP</text><text class="ts" x="112" y="150.5" text-anchor="middle" dominant-baseline="central">UDP ✓ 핸드셰이크 ✕</text></g>
 <g class="c-teal"><rect x="192" y="106" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="264" y="131.5" text-anchor="middle" dominant-baseline="central">Q6 0.0.0.0 vs 127</text><text class="ts" x="264" y="150.5" text-anchor="middle" dominant-baseline="central">오늘 포트 정리</text></g>
 <g class="c-coral"><rect x="344" y="106" width="144" height="70" rx="8" stroke-width="0.5"/><text class="th" x="416" y="131.5" text-anchor="middle" dominant-baseline="central">Q7 DNS 동작</text><text class="ts" x="416" y="150.5" text-anchor="middle" dominant-baseline="central">흐름만 언급</text></g>
@@ -319,11 +332,11 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <text class="ts" x="212" y="290" dominant-baseline="central">일부만 정리됨</text>
 <rect x="350" y="283" width="14" height="14" rx="3" style="fill:var(--co-s)"/>
 <text class="ts" x="372" y="290" dominant-baseline="central">정리 없음</text>
-<text class="ts" x="40" y="316" dominant-baseline="central">✓ 4개 · 일부 5개 · 없음 3개 → 최종 관문 Q1은 DNS · TCP · HTTP를 채워야 답할 수 있다</text></svg></div>
+<text class="ts" x="40" y="316" dominant-baseline="central">✓ 5개 · 일부 4개 · 없음 3개 → 최종 관문 Q1은 DNS · TCP · HTTP를 채워야 답할 수 있다</text></svg></div>
 <div class="figcap"><b>그림 7.</b> 관문 질문별 준비 상태 (2026-12-07 기준).<ul class="read"><li>최종 관문 Q1(URL → 화면)은 DNS(Q7) · TCP 연결(Q5) · HTTP/TLS(Q8)를 다 엮어야 한다</li><li>관문(12/12~13)까지 남은 시간은 L1이 아니라 이 셋에 쓴다</li></ul></div>
 </div>
 <h2 id="overlap">3. 겹치는 내용과 읽는 순서</h2>
-<div class="panel"><p class="qa"><span>Q.</span>같은 내용이 여러 페이지에 흩어져 있지 않나?</p><div class="fig"><svg viewBox="0 0 680 332" role="img" aria-label="여러 페이지에 겹쳐 나오는 주제와 기준 페이지"><defs><marker id="m8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="20" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="42" text-anchor="middle" dominant-baseline="central">회선 · 패킷 교환</text></g>
+<div class="panel"><p class="qa"><span>Q.</span>같은 내용이 여러 페이지에 흩어져 있지 않나?</p><div class="fig"><svg viewBox="0 0 680 500" role="img" aria-label="여러 페이지에 겹쳐 나오는 주제와 기준 페이지"><defs><marker id="m8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="20" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="42" text-anchor="middle" dominant-baseline="central">회선 · 패킷 교환</text></g>
 <a href="network-basics.html">
 <g class="c-teal"><rect x="190" y="20" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="32.5" text-anchor="middle" dominant-baseline="central">구조와 분류</text><text class="ts" x="245" y="51.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
 </a>
@@ -361,18 +374,42 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <g class="c-gray"><rect x="308" y="188" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="210" text-anchor="middle" dominant-baseline="central">라우팅 · ICMP</text></g>
 </a>
 <line class="arr" x1="172" y1="210" x2="186" y2="210" marker-end="url(#m8)"/>
-<g class="c-gray"><rect x="40" y="244" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="266" text-anchor="middle" dominant-baseline="central">tcpdump</text></g>
-<a href="link-troubleshoot.html">
-<g class="c-teal"><rect x="190" y="244" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="256.5" text-anchor="middle" dominant-baseline="central">링크 장애</text><text class="ts" x="245" y="275.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+<g class="c-gray"><rect x="40" y="244" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="266" text-anchor="middle" dominant-baseline="central">TTL · 라우터 동작</text></g>
+<a href="ip-packet-journey.html">
+<g class="c-teal"><rect x="190" y="244" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="256.5" text-anchor="middle" dominant-baseline="central">IP 패킷의 여행</text><text class="ts" x="245" y="275.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
 </a>
-<a href="packet.html">
-<g class="c-gray"><rect x="308" y="244" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="256.5" text-anchor="middle" dominant-baseline="central">패킷 · 음성</text><text class="ts" x="363" y="275.5" text-anchor="middle" dominant-baseline="central">3장</text></g>
+<a href="routing-qa.html">
+<g class="c-gray"><rect x="308" y="244" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="266" text-anchor="middle" dominant-baseline="central">라우팅 · ICMP</text></g>
 </a>
 <line class="arr" x1="172" y1="266" x2="186" y2="266" marker-end="url(#m8)"/>
-<text class="ts" x="40" y="314" dominant-baseline="central">청록 = 그 주제의 기준 페이지 · 나머지는 짧게 언급하고 기준 페이지로 연결하면 된다</text></svg></div>
+<g class="c-gray"><rect x="40" y="300" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="322" text-anchor="middle" dominant-baseline="central">NAT · 포트포워딩</text></g>
+<a href="ip-port-nat-qa.html">
+<g class="c-teal"><rect x="190" y="300" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="312.5" text-anchor="middle" dominant-baseline="central">포트 · UDP · NAT</text><text class="ts" x="245" y="331.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+</a>
+<a href="ip-packet-journey.html">
+<g class="c-gray"><rect x="308" y="300" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="312.5" text-anchor="middle" dominant-baseline="central">IP 패킷의 여행</text><text class="ts" x="363" y="331.5" text-anchor="middle" dominant-baseline="central">4장</text></g>
+</a>
+<line class="arr" x1="172" y1="322" x2="186" y2="322" marker-end="url(#m8)"/>
+<g class="c-gray"><rect x="40" y="356" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="378" text-anchor="middle" dominant-baseline="central">ARP</text></g>
+<a href="arp-mac-ip.html">
+<g class="c-teal"><rect x="190" y="356" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="368.5" text-anchor="middle" dominant-baseline="central">ARP · MAC과 IP</text><text class="ts" x="245" y="387.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+</a>
+<a href="arp-broadcast-qa.html">
+<g class="c-gray"><rect x="308" y="356" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="368.5" text-anchor="middle" dominant-baseline="central">ARP 꼬리 질문</text><text class="ts" x="363" y="387.5" text-anchor="middle" dominant-baseline="central">꼬리</text></g>
+</a>
+<line class="arr" x1="172" y1="378" x2="186" y2="378" marker-end="url(#m8)"/>
+<g class="c-gray"><rect x="40" y="412" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="434" text-anchor="middle" dominant-baseline="central">tcpdump</text></g>
+<a href="link-troubleshoot.html">
+<g class="c-teal"><rect x="190" y="412" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="245" y="424.5" text-anchor="middle" dominant-baseline="central">링크 장애</text><text class="ts" x="245" y="443.5" text-anchor="middle" dominant-baseline="central">기준</text></g>
+</a>
+<a href="packet.html">
+<g class="c-gray"><rect x="308" y="412" width="110" height="44" rx="8" stroke-width="0.5"/><text class="th" x="363" y="424.5" text-anchor="middle" dominant-baseline="central">패킷 · 음성</text><text class="ts" x="363" y="443.5" text-anchor="middle" dominant-baseline="central">3장</text></g>
+</a>
+<line class="arr" x1="172" y1="434" x2="186" y2="434" marker-end="url(#m8)"/>
+<text class="ts" x="40" y="482" dominant-baseline="central">청록 = 그 주제의 기준 페이지 · 나머지는 짧게 언급하고 기준 페이지로 연결하면 된다</text></svg></div>
 <div class="figcap"><b>그림 8.</b> 여러 페이지에 겹쳐 나오는 주제 다섯 가지와 기준 페이지.<ul class="read"><li>겹친 내용끼리 서로 모순되는 곳은 없었다(사실관계 검토 기준)</li><li>복습할 때는 청록(기준) 페이지만 읽으면 된다</li></ul></div>
 </div>
-<div class="panel"><p class="qa"><span>Q.</span>처음부터 다시 본다면 어떤 순서가 좋은가?</p><div class="fig"><svg viewBox="0 0 680 356" role="img" aria-label="STAGE 2 추천 읽기 순서: 큰 그림에서 계층별로, 물리 계층은 부록"><defs><marker id="m9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><a href="why-network.html">
+<div class="panel"><p class="qa"><span>Q.</span>처음부터 다시 본다면 어떤 순서가 좋은가?</p><div class="fig"><svg viewBox="0 0 680 518" role="img" aria-label="STAGE 2 추천 읽기 순서: 큰 그림에서 패킷이 지나가는 순서로, 물리 계층과 꼬리 질문은 부록"><defs><marker id="m9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><a href="why-network.html">
 <g class="c-teal"><rect x="40" y="24" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="108" y="49" text-anchor="middle" dominant-baseline="central">1. 왜 네트워크</text></g>
 </a>
 <a href="network-basics.html">
@@ -393,18 +430,25 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <a href="arp-mac-ip.html">
 <g class="c-teal"><rect x="192" y="108" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="260" y="133" text-anchor="middle" dominant-baseline="central">7. ARP · MAC과 IP</text></g>
 </a>
+<a href="ipv4-subnet.html">
+<g class="c-teal"><rect x="40" y="108" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="108" y="133" text-anchor="middle" dominant-baseline="central">8. IPv4 · 서브넷</text></g>
+</a>
+<a href="ip-packet-journey.html">
+<g class="c-teal"><rect x="40" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="108" y="217" text-anchor="middle" dominant-baseline="central">9. IP 패킷의 여행</text></g>
+</a>
 <a href="routing-qa.html">
-<g class="c-purple"><rect x="40" y="108" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="108" y="133" text-anchor="middle" dominant-baseline="central">8. 라우팅 · ICMP</text></g>
+<g class="c-purple"><rect x="192" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="260" y="217" text-anchor="middle" dominant-baseline="central">10. 라우팅 · ICMP</text></g>
 </a>
 <a href="ip-port-nat-qa.html">
-<g class="c-purple"><rect x="40" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="108" y="217" text-anchor="middle" dominant-baseline="central">9. 포트 · UDP · NAT</text></g>
+<g class="c-purple"><rect x="344" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="412" y="217" text-anchor="middle" dominant-baseline="central">11. 포트 · UDP · NAT</text></g>
 </a>
 <a href="traffic-loss.html">
-<g class="c-teal"><rect x="192" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="260" y="217" text-anchor="middle" dominant-baseline="central">10. 트래픽 · 손실</text></g>
+<g class="c-teal"><rect x="496" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="564" y="217" text-anchor="middle" dominant-baseline="central">12. 트래픽 · 손실</text></g>
 </a>
 <a href="architecture.html">
-<g class="c-teal"><rect x="344" y="192" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="412" y="217" text-anchor="middle" dominant-baseline="central">11. 실무 · 금융권</text></g>
+<g class="c-teal"><rect x="496" y="276" width="136" height="50" rx="8" stroke-width="0.5"/><text class="th" x="564" y="301" text-anchor="middle" dominant-baseline="central">13. 실무 · 금융권</text></g>
 </a>
+<rect x="344" y="276" width="136" height="50" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="412" y="292" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">14. TCP · DNS</text><text class="ts" x="412" y="311" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">HTTP · TLS 보강</text>
 <line class="arr" x1="178" y1="49" x2="190" y2="49" marker-end="url(#m9)"/>
 <line class="arr" x1="330" y1="49" x2="342" y2="49" marker-end="url(#m9)"/>
 <line class="arr" x1="482" y1="49" x2="494" y2="49" marker-end="url(#m9)"/>
@@ -415,30 +459,38 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <line class="arr" x1="108" y1="160" x2="108" y2="190" marker-end="url(#m9)"/>
 <line class="arr" x1="178" y1="217" x2="190" y2="217" marker-end="url(#m9)"/>
 <line class="arr" x1="330" y1="217" x2="342" y2="217" marker-end="url(#m9)"/>
-<rect x="496" y="192" width="136" height="50" rx="8" style="fill:none;stroke:var(--co-s);stroke-width:1;stroke-dasharray:4 3"/><text class="th" x="564" y="208" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">12. TCP · DNS</text><text class="ts" x="564" y="227" text-anchor="middle" dominant-baseline="central" style="fill:var(--co-s)">HTTP · TLS 보강</text>
-<line class="arr" x1="482" y1="217" x2="494" y2="217" style="stroke-dasharray:4 3" marker-end="url(#m9)"/>
-<text class="ts" x="40" y="290" dominant-baseline="central" style="fill:var(--am-s)">부록 · 물리 계층 (장애 현장에서 필요할 때)</text>
+<line class="arr" x1="482" y1="217" x2="494" y2="217" marker-end="url(#m9)"/>
+<line class="arr" x1="564" y1="244" x2="564" y2="274" marker-end="url(#m9)"/>
+<line class="arr" x1="494" y1="301" x2="482" y2="301" style="stroke-dasharray:4 3" marker-end="url(#m9)"/>
+<text class="ts" x="40" y="372" dominant-baseline="central" style="fill:var(--am-s)">부록 · 물리 계층 (장애 현장에서 필요할 때)</text>
 <a href="ethernet.html">
-<g class="c-gray"><rect x="40" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="96.5" y="324" text-anchor="middle" dominant-baseline="central">이더넷</text></g>
+<g class="c-gray"><rect x="40" y="386" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="96.5" y="406" text-anchor="middle" dominant-baseline="central">이더넷</text></g>
 </a>
 <a href="link-troubleshoot.html">
-<g class="c-gray"><rect x="161" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="217.5" y="324" text-anchor="middle" dominant-baseline="central">링크 장애</text></g>
+<g class="c-gray"><rect x="161" y="386" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="217.5" y="406" text-anchor="middle" dominant-baseline="central">링크 장애</text></g>
 </a>
 <a href="signal-noise.html">
-<g class="c-gray"><rect x="282" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="338.5" y="324" text-anchor="middle" dominant-baseline="central">신호와 잡음</text></g>
+<g class="c-gray"><rect x="282" y="386" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="338.5" y="406" text-anchor="middle" dominant-baseline="central">신호와 잡음</text></g>
 </a>
 <a href="utp-cable.html">
-<g class="c-gray"><rect x="403" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="459.5" y="324" text-anchor="middle" dominant-baseline="central">UTP 케이블</text></g>
+<g class="c-gray"><rect x="403" y="386" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="459.5" y="406" text-anchor="middle" dominant-baseline="central">UTP 케이블</text></g>
 </a>
 <a href="sfp-fiber.html">
-<g class="c-gray"><rect x="524" y="304" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="580.5" y="324" text-anchor="middle" dominant-baseline="central">광 · SFP</text></g>
+<g class="c-gray"><rect x="524" y="386" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="580.5" y="406" text-anchor="middle" dominant-baseline="central">광 · SFP</text></g>
+</a>
+<text class="ts" x="40" y="452" dominant-baseline="central" style="fill:var(--am-s)">부록 · 꼬리 질문</text>
+<a href="arp-broadcast-qa.html">
+<g class="c-gray"><rect x="40" y="466" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="96.5" y="486" text-anchor="middle" dominant-baseline="central">ARP 꼬리 질문</text></g>
+</a>
+<a href="mac-uuid-license.html">
+<g class="c-gray"><rect x="161" y="466" width="113" height="40" rx="8" stroke-width="0.5"/><text class="th" x="217.5" y="486" text-anchor="middle" dominant-baseline="central">MAC · 라이선스</text></g>
 </a></svg></div>
 <div class="figcap"><b>그림 9.</b> 추천 읽기 순서. 큰 그림 → 계층 위에서 아래로가 아니라, 패킷이 실제로 지나가는 순서에 가깝게 놓았다.<ul class="read"><li>물리 계층 5편은 부록: 현장 장애(링크 · 광 · 케이블)를 만났을 때 찾아보면 된다</li><li>12번은 아직 없는 페이지 — 관문 전에 채울 곳</li></ul></div>
 </div>
 <h2 id="fact">4. 사실관계 검토 결과 (2026-12-07)</h2>
-<div class="panel"><p class="qa"><span>Q.</span>정리본에 틀린 내용은 없나?</p><div class="ans"><p>15편의 본문 · 그림 속 글자 · 용어 사전 51개를 읽고, 연도 · 수치 · 표준 번호 · 인물을 대조했다. 국내 정책 연도는 금융위원회 보도자료로 확인했다. 아래 9곳을 고쳐 각 페이지에 반영했다.</p><ul class="chk"><li><span class="fx">수정</span><b>architecture · 용어 사전</b> — 망분리 의무화 시한: 전산센터 2014년 말, 본점 · 영업점은 은행 2015년 말 · 그 외 2016년 말(단계적). 기존 "2014년 말까지 금융회사 전산망 분리"는 범위가 넓었음</li><li><span class="fx">수정</span><b>architecture</b> — 2022년 망분리 완화: 2022년 11월 의결 · 2023년 1월 시행, "고유식별정보 · 개인신용정보를 다루지 않는" 연구 · 개발 환경이라는 조건 추가</li><li><span class="fx">수정</span><b>ethernet</b> — Ethernet II는 1980년 DIX 1.0이 아니라 1982년 DIX 2.0의 프레임 형식 (본문 · 그림 · 요약)</li><li><span class="fx">수정</span><b>ethernet</b> — 1000BASE-LX 거리: 표준 5km, 시중 모듈 대부분 10km로 둘 다 표기</li><li><span class="fx">수정</span><b>packet · pdu-protocols · 용어 사전</b> — "IP 헤더는 끝까지 그대로" → 끝까지 그대로인 것은 주소. TTL은 홉마다 1 감소, 헤더 체크섬은 다시 계산</li><li><span class="fx">수정</span><b>osi-tcpip-qa</b> — GOSIP: "1980년대 중반 의무화" → 1988년 발표 · 1990년 의무 적용</li><li><span class="fx">수정</span><b>traffic-loss</b> — TCP 손실 시 감속: 절반은 Reno 기준, 리눅스 기본 CUBIC은 30%</li><li><span class="fx">수정</span><b>ethernet 요약</b> — 충돌 소멸 시기: 전이중 표준화(1997)를 고려해 "1990" → "1990년대"</li></ul><p>확인했는데 맞았던 것 중 짚어 둘 것:</p><ul class="chk"><li><span class="ok">확인</span>2026년 1월 SaaS 망분리 예외 시행세칙 (금융위원회 보도 2026-01-19) — 맞음</li><li><span class="ok">확인</span>배런 연도: network-basics 1964 · pdu-protocols 1962 — 1962년 RAND 보고서와 1964년 연작이 각각 있어 둘 다 맞음</li><li><span class="ok">확인</span>계산 재확인: 마티스 공식 처리량 5개 값, BDP 2.5MB, G.711 218B × 50 = 87kbps, 대기 지연 1/(1−ρ), 최단 경로 A–B–D–E = 7, 100대 완전 연결 4,950가닥 — 모두 맞음</li><li><span class="ok">확인</span>연도 · 표준 번호 재확인: OSI 7498(1983 승인 · 1984 발행), 802.3(1983) · u(1995) · z/ab(1998~99) · ae(2002), RFC 768 · 791 · 792 · 793 · 826 · 1067 · 1122, 얼랑 1909, 혼잡 붕괴 1986(32kbps → 40bps), 3·20 사이버테러(2013) 등 — 맞음</li></ul></div>
+<div class="panel"><p class="qa"><span>Q.</span>정리본에 틀린 내용은 없나?</p><div class="ans"><p>정리본 19편(12/6 정리 4편 포함)의 본문 · 그림 속 글자 · 용어 사전 59개를 읽고, 연도 · 수치 · 표준 번호 · 인물을 대조했다. 국내 정책 연도는 금융위원회 보도자료로 확인했다. 아래 8가지 항목(12곳)을 고쳐 각 페이지에 반영했다. 12/6 정리 4편(IPv4 · 서브넷, IP 패킷의 여행, ARP 꼬리 질문, MAC · 라이선스)에서는 고칠 곳이 없었다.</p><ul class="chk"><li><span class="fx">수정</span><b>architecture · 용어 사전</b> — 망분리 의무화 시한: 전산센터 2014년 말, 본점 · 영업점은 은행 2015년 말 · 그 외 2016년 말(단계적). 기존 "2014년 말까지 금융회사 전산망 분리"는 범위가 넓었음</li><li><span class="fx">수정</span><b>architecture</b> — 2022년 망분리 완화: 2022년 11월 의결 · 2023년 1월 시행, "고유식별정보 · 개인신용정보를 다루지 않는" 연구 · 개발 환경이라는 조건 추가</li><li><span class="fx">수정</span><b>ethernet</b> — Ethernet II는 1980년 DIX 1.0이 아니라 1982년 DIX 2.0의 프레임 형식 (본문 · 그림 · 요약)</li><li><span class="fx">수정</span><b>ethernet</b> — 1000BASE-LX 거리: 표준 5km, 시중 모듈 대부분 10km로 둘 다 표기</li><li><span class="fx">수정</span><b>packet · pdu-protocols · 용어 사전</b> — "IP 헤더는 끝까지 그대로" → 끝까지 그대로인 것은 주소. TTL은 홉마다 1 감소, 헤더 체크섬은 다시 계산</li><li><span class="fx">수정</span><b>osi-tcpip-qa</b> — GOSIP: "1980년대 중반 의무화" → 1988년 발표 · 1990년 의무 적용</li><li><span class="fx">수정</span><b>traffic-loss</b> — TCP 손실 시 감속: 절반은 Reno 기준, 리눅스 기본 CUBIC은 30%</li><li><span class="fx">수정</span><b>ethernet 요약</b> — 충돌 소멸 시기: 전이중 표준화(1997)를 고려해 "1990" → "1990년대"</li></ul><p>확인했는데 맞았던 것 중 짚어 둘 것:</p><ul class="chk"><li><span class="ok">확인</span>2026년 1월 SaaS 망분리 예외 시행세칙 (금융위원회 보도 2026-01-19) — 맞음</li><li><span class="ok">확인</span>배런 연도: network-basics 1964 · pdu-protocols 1962 — 1962년 RAND 보고서와 1964년 연작이 각각 있어 둘 다 맞음</li><li><span class="ok">확인</span>계산 재확인: 마티스 공식 처리량 5개 값, BDP 2.5MB, G.711 218B × 50 = 87kbps, 대기 지연 1/(1−ρ), 최단 경로 A–B–D–E = 7, 100대 완전 연결 4,950가닥 — 모두 맞음</li><li><span class="ok">확인</span>연도 · 표준 번호 재확인: OSI 7498(1983 승인 · 1984 발행), 802.3(1983) · u(1995) · z/ab(1998~99) · ae(2002), RFC 768 · 791 · 792 · 793 · 826 · 1067 · 1122, 얼랑 1909, 혼잡 붕괴 1986(32kbps → 40bps), 3·20 사이버테러(2013) 등 — 맞음</li></ul></div>
 </div>
-<div class="panel"><p class="ptitle">핵심 정리</p><ul class="sum"><li>설계 진화 3부 그림 = 이슈 → 결정 → 개념. 새 개념은 이 세 칸 중 어디인지부터 묻는다</li><li>관문 전 우선순위: TCP 연결 · 종료 → DNS → HTTP/HTTPS · TLS → 프록시 · LB → 서브넷 계산</li><li>복습은 기준 페이지(청록)만, 물리 계층은 장애를 만났을 때</li></ul></div>
+<div class="panel"><p class="ptitle">핵심 정리</p><ul class="sum"><li>설계 진화 3부 그림 = 이슈 → 결정 → 개념. 새 개념은 이 세 칸 중 어디인지부터 묻는다</li><li>관문 전 우선순위: TCP 연결 · 종료 → DNS → HTTP/HTTPS · TLS → 프록시 · LB</li><li>복습은 기준 페이지(청록)만, 물리 계층은 장애를 만났을 때</li></ul></div>
 <footer><a href="../">← dev-study 목차</a> · <a href="network-map.html">STAGE 2 전체 지도</a> · <a href="glossary.html">STAGE 2 용어 사전</a> · 참고: RFC 791 · 792 · 768 · 1122 · 950 · 1519 (CIDR) · 1631 · 1918 · 2663 · 6598 · 9000 · Jacobson (SIGCOMM 1988) · 금융위원회 보도자료 (2013-07-11, 2022-11-23, 2026-01-19) · 배경지식은 별도 자료로 보충해 직접 정리</footer>
 </main>
 <script src="glossary-link.js"></script>
