@@ -104,7 +104,7 @@ rect.box{fill:var(--gr-f);stroke:var(--gr-s)}
 <body>
 <main>
 <h1>IP 패킷의 여행: 쪼개기 · TTL · 라우터 · NAT · 단편화 · IPv6</h1>
-<p class="sub">패킷을 누가 쪼개는지, TTL은 누가 정하고 누가 버리는지, 라우터가 하는 일과 한계, 사설 IP가 NAT에서 바뀌는 과정, IP 단편화가 왜 나쁜지, IPv6 주소 모양을 그림 6장으로 정리 · STAGE 2 네트워크 · 2026-12-04 ~ 12-06</p>
+<p class="sub">패킷을 누가 쪼개는지, TTL은 누가 정하고 누가 버리는지, 라우터가 하는 일과 한계, 사설 IP가 NAT에서 바뀌는 과정, IP 단편화가 왜 나쁜지, IPv6 주소 모양을 그림 6장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#split">누가 쪼개나</a></li><li><a href="#ttl">TTL</a></li><li><a href="#router">라우터</a></li><li><a href="#nat">사설 IP와 NAT</a></li><li><a href="#frag">IP 단편화</a></li><li><a href="#v6">IPv6 형식</a></li><li><a href="#change">무엇이 바뀌나</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>쪼개는 주체는 <b>보내는 쪽 커널의 TCP</b>(MSS 단위). 조립은 <b>최종 수신자</b>만 한다</li><li>TTL 초기값은 <b>송신 OS</b>가 정하고, 라우터가 1씩 줄이며, <b>0으로 만든 라우터</b>가 버리고 ICMP로 알린다</li><li>라우터 = 목적지 IP를 보고 <b>다음 홉만</b> 정하는 L3 장비. 전체 경로를 모르고 도착을 보장하지 않는다</li><li>IP 헤더에는 그 구간의 IP가 들어간다. <b>사설 ↔ 공인은 NAT 경계에서만</b> 바뀐다</li><li>IP 단편화는 동작은 하지만 손실 · 방화벽 · 보안 비용이 커서 <b>설계로 피한다</b></li><li>IPv6 = 128비트, 16진수 8칸, 콜론 구분. 6칸(48비트)은 MAC 주소 길이다</li></ul></div>
 <h2 id="split">1. 패킷은 누가 쪼개서 보내나</h2>

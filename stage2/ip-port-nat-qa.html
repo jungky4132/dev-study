@@ -94,7 +94,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>IP · UDP · 포트 · NAT 질문 정리</h1>
-<p class="sub">UDP와 IP의 공통점 · 차이점, 포트의 개념과 bind 주소, 동적 포트 범위의 한계와 고갈, 포트 공간과 스캔 방어, IP와 IP 주소의 차이, NAT · NAPT · 포트포워딩의 관계를 그림 15장으로 정리 · STAGE 2 네트워크 · 2026-12-07</p>
+<p class="sub">UDP와 IP의 공통점 · 차이점, 포트의 개념과 bind 주소, 동적 포트 범위의 한계와 고갈, 포트 공간과 스캔 방어, IP와 IP 주소의 차이, NAT · NAPT · 포트포워딩의 관계를 그림 15장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#udpip">UDP와 IP의 공통점 · 차이점</a></li><li><a href="#port">포트의 개념</a></li><li><a href="#eph">동적 포트 범위에 한계가 있는 이유</a></li><li><a href="#scan">포트 번호가 5자리를 넘으면 스캔을 막을 수 있나</a></li><li><a href="#ipaddr">IP와 IP 주소는 같은 말인가</a></li><li><a href="#nat">NAT · NAPT · 포트포워딩의 관계</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>IP와 UDP는 둘 다 연결 · 보장 · 순서 · 재전송이 없다. 차이는 주소 대상(컴퓨터 vs 프로그램)과 읽는 쪽(모든 라우터 vs 양 끝)</li><li>포트 = 컴퓨터 안의 끝점 번호. 연결은 5-튜플로 구분해서 서버 포트 하나에 수만 연결이 붙는다</li><li>"포트가 열려 있다" = 듣고 있고(bind 주소 포함) + 방화벽이 통과시킨다. refused와 timeout으로 가른다</li><li>동적 포트 한계는 16비트 하나를 나눠 쓰기 때문. 실무 문제는 같은 목적지로의 포트 고갈</li><li>NAPT는 나갈 때 자동 항목, 포트포워딩은 들어올 때를 위한 수동 항목. NAT는 보안 장치가 아니다</li></ul></div>
 <h2 id="udpip">1. UDP와 IP의 공통점 · 차이점</h2>

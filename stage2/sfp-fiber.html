@@ -99,7 +99,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>광트랜시버(SFP)와 광케이블 연결 구조</h1>
-<p class="sub">서버실 · IDC의 구조화 배선, 트랜시버가 전기와 빛을 바꾸는 원리와 폼팩터, 싱글모드와 멀티모드, 커넥터와 연마 방식, Tx/Rx 극성과 BiDi, DAC · AOC, 장애 점검 순서와 광출력 읽기를 그림 9장으로 정리 · STAGE 2 네트워크 · 2026-12-02</p>
+<p class="sub">서버실 · IDC의 구조화 배선, 트랜시버가 전기와 빛을 바꾸는 원리와 폼팩터, 싱글모드와 멀티모드, 커넥터와 연마 방식, Tx/Rx 극성과 BiDi, DAC · AOC, 장애 점검 순서와 광출력 읽기를 그림 9장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#layout">연결 구조</a></li><li><a href="#sfp">트랜시버</a></li><li><a href="#fiber">싱글 · 멀티</a></li><li><a href="#conn">커넥터</a></li><li><a href="#polarity">극성</a></li><li><a href="#alt">DAC · AOC</a></li><li><a href="#trouble">장애 점검</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>트랜시버 = <b>전기 ↔ 빛 변환 모듈</b>. 포트 하나에 거리 · 케이블에 맞는 모듈을 골라 끼우려고 꽂았다 뺄 수 있게 만듦</li><li>IDC는 장비끼리 직결하지 않고 <b>패치코드 → 패치패널 → 트렁크 → ODF</b>를 거치는 구조화 배선</li><li><b>모듈의 파장 · 모드 = 케이블 종류</b>: SR · SX = 멀티모드(하늘색), LR · ER · LX = 싱글모드(노랑)</li><li>커넥터는 모양(LC · SC · MPO)과 연마(UPC 파랑 · APC 초록)를 모두 맞춘다</li><li>링크가 안 뜨면 규격 → 케이블 → <b>Tx/Rx 극성</b> → <b>끝면 오염</b> → 벤더 락 순서, 마지막은 <code>ethtool -m</code> 광출력</li></ul></div>
 <h2 id="layout">1. 전체 연결 구조: 구조화 배선</h2>

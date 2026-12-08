@@ -5,6 +5,7 @@
 - 사이트: https://jungky4132.github.io/dev-study/
 
 ## STAGE 1 · 컴퓨터 시스템 + 리눅스 기초
+- [STAGE 1 컴퓨터 시스템 · 리눅스 마인드맵](https://jungky4132.github.io/dev-study/stage1/mindmap.html) — 정리 페이지 17편과 용어 사전 166개 항목 전부를 한 장에 펼친 지도
 - [STAGE 1 용어 사전](https://jungky4132.github.io/dev-study/stage1/glossary.html) — STAGE 1 그림에 나오는 용어 166개(핵심 104 + 설명 속 기초 62)를, 그 개념이 왜 생길 수밖에 없었는지(시대 → 문제 → 개념) 순서로 정리
 - [CPU 레지스터 한 장 그림](https://jungky4132.github.io/dev-study/stage1/cpu-register.html) — if 문 한 줄이 CPU 안에서 어떻게 실행되는지(비교 → 결과 표시 → 건너뛰기), 장치가 끼어들 때(인터럽트) 무슨 일이 일어나는지, 프로그램이 쓰는 주소가 실제 메모리 위치로 어떻게 바뀌는지(MMU)를 레지스터 하나하나까지 따라가기
 - [SSD 셀 · 페이지 · 블록과 수명](https://jungky4132.github.io/dev-study/stage1/ssd-wear.html) — SSD는 왜 덮어쓰지 못하고 블록 단위로만 지우는지, 그리고 지울 때마다 수명이 줄어드는 과정
@@ -51,8 +52,12 @@
 - [DNS와 URI: 이름으로 자원 찾기](https://jungky4132.github.io/dev-study/stage2/dns-uri.html) — HOSTS.TXT의 한계와 DNS, 도메인 계층, 재귀 · 반복 질의, 캐시 · TTL, 레코드, URI 구조, 폐쇄망 DNS 문제(그림 10장)
 - [HTTP 기본: 특성 · 메시지 · 메서드 · 상태 코드](https://jungky4132.github.io/dev-study/stage2/http-basics.html) — 버전 흐름, 무상태 · 연결 방식, 메시지 구조, 안전 · 멱등, 상태 코드와 나오는 위치, STT API 202 · 413 · 504(그림 8장)
 - [HTTP 헤더 · 캐시 · 쿠키 · 콘텐츠 협상](https://jungky4132.github.io/dev-study/stage2/http-headers.html) — 헤더 분류, ETag · 304, Cache-Control, 쿠키 · 세션 속성, 세션 공유, 콘텐츠 협상(그림 8장)
-- [STAGE 2 네트워크 마인드맵](https://jungky4132.github.io/dev-study/stage2/mindmap.html) — 정리한 내용 · 정리 예정 내용과 용어 사전 92개 항목 전부를 한 장에 펼친 지도
-- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 92개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
+- [HTTPS · TLS · 인증서](https://jungky4132.github.io/dev-study/stage2/https-tls.html) — HTTPS가 생긴 배경, HTTP와 HTTPS에서 보이는 것, 대칭키와 공개키, TLS 1.3 핸드셰이크, 인증서 체인과 검증, 고객사의 TLS 종료 · 사설 CA · fullchain 문제를 그림 6장으로 정리
+- [프록시 · CDN · 로드밸런싱 · 이중화 · WebSocket](https://jungky4132.github.io/dev-study/stage2/proxy-ha.html) — 포워드 · 리버스 프록시, CDN, L4 · L7 로드밸런서와 헬스 체크, VIP 이중화와 가용성 수치, WebSocket과 실시간 STT 프록시 설정을 그림 7장으로 정리
+- [VLAN · 무선 LAN · IPv6](https://jungky4132.github.io/dev-study/stage2/vlan-wifi-ipv6.html) — 802.1Q 태그와 보이스 VLAN · 포트 미러링 녹취, 무선 LAN의 CSMA/CA · 숨은 노드 · 대역, IPv6 주소와 IPv4에서 바뀐 점을 그림 7장으로 정리
+- [URL 입력부터 화면까지 · Wireshark로 확인하기](https://jungky4132.github.io/dev-study/stage2/url-journey.html) — 관문 1번 질문의 답: URL 입력 후 7단계를 장비 지도와 패킷 순서로, 구간별 헤더 변화, Wireshark 실습 순서 · 필터, 캡처로 장애 위치 좁히기를 그림 6장으로 정리
+- [STAGE 2 네트워크 마인드맵](https://jungky4132.github.io/dev-study/stage2/mindmap.html) — 정리한 내용 전체와 용어 사전 102개 항목 전부를 한 장에 펼친 지도
+- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 102개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
 - [LLM 인프라 · KV 캐시 · 파인튜닝 · Whisper 정리](https://jungky4132.github.io/dev-study/ai/llm-stt-finetune.html) — 상용 LLM에 데이터센터가 필요한 이유, KV 캐시 메모리 계산, 학습과 파인튜닝의 원리, LoRA · QLoRA와 GPU 메모리, Whisper 파인튜닝 순서, 속기록 100시간으로 학습 데이터 만들기, 개인정보 마스킹(질문 9개 · 그림 9장)

@@ -99,7 +99,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>이더넷: 역사 · 프레임 · 프리엠블 · FCS · IEEE 802.3 · BASE</h1>
-<p class="sub">이더넷이 생긴 배경과 공유 케이블 → 스위치 변화, 프레임 구조, 프리엠블로 박자를 맞추는 이유, FCS 오류 검출, 802.3 번호와 BASE 이름 읽는 법, 실무 연동 체크포인트를 그림 12장으로 정리 · STAGE 2 네트워크 · 2026-12-02</p>
+<p class="sub">이더넷이 생긴 배경과 공유 케이블 → 스위치 변화, 프레임 구조, 프리엠블로 박자를 맞추는 이유, FCS 오류 검출, 802.3 번호와 BASE 이름 읽는 법, 실무 연동 체크포인트를 그림 12장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#history">역사</a></li><li><a href="#collision">충돌 · 충돌 도메인</a></li><li><a href="#frame">프레임</a></li><li><a href="#preamble">프리엠블</a></li><li><a href="#fcs">FCS</a></li><li><a href="#ieee">IEEE 802.3</a></li><li><a href="#base">BASE</a></li><li><a href="#work">실무 연동</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>이더넷 = <b>LAN에서 프레임을 주고받는 L1 · L2 규칙</b>. 1973년 Xerox에서 시작해 1983년 IEEE 802.3으로 표준화</li><li>프레임 = 목적지 MAC · 출발지 MAC · Type · Payload · FCS. 앞의 프리엠블은 <b>클럭을 공유하지 않는 송수신이 박자를 맞추는 신호</b></li><li>FCS = CRC-32로 <b>오류를 검출만</b> 하고 버린다. 재전송은 TCP 몫</li><li>802.3 = IEEE 802 위원회의 3번 작업 그룹(이더넷). 10BASE-T = 10Mbps · 베이스밴드 · 꼬임쌍선</li><li>실무 장애는 표준 자체보다 <b>표준이 정하지 않은 부분</b>(duplex 설정 · 점보 프레임 · 벤더 락 · 미러 대역폭)에서 난다</li></ul></div>
 <h2 id="history">1. 역사: 공유 케이블에서 스위치로</h2>

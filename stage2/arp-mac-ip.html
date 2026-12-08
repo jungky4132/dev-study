@@ -99,7 +99,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>MAC과 IP 매핑 · ARP · 미러링에서 보이는 주소</h1>
-<p class="sub">MAC은 구간 주소이고 IP는 종단 주소인 이유, ARP가 IP로 MAC을 찾는 순서, ARP 테이블과 스위치 MAC 테이블의 차이, Gratuitous ARP와 스푸핑, 미러링 녹취에서 통화를 구분하는 기준을 그림 6장으로 정리 · STAGE 2 네트워크 · 2026-12-02</p>
+<p class="sub">MAC은 구간 주소이고 IP는 종단 주소인 이유, ARP가 IP로 MAC을 찾는 순서, ARP 테이블과 스위치 MAC 테이블의 차이, Gratuitous ARP와 스푸핑, 미러링 녹취에서 통화를 구분하는 기준을 그림 6장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#hop">MAC vs IP</a></li><li><a href="#arp">ARP 동작</a></li><li><a href="#tables">두 가지 표</a></li><li><a href="#garp">실무 ARP</a></li><li><a href="#span">미러링 녹취</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li><b>MAC = 구간(hop) 주소</b>, <b>IP = 종단(end-to-end) 주소</b>. 라우터를 지날 때마다 MAC은 새로 쓰이고 IP는 유지(NAT 제외)</li><li>미러로 보면 출발지 · 목적지는 IP로 판단한다. <b>목적지 MAC은 최종 목적지가 아니라 게이트웨이일 수 있다</b></li><li>IP → MAC은 <b>ARP</b>: 같은 서브넷이면 목적지, 아니면 게이트웨이의 MAC을 브로드캐스트로 묻고 유니캐스트로 답받는다</li><li>호스트는 ARP 테이블(IP → MAC), 스위치는 MAC 주소 테이블(MAC → 포트)</li><li>녹취 미러링의 통화 구분 기준은 <b>IP + 포트</b>, 위험은 <b>미러 대역폭 부족과 경로 밖 트래픽</b></li></ul></div>
 <h2 id="hop">1. MAC은 구간 주소, IP는 종단 주소</h2>

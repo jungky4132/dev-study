@@ -94,7 +94,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>홉 · 게이트웨이 · 라우팅 · ICMP · ARPANET 질문 정리</h1>
-<p class="sub">홉의 의미, 게이트웨이가 없을 때, DHCP 임대의 주체, 라우팅 테이블을 가진 쪽, 라우팅의 개념과 역사, IMP의 라우팅, 회선 · 패킷 교환, ICMP, ARPANET의 탄생과 운영을 그림 21장으로 정리 · STAGE 2 네트워크 · 2026-12-07</p>
+<p class="sub">홉의 의미, 게이트웨이가 없을 때, DHCP 임대의 주체, 라우팅 테이블을 가진 쪽, 라우팅의 개념과 역사, IMP의 라우팅, 회선 · 패킷 교환, ICMP, ARPANET의 탄생과 운영을 그림 21장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#boot">PC가 켜져서 웹에 닿기까지</a></li><li><a href="#hop">홉의 의미</a></li><li><a href="#gw">게이트웨이가 없으면</a></li><li><a href="#dhcp">DHCP 임대의 주체</a></li><li><a href="#rtable">라우팅 테이블은 누가 가지고 있나</a></li><li><a href="#routing">라우팅의 개념 · 왜 필요한가 · 역사</a></li><li><a href="#imp">ARPANET의 IMP는 어떻게 라우팅했나</a></li><li><a href="#cs">회선 교환과 패킷 교환</a></li><li><a href="#icmp">ICMP의 개념과 역사</a></li><li><a href="#arpanet">ARPANET은 왜 생겼고 어떻게 운영됐나</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>홉 = 라우터 하나를 지나는 것. 지날 때마다 TTL −1, MAC 새로, IP 주소는 그대로</li><li>게이트웨이 = 대역 밖으로 나가는 유일한 출구. 없으면 외부로는 패킷이 아예 안 나간다(Network is unreachable)</li><li>DHCP 임대의 주체 = DHCP 서버라는 역할. 공유기는 라우터 · 스위치 · DHCP · DNS 포워더 · NAT · AP를 한 상자에 넣은 것</li><li>라우팅 테이블은 IP를 쓰는 모든 장비가 가진다. 각자 다음 홉만 정하고, 전체 경로를 아는 장비는 없다</li><li>IMP는 신뢰를 망이 책임졌고 TCP/IP는 끝단에 넘겼다. ICMP는 버리기만 하는 IP의 유일한 피드백 통로</li></ul></div>
 <h2 id="boot">1. PC가 켜져서 웹에 닿기까지</h2>

@@ -104,7 +104,7 @@ rect.box{fill:var(--gr-f);stroke:var(--gr-s)}
 <body>
 <main>
 <h1>브로드캐스트와 ARP 꼬리 질문: 충돌 · 테이블 갱신 · 위치 · 원격 확인</h1>
-<p class="sub">브로드캐스트와 유니캐스트의 공통점 · 차이점, ARP가 브로드캐스트인데 충돌하지 않는지, ARP 테이블이 추가 · 갱신되는 시점과 저장 위치, 원격지의 ARP를 확인할 수 있는지를 그림 5장으로 정리. ARP 기본 동작은 <a href="arp-mac-ip.html">MAC과 IP 매핑 · ARP</a> 참고 · STAGE 2 네트워크 · 2026-12-06</p>
+<p class="sub">브로드캐스트와 유니캐스트의 공통점 · 차이점, ARP가 브로드캐스트인데 충돌하지 않는지, ARP 테이블이 추가 · 갱신되는 시점과 저장 위치, 원격지의 ARP를 확인할 수 있는지를 그림 5장으로 정리. ARP 기본 동작은 <a href="arp-mac-ip.html">MAC과 IP 매핑 · ARP</a> 참고 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#cast">브로드캐스트 vs 유니캐스트</a></li><li><a href="#coll">ARP 충돌</a></li><li><a href="#life">테이블 갱신 시점</a></li><li><a href="#where">테이블 위치</a></li><li><a href="#remote">원격지 ARP</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>브로드캐스트와 유니캐스트는 <b>프레임 형식이 같고 목적지 MAC만 다르다</b>. 브로드캐스트는 라우터에서 멈춘다</li><li>스위치 + 전이중 환경에서 ARP 신호 충돌은 없다. 진짜 위험은 <b>인증이 없다는 것</b>(스푸핑)과 IP 중복이다</li><li>ARP 항목은 요청 · 응답 · 받은 요청 · Gratuitous ARP · 수동 등록으로 생기고, 약 30초마다 의심 상태로 바뀐다</li><li>ARP 테이블은 <b>커널 메모리</b>에 있다. 파일도 NIC도 아니라서 재부팅하면 비워진다</li><li>원격 장비의 MAC은 같은 서브넷까지만 알 수 있다. 원격 장비의 ARP 테이블은 <b>그 장비에 접속해야</b> 볼 수 있다</li></ul></div>
 <h2 id="cast">1. 브로드캐스트와 유니캐스트</h2>

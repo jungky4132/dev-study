@@ -99,7 +99,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>링크와 장애 구간 좁히기: 링크 업 · LED · tcpdump · 보고 수준</h1>
-<p class="sub">링크가 올라오는 과정과 ip link의 UP/LOWER_UP, 링크 업이 보장하는 범위와 계층별 확인 순서, 포트 LED 읽는 법, tcpdump가 필요한 이유, L2에서 버려진 패킷을 TCP가 알아채는 원리, 장애 보고 수준 4단계를 그림 7장으로 정리 · STAGE 2 네트워크 · 2026-12-03</p>
+<p class="sub">링크가 올라오는 과정과 ip link의 UP/LOWER_UP, 링크 업이 보장하는 범위와 계층별 확인 순서, 포트 LED 읽는 법, tcpdump가 필요한 이유, L2에서 버려진 패킷을 TCP가 알아채는 원리, 장애 보고 수준 4단계를 그림 7장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#link">링크 업</a></li><li><a href="#ladder">보장 범위</a></li><li><a href="#led">LED</a></li><li><a href="#tcpdump">tcpdump</a></li><li><a href="#tcp">TCP 손실 감지</a></li><li><a href="#report">보고 수준</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>링크 업 = <b>물리적인 통로가 열리고 양쪽이 속도 · duplex에 합의한 상태</b>. L1까지만 보장</li><li><code>ip link</code>: <b>UP</b> = 관리자가 켜 둠, <b>LOWER_UP</b> = 물리 링크, <b>NO-CARRIER</b> = 반대편이 안 들림</li><li>장애는 <b>아래(L1)부터</b>: LED · ethtool → CRC → ping → 포트 → 앱</li><li>tcpdump = 앱보다 앞(NIC)에서 패킷을 복사해 보는 도구 → <b>네트워크 쪽인지 앱 쪽인지</b> 증거로 가름</li><li>TCP는 스위치를 모른다. <b>순서 번호와 ACK</b>로 빠진 것을 알고 보내는 쪽이 재전송</li></ul></div>
 <h2 id="link">1. "링크가 올라온다"의 의미</h2>
