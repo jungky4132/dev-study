@@ -81,7 +81,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 .zt{font-size:13px;font-weight:500;fill:var(--zone-s)}
 .dl{font-size:11.5px;fill:var(--fg)}
 .cap2{font-size:12px;fill:var(--muted)}
-</style>
+/*fn*/sup.fn{font-size:.72em;line-height:0}sup.fn a{color:var(--pu-s);text-decoration:none;padding:0 1px}a.fn{cursor:pointer}a.fn .fnm{fill:var(--pu-s);font-weight:500}.fnl{margin:0;padding-left:26px;font-size:14px;color:var(--muted)}.fnl li{margin:3px 0}.fnl b{color:var(--fg);font-weight:500}.fnl li:target{background:var(--am-f);border-radius:4px}.fnl a{color:var(--pu-s);text-decoration:none}/*/fn*/</style>
 </head>
 <body>
 <main>
@@ -90,17 +90,17 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <ul class="toc"><li><a href="#q1">OSI를 만든 이유</a></li><li><a href="#q2">계층을 나눈 이유</a></li><li><a href="#q3">학교에서 안 가르친 이유</a></li><li><a href="#q4">세션의 정확한 뜻</a></li><li><a href="#q5">TCP/IP 모델</a></li><li><a href="#q6">지금 남은 것</a></li></ul>
 
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum">
-<li>OSI는 1970년대 <b>회사마다 달라서 서로 못 붙던 네트워크</b>를, 국제 표준 하나로 묶으려고 ISO가 만든 <b>설계도</b>다. 원래는 설계도 위에 실제 표준 프로토콜까지 다 만들 계획이었다</li>
+<li>OSI는 1970년대 <b>회사마다 달라서 서로 못 붙던 네트워크</b>를, 국제 표준 하나로 묶으려고 ISO<sup class="fn" id="rfn-iso"><a href="#fn-iso" title="ISO: International Organization for Standardization — 국제표준화기구. 1984년 OSI 참조 모델을 표준으로 냄">1</a></sup>가 만든 <b>설계도</b>다. 원래는 설계도 위에 실제 표준 프로토콜까지 다 만들 계획이었다</li>
 <li>TCP/IP 모델은 OSI 다음에 "또" 만든 것이 아니다. <b>TCP/IP 프로토콜이 먼저 돌아가고 있었고</b>, 4계층 모델은 이미 돌아가는 것을 나중에 정리한 도면이다. 실제 경쟁에서 이긴 것도 TCP/IP다</li>
 <li>세션은 "<b>시작과 끝이 있는 한 묶음의 대화 동안 유지되는 맥락(상태)</b>"이다. 데이터가 지나가는 통로인 연결(connection)과 다르다. OSI 세션 계층은 그 대화를 관리하는 기능(차례 정하기 · 중간 저장점 · 정상 종료)을 맡으려던 층이다</li>
 </ul></div>
 
 <h2 id="q1">1. OSI 모델은 왜 만들었나 · 역사적 배경</h2>
 <div class="panel"><p class="qa"><span>Q1.</span>OSI는 어떤 문제를 풀려고 나왔나?</p><div class="ans">
-<p><b>문제: 같은 회사 컴퓨터끼리만 통했다.</b> 1970년대 중반 IBM은 SNA(1974), DEC는 DECnet(1975)처럼 회사마다 자기 네트워크 방식을 만들었다. IBM 장비는 IBM 장비끼리, DEC 장비는 DEC 장비끼리만 붙었다. 은행 · 정부가 여러 회사 컴퓨터를 함께 쓰려면 회사마다 따로 연결 장치와 프로그램을 만들어야 했고, 한 회사를 고르면 계속 그 회사 것만 사야 했다(종속).</p>
-<p><b>정치적 배경도 컸다.</b> 그 회사들은 대부분 미국 기업이었다. 유럽 정부와 각국 국영 통신사(PTT)는 미국 기업의 방식이 사실상 표준이 되는 것을 경계했고, 누구 소유도 아닌 "열린(open)" 국제 표준을 원했다. OSI의 O가 Open이다.</p>
-<div class="hist"><b>흐름</b> 1972년 패킷 교환 연구자들이 국제 작업반(INWG)을 만들었다(의장 빈트 서프, 영국 데이비스, 프랑스 푸장 · 짐머만 등). 1977년 ISO가 "개방형 시스템 상호 연결"(OSI) 분과위원회 SC16을 새로 만들었고, 의장은 미국 하니웰의 찰스 바크만, 실무를 이끈 사람은 프랑스의 위베르 짐머만이었다. 바크만은 데이터베이스 표준을 만들던 경험에서 "표준은 부품이 만나는 경계(인터페이스)를 정해야 한다"는 생각을 가져왔다. 1980년 짐머만이 7계층 참조 모델을 논문으로 발표했고, 1983년 국제 표준 ISO 7498로 승인되어 1984년 발행됐다(같은 내용이 통신 쪽 표준 X.200).</div>
-<p><b>설계도만 만든 게 아니다.</b> OSI는 두 부분이었다: ① 7계층 <b>참조 모델</b>(무엇을 어느 층에서 할지 정한 설계도) ② 그 위에서 실제로 동작할 <b>OSI 프로토콜</b>(메일 X.400, 디렉터리 X.500, 파일 전송 FTAM, 세션 프로토콜 X.225, 네트워크 CLNP 등). 계획은 전 세계가 ②를 쓰는 것이었다. 결국 ②는 TCP/IP에 밀려 대부분 사라지고 ①만 "설명용 틀"로 살아남았다. 그래서 지금 OSI가 "실제로는 안 쓰는 이론"처럼 보이는 것이다.</p>
+<p><b>문제: 같은 회사 컴퓨터끼리만 통했다.</b> 1970년대 중반 IBM<sup class="fn" id="rfn-ibm"><a href="#fn-ibm" title="IBM: International Business Machines — 미국 컴퓨터 회사. 독자망 SNA를 만듦">2</a></sup>은 SNA<sup class="fn" id="rfn-sna"><a href="#fn-sna" title="SNA: Systems Network Architecture — IBM의 독자 네트워크 구조(1974~)">3</a></sup>(1974), DEC<sup class="fn" id="rfn-dec"><a href="#fn-dec" title="DEC: Digital Equipment Corporation — 미국 미니컴퓨터 회사(PDP · VAX). DIX 이더넷 · DECnet을 만듦">4</a></sup>는 DECnet<sup class="fn" id="rfn-decnet"><a href="#fn-decnet" title="DECnet: DECnet — DEC의 독자 네트워크 프로토콜 묶음(1975~)">5</a></sup>(1975)처럼 회사마다 자기 네트워크 방식을 만들었다. IBM 장비는 IBM 장비끼리, DEC 장비는 DEC 장비끼리만 붙었다. 은행 · 정부가 여러 회사 컴퓨터를 함께 쓰려면 회사마다 따로 연결 장치와 프로그램을 만들어야 했고, 한 회사를 고르면 계속 그 회사 것만 사야 했다(종속).</p>
+<p><b>정치적 배경도 컸다.</b> 그 회사들은 대부분 미국 기업이었다. 유럽 정부와 각국 국영 통신사(PTT<sup class="fn" id="rfn-ptt"><a href="#fn-ptt" title="PTT: Post, Telegraph and Telephone — 유럽 각국의 국영 체신청(우편 · 전신 · 전화 독점)">6</a></sup>)는 미국 기업의 방식이 사실상 표준이 되는 것을 경계했고, 누구 소유도 아닌 "열린(open)" 국제 표준을 원했다. OSI의 O가 Open이다.</p>
+<div class="hist"><b>흐름</b> 1972년 패킷 교환 연구자들이 국제 작업반(INWG<sup class="fn" id="rfn-inwg"><a href="#fn-inwg" title="INWG: International Network Working Group — 1972년 결성된 국제 네트워크 작업 그룹(빈트 서프 의장). TCP · OSI 논의의 출발점">7</a></sup>)을 만들었다(의장 빈트 서프, 영국 데이비스, 프랑스 푸장 · 짐머만 등). 1977년 ISO<sup class="fn"><a href="#fn-iso" title="ISO: International Organization for Standardization — 국제표준화기구. 1984년 OSI 참조 모델을 표준으로 냄">1</a></sup>가 "개방형 시스템 상호 연결"(OSI) 분과위원회 SC16<sup class="fn" id="rfn-sc16"><a href="#fn-sc16" title="SC16: ISO TC97/SC16 — OSI 참조 모델을 만든 ISO 분과위원회(1977~)">8</a></sup>을 새로 만들었고, 의장은 미국 하니웰의 찰스 바크만, 실무를 이끈 사람은 프랑스의 위베르 짐머만이었다. 바크만은 데이터베이스 표준을 만들던 경험에서 "표준은 부품이 만나는 경계(인터페이스)를 정해야 한다"는 생각을 가져왔다. 1980년 짐머만이 7계층 참조 모델을 논문으로 발표했고, 1983년 국제 표준 ISO 7498로 승인되어 1984년 발행됐다(같은 내용이 통신 쪽 표준 X.200).</div>
+<p><b>설계도만 만든 게 아니다.</b> OSI는 두 부분이었다: ① 7계층 <b>참조 모델</b>(무엇을 어느 층에서 할지 정한 설계도) ② 그 위에서 실제로 동작할 <b>OSI 프로토콜</b>(메일 X.400, 디렉터리 X.500, 파일 전송 FTAM<sup class="fn" id="rfn-ftam"><a href="#fn-ftam" title="FTAM: File Transfer, Access and Management — OSI 파일 전송 프로토콜">9</a></sup>, 세션 프로토콜 X.225, 네트워크 CLNP<sup class="fn" id="rfn-clnp"><a href="#fn-clnp" title="CLNP: ConnectionLess Network Protocol — OSI판 IP">10</a></sup> 등). 계획은 전 세계가 ②를 쓰는 것이었다. 결국 ②는 TCP/IP에 밀려 대부분 사라지고 ①만 "설명용 틀"로 살아남았다. 그래서 지금 OSI가 "실제로는 안 쓰는 이론"처럼 보이는 것이다.</p>
 </div>
 <div class="fig"><svg viewBox="0 0 680 340" role="img" aria-label="1969년부터 1995년까지 TCP/IP와 OSI가 각각 진행된 연표">
 <g class="c-teal"><text class="th" x="50" y="22" dominant-baseline="central">인터넷 · TCP/IP — 먼저 만들어 돌려 보며 정함</text></g>
@@ -108,15 +108,15 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <g class="c-teal"><circle cx="72" cy="104" r="5"/><circle cx="182" cy="104" r="5"/><circle cx="336" cy="104" r="5"/><circle cx="380" cy="104" r="5"/><circle cx="512" cy="104" r="5"/><circle cx="600" cy="104" r="5"/></g>
 <text class="ts" x="72" y="62" text-anchor="middle" dominant-baseline="central">1969</text><text class="t" x="72" y="80" text-anchor="middle" dominant-baseline="central">ARPANET 가동</text>
 <text class="ts" x="182" y="128" text-anchor="middle" dominant-baseline="central">1974</text><text class="t" x="182" y="146" text-anchor="middle" dominant-baseline="central">서프 · 칸 논문</text>
-<text class="ts" x="336" y="62" text-anchor="middle" dominant-baseline="central">1981</text><text class="t" x="336" y="80" text-anchor="middle" dominant-baseline="central">RFC 791 · 793</text>
+<text class="ts" x="336" y="62" text-anchor="middle" dominant-baseline="central">1981</text><text class="t" x="336" y="80" text-anchor="middle" dominant-baseline="central">RFC<a class="fn" id="rfn-rfc" href="#fn-rfc"><title>RFC: Request for Comments — IETF가 내는 인터넷 표준 · 정보 문서 시리즈. 1969년 RFC 1부터 번호순</title><tspan class="fnm">¹¹</tspan></a> 791 · 793</text>
 <text class="ts" x="380" y="128" text-anchor="middle" dominant-baseline="central">1983</text><text class="t" x="380" y="146" text-anchor="middle" dominant-baseline="central">ARPANET 전환 · 4.2BSD</text>
 <text class="ts" x="512" y="62" text-anchor="middle" dominant-baseline="central">1989</text><text class="t" x="512" y="80" text-anchor="middle" dominant-baseline="central">RFC 1122 4계층 정리</text>
 <text class="ts" x="600" y="128" text-anchor="middle" dominant-baseline="central">1990년대 중반</text><text class="t" x="600" y="146" text-anchor="middle" dominant-baseline="central">사실상 표준</text>
 <g class="c-coral"><text class="th" x="50" y="190" dominant-baseline="central">OSI — 위원회가 설계도부터 정함</text></g>
 <line x1="50" y1="270" x2="644" y2="270" stroke="var(--co-s)" stroke-width="2"/>
 <g class="c-coral"><circle cx="182" cy="270" r="5"/><circle cx="248" cy="270" r="5"/><circle cx="314" cy="270" r="5"/><circle cx="391" cy="270" r="5"/><circle cx="556" cy="270" r="5"/><circle cx="600" cy="270" r="5"/></g>
-<text class="ts" x="182" y="228" text-anchor="middle" dominant-baseline="central">1974–75 · 배경</text><text class="t" x="182" y="246" text-anchor="middle" dominant-baseline="central">회사별 SNA · DECnet</text>
-<text class="ts" x="248" y="294" text-anchor="middle" dominant-baseline="central">1977</text><text class="t" x="248" y="312" text-anchor="middle" dominant-baseline="central">ISO SC16 신설</text>
+<text class="ts" x="182" y="228" text-anchor="middle" dominant-baseline="central">1974–75 · 배경</text><text class="t" x="182" y="246" text-anchor="middle" dominant-baseline="central">회사별 SNA<a class="fn" href="#fn-sna"><title>SNA: Systems Network Architecture — IBM의 독자 네트워크 구조(1974~)</title><tspan class="fnm">³</tspan></a> · DECnet<a class="fn" href="#fn-decnet"><title>DECnet: DECnet — DEC의 독자 네트워크 프로토콜 묶음(1975~)</title><tspan class="fnm">⁵</tspan></a></text>
+<text class="ts" x="248" y="294" text-anchor="middle" dominant-baseline="central">1977</text><text class="t" x="248" y="312" text-anchor="middle" dominant-baseline="central">ISO<a class="fn" href="#fn-iso"><title>ISO: International Organization for Standardization — 국제표준화기구. 1984년 OSI 참조 모델을 표준으로 냄</title><tspan class="fnm">¹</tspan></a> SC16<a class="fn" href="#fn-sc16"><title>SC16: ISO TC97/SC16 — OSI 참조 모델을 만든 ISO 분과위원회(1977~)</title><tspan class="fnm">⁸</tspan></a> 신설</text>
 <text class="ts" x="314" y="228" text-anchor="middle" dominant-baseline="central">1980</text><text class="t" x="314" y="246" text-anchor="middle" dominant-baseline="central">짐머만 7계층 논문</text>
 <text class="ts" x="391" y="294" text-anchor="middle" dominant-baseline="central">1983 승인 · 1984 발행</text><text class="t" x="391" y="312" text-anchor="middle" dominant-baseline="central">ISO 7498</text>
 <text class="ts" x="556" y="228" text-anchor="middle" dominant-baseline="central">1990</text><text class="t" x="556" y="246" text-anchor="middle" dominant-baseline="central">미국 정부 OSI 의무화</text>
@@ -128,7 +128,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <h2 id="q2">2. 그래서 계층은 왜 나눴나 · "왜 필요한지"의 핵심</h2>
 <div class="panel"><p class="qa"><span>Q2.</span>계층을 나누면 뭐가 좋은가? 왜 하필 7개인가?</p><div class="ans">
 <p><b>핵심은 "한 층을 바꿔도 나머지 층은 손대지 않는다"이다.</b> 층마다 하는 일과, 바로 위아래 층과 주고받는 약속(인터페이스)만 정해 두면, 어느 한 층의 기술이 바뀌어도 다른 층은 그대로 쓸 수 있다. 여러 회사가 각자 다른 층의 제품을 만들어도 서로 맞물린다. 이것이 "회사마다 달라서 안 붙는" 문제에 대한 답이었다.</p>
-<ul><li>랜선을 Wi-Fi로 바꿔도 브라우저 · HTTP · TCP는 하나도 안 바뀐다(링크 층만 교체)</li><li>STT 웹관리자 PHP 코드는 서버가 유선인지, VPN 너머인지 모른 채 똑같이 동작한다</li><li>장애 때 "어느 층 문제인가"로 범위를 나눠 찾을 수 있다(<a href="why-network.html">왜 네트워크를 공부하나</a>의 에러 표)</li></ul>
+<ul><li>랜선을 Wi-Fi로 바꿔도 브라우저 · HTTP · TCP는 하나도 안 바뀐다(링크 층만 교체)</li><li>STT 웹관리자 PHP<sup class="fn" id="rfn-php"><a href="#fn-php" title="PHP: PHP: Hypertext Preprocessor — 웹 서버 쪽 스크립트 언어">12</a></sup> 코드는 서버가 유선인지, VPN<sup class="fn" id="rfn-vpn"><a href="#fn-vpn" title="VPN: Virtual Private Network — 공용망 위에 암호화 터널로 만든 사설망">13</a></sup> 너머인지 모른 채 똑같이 동작한다</li><li>장애 때 "어느 층 문제인가"로 범위를 나눠 찾을 수 있다(<a href="why-network.html">왜 네트워크를 공부하나</a>의 에러 표)</li></ul>
 <p><b>왜 7개인가.</b> 짐머만 논문은 층을 나누는 원칙을 이렇게 적었다: 하는 일의 성격(추상화 수준)이 다른 곳마다 층을 만들고, 층마다 기능이 뚜렷해야 하며, 층 사이 경계를 지나는 정보는 최소로 하고, 층 수는 너무 많지도 적지도 않게. 그 결과가 7개였다. 다만 7이라는 숫자가 수학적으로 정해진 것은 아니어서, 나중에 "세션 · 표현 층은 할 일이 거의 없고 데이터 링크 · 네트워크 층은 일이 넘친다"는 비판을 받았다.</p>
 </div>
 <div class="fig"><svg viewBox="0 0 680 270" role="img" aria-label="링크 계층만 유선에서 Wi-Fi로 바꿔도 위의 세 계층은 그대로인 그림">
@@ -181,14 +181,14 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 </div>
 
 <div class="panel"><p class="qa"><span>Q5.</span>OSI의 세션 계층(L5)은 원래 무슨 일을 하려던 층인가?</p><div class="ans">
-<p>OSI 세션 표준(ISO 8326 · 8327, 통신 쪽 이름 X.215 · X.225)이 정한 일은 주로 셋이다.</p>
+<p>OSI 세션 표준(ISO<sup class="fn"><a href="#fn-iso" title="ISO: International Organization for Standardization — 국제표준화기구. 1984년 OSI 참조 모델을 표준으로 냄">1</a></sup> 8326 · 8327, 통신 쪽 이름 X.215 · X.225)이 정한 일은 주로 셋이다.</p>
 <ul>
 <li><b>대화 제어(토큰)</b>: 양쪽이 동시에 말할지(전이중), 번갈아 말할지(반이중) 정하고, 번갈아 말할 때는 <b>토큰을 가진 쪽만</b> 보내게 한다. 무전기에서 "이상" 하고 넘기는 것과 같다</li>
 <li><b>동기점(체크포인트)과 재동기화</b>: 긴 데이터를 보내는 중간중간 "여기까지 확실히 받았다"는 표시를 남긴다. 연결이 끊기면 처음부터가 아니라 마지막 동기점부터 다시 보낸다</li>
 <li><b>활동(activity) 관리와 정상 종료</b>: 문서 한 건 같은 작업 단위를 시작 · 중단 · 재개하고, 양쪽이 합의해서 대화를 끝낸다(한쪽이 일방적으로 끊어 데이터를 잃지 않게)</li>
 </ul>
 <p><b>왜 이런 층이 필요했나.</b> 1970~80년대 회선은 느리고 자주 끊겼고, 통신사들이 텔렉스 · 텔레텍스처럼 단말이 문서를 주고받는 서비스를 운영했다. 큰 문서를 보내다 90%에서 끊기면 처음부터 다시 보내는 손해가 컸고, 반이중 단말은 누가 말할 차례인지 정해야 했다. 그 공통 기능을 응용마다 따로 만들지 말고 한 층에 모으자는 것이 세션 계층이었다.</p>
-<p><b>TCP/IP에서는 어디로 갔나.</b> 전용 층이 없다. 연결을 맺고 정상 종료하는 일은 TCP(L4)가 하고, 이어받기는 응용이 직접 한다(HTTP의 Range 요청, FTP의 REST 명령). 누가 말할 차례인지도 HTTP의 "요청 → 응답"처럼 응용 프로토콜이 정한다. 필요한 응용만 필요한 만큼 만들어 쓰는 쪽을 택한 것이다.</p>
+<p><b>TCP/IP에서는 어디로 갔나.</b> 전용 층이 없다. 연결을 맺고 정상 종료하는 일은 TCP(L4)가 하고, 이어받기는 응용이 직접 한다(HTTP의 Range 요청, FTP<sup class="fn" id="rfn-ftp"><a href="#fn-ftp" title="FTP: File Transfer Protocol — 파일 전송 프로토콜(1971~, 21번 포트)">14</a></sup>의 REST<sup class="fn" id="rfn-rest"><a href="#fn-rest" title="REST: Representational State Transfer — URL로 자원을, HTTP 메서드로 동작을 표현하는 API 설계 방식">15</a></sup> 명령). 누가 말할 차례인지도 HTTP의 "요청 → 응답"처럼 응용 프로토콜이 정한다. 필요한 응용만 필요한 만큼 만들어 쓰는 쪽을 택한 것이다.</p>
 </div>
 <div class="fig"><svg viewBox="0 0 680 260" role="img" aria-label="토큰으로 말할 차례를 정하는 대화 제어와, 동기점으로 끊긴 곳부터 다시 보내는 그림">
 <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
@@ -214,24 +214,24 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <p>이름은 모두 세션이지만 <b>OSI 세션 계층의 프로토콜은 하나도 없다.</b> 공통 뜻(시작~끝 동안 기억하는 맥락)만 같고, 층도 기억하는 주체도 다르다.</p>
 <div style="overflow-x:auto"><table class="tbl">
 <tr><th>부르는 말</th><th>누가 무엇을 기억하나</th><th>끝나는 때</th><th>확인</th></tr>
-<tr><td><b>웹 세션</b> (PHP 세션)</td><td>웹서버가 로그인 사용자 · 작업 상태를 세션 파일에, 브라우저는 세션 ID만 쿠키에</td><td>로그아웃 · 무활동 만료</td><td>개발자 도구의 <code>PHPSESSID</code> 쿠키</td></tr>
+<tr><td><b>웹 세션</b> (PHP<sup class="fn"><a href="#fn-php" title="PHP: PHP: Hypertext Preprocessor — 웹 서버 쪽 스크립트 언어">12</a></sup> 세션)</td><td>웹서버가 로그인 사용자 · 작업 상태를 세션 파일에, 브라우저는 세션 ID만 쿠키에</td><td>로그아웃 · 무활동 만료</td><td>개발자 도구의 <code>PHPSESSID</code> 쿠키</td></tr>
 <tr><td><b>방화벽 세션</b> (세션 테이블)</td><td>방화벽 · 리눅스 커널이 연결 하나하나(출발지 · 목적지 IP · 포트, 상태)를 기억 → 응답 패킷을 통과시킴</td><td>연결 종료 또는 유휴 시간 초과</td><td><code>conntrack -L</code></td></tr>
 <tr><td><b>DB 세션</b></td><td>MariaDB가 접속 하나마다 사용자 · 진행 중 트랜잭션 · 세션 변수를 기억</td><td>연결 종료 · <code>wait_timeout</code></td><td><code>SHOW PROCESSLIST</code></td></tr>
-<tr><td><b>SSH · 로그인 세션</b></td><td>sshd · systemd-logind가 로그인한 사용자와 셸을 기억</td><td>로그아웃 · 연결 끊김</td><td><code>loginctl list-sessions</code></td></tr>
+<tr><td><b>SSH<sup class="fn" id="rfn-ssh"><a href="#fn-ssh" title="SSH: Secure Shell — 암호화된 원격 접속(1995~, 22번 포트). 텔넷을 대체">16</a></sup> · 로그인 세션</b></td><td>sshd · systemd-logind가 로그인한 사용자와 셸을 기억</td><td>로그아웃 · 연결 끊김</td><td><code>loginctl list-sessions</code></td></tr>
 <tr><td><b>TLS 세션</b></td><td>클라이언트 · 서버가 합의한 암호 키를 기억 → 다음 연결 때 협상을 줄임(세션 재개)</td><td>정해진 유효 시간</td><td><code>openssl s_client -reconnect</code></td></tr>
 <tr><td><b>SIP 세션</b> (통화)</td><td>교환기 · 전화기가 통화 상대 · 코덱 · RTP 포트를 기억</td><td>BYE (전화 끊기)</td><td>Wireshark <code>sip</code> 필터</td></tr>
 </table></div>
-<div class="warn">실무 함정: 고객사 방화벽은 세션 테이블의 항목을 일정 시간 아무 패킷이 없으면 지운다. WAS · 연동 모듈이 DB 연결을 맺어 두고(커넥션 풀) 오래 쉬면, 양쪽은 연결이 살아 있다고 믿는데 중간 방화벽은 이미 잊어버린 상태가 된다. 다음 쿼리가 막혀 "MySQL server has gone away"나 타임아웃이 난다. 커넥션 풀의 유휴 검사 주기를 방화벽 유휴 시간보다 짧게 잡거나 TCP keepalive를 쓰고, 고객사에 방화벽 세션 유지 시간을 물어본다.</div>
+<div class="warn">실무 함정: 고객사 방화벽은 세션 테이블의 항목을 일정 시간 아무 패킷이 없으면 지운다. WAS<sup class="fn" id="rfn-was"><a href="#fn-was" title="WAS: Web Application Server — 웹 애플리케이션 서버(톰캣 · JBoss 등). 동적 처리를 맡음">17</a></sup> · 연동 모듈이 DB 연결을 맺어 두고(커넥션 풀) 오래 쉬면, 양쪽은 연결이 살아 있다고 믿는데 중간 방화벽은 이미 잊어버린 상태가 된다. 다음 쿼리가 막혀 "MySQL server has gone away"나 타임아웃이 난다. 커넥션 풀의 유휴 검사 주기를 방화벽 유휴 시간보다 짧게 잡거나 TCP keepalive를 쓰고, 고객사에 방화벽 세션 유지 시간을 물어본다.</div>
 </div></div>
 
 <h2 id="q5">5. TCP/IP 모델은 왜 또 만들었나</h2>
 <div class="panel"><p class="qa"><span>Q7.</span>OSI가 있는데 TCP/IP 모델은 왜 따로 있나?</p><div class="ans">
-<p><b>순서가 반대다.</b> TCP/IP 모델은 OSI 다음에 "또" 만든 게 아니다. TCP/IP 프로토콜은 1974년 서프 · 칸 논문에서 시작해 1981년 표준 문서(RFC 791 IP · RFC 793 TCP)가 나오고, 1983년 1월 1일 ARPANET 전체가 TCP/IP로 바뀌었다. 같은 해 유닉스(4.2BSD)에 TCP/IP가 들어가면서 대학 · 연구소 컴퓨터에 공짜로 깔렸다. OSI 표준이 확정된 1983~84년에는 TCP/IP가 이미 실제로 돌아가고 있었다.</p>
+<p><b>순서가 반대다.</b> TCP/IP 모델은 OSI 다음에 "또" 만든 게 아니다. TCP/IP 프로토콜은 1974년 서프 · 칸 논문에서 시작해 1981년 표준 문서(RFC<sup class="fn"><a href="#fn-rfc" title="RFC: Request for Comments — IETF가 내는 인터넷 표준 · 정보 문서 시리즈. 1969년 RFC 1부터 번호순">11</a></sup> 791 IP · RFC 793 TCP)가 나오고, 1983년 1월 1일 ARPANET 전체가 TCP/IP로 바뀌었다. 같은 해 유닉스(4.2BSD)에 TCP/IP가 들어가면서 대학 · 연구소 컴퓨터에 공짜로 깔렸다. OSI 표준이 확정된 1983~84년에는 TCP/IP가 이미 실제로 돌아가고 있었다.</p>
 <p><b>모델은 나중에 정리한 도면이다.</b> TCP/IP 쪽 4계층(링크 · 인터넷 · 전송 · 응용)은 1989년 RFC 1122가 이미 돌아가는 인터넷 호스트의 요구 사항을 정리하면서 쓴 구분이다. OSI는 "설계도를 먼저 그리고 건물을 짓자", TCP/IP는 "건물을 먼저 짓고 살면서 고치고, 도면은 나중에"였다.</p>
-<p><b>왜 TCP/IP가 이겼나.</b> 1980년대 후반에는 유럽 정부들과 미국 상무부가 OSI를 정부 조달 기준으로 정했고(미국 GOSIP: 1988년 발표 · 1990년 의무 적용), 국방부도 OSI로 옮길 계획이었다. 그래도 1990년대 중반 TCP/IP가 사실상 표준이 됐다.</p>
+<p><b>왜 TCP/IP가 이겼나.</b> 1980년대 후반에는 유럽 정부들과 미국 상무부가 OSI를 정부 조달 기준으로 정했고(미국 GOSIP<sup class="fn" id="rfn-gosip"><a href="#fn-gosip" title="GOSIP: Government Open Systems Interconnection Profile — 1990년 미 · 영 정부가 OSI 제품 구매를 의무화한 규격. 1995년 철회">18</a></sup>: 1988년 발표 · 1990년 의무 적용), 국방부도 OSI로 옮길 계획이었다. 그래도 1990년대 중반 TCP/IP가 사실상 표준이 됐다.</p>
 <ul>
-<li><b>이미 돌아가는 공짜 코드</b>: BSD 유닉스에 들어 있어 누구나 썼다. OSI는 문서가 완성된 뒤에야 제품이 나왔다</li>
-<li><b>공짜 문서와 빠른 결정</b>: RFC는 누구나 무료로 읽었고, 직접 구현해 돌려 본 것을 표준으로 삼았다. ISO 표준 문서는 돈을 주고 사야 했고, 위원회 합의에 몇 년이 걸렸다</li>
+<li><b>이미 돌아가는 공짜 코드</b>: BSD<sup class="fn" id="rfn-bsd"><a href="#fn-bsd" title="BSD: Berkeley Software Distribution — UC 버클리판 유닉스. 1983년 4.2BSD에 TCP/IP · 소켓 탑재">19</a></sup> 유닉스에 들어 있어 누구나 썼다. OSI는 문서가 완성된 뒤에야 제품이 나왔다</li>
+<li><b>공짜 문서와 빠른 결정</b>: RFC는 누구나 무료로 읽었고, 직접 구현해 돌려 본 것을 표준으로 삼았다. ISO<sup class="fn"><a href="#fn-iso" title="ISO: International Organization for Standardization — 국제표준화기구. 1984년 OSI 참조 모델을 표준으로 냄">1</a></sup> 표준 문서는 돈을 주고 사야 했고, 위원회 합의에 몇 년이 걸렸다</li>
 <li><b>단순함</b>: OSI는 여러 나라 · 회사의 요구를 다 넣다 보니 선택 사항이 많고 복잡했다. 같은 OSI라도 고른 옵션이 다르면 서로 안 붙는 일까지 생겼다</li>
 <li><b>인터넷 자체의 성장</b>: 1990년대 웹이 퍼지자, 이미 TCP/IP로 돌아가던 인터넷에 붙는 것이 곧 표준이 됐다</li>
 </ul>
@@ -260,8 +260,8 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <div class="panel"><ul class="sum">
 <li><b>계층 번호라는 공용어</b>: L2 스위치 · L4 로드밸런서 · L7 방화벽처럼 장비와 장애를 말할 때 쓰는 번호가 OSI 번호다</li>
 <li><b>X.509 인증서</b>: HTTPS 인증서 형식은 OSI 디렉터리 표준 X.500 계열에서 나왔다</li>
-<li><b>LDAP</b>: 회사 계정 디렉터리(Active Directory 등)에 쓰는 LDAP은 X.500 접근 방식을 가볍게 줄인 것이다</li>
-<li><b>IS-IS</b>: OSI용으로 만든 라우팅 프로토콜인데, 지금도 대형 통신사 망 안에서 쓰인다</li>
+<li><b>LDAP<sup class="fn" id="rfn-ldap"><a href="#fn-ldap" title="LDAP: Lightweight Directory Access Protocol — 사용자 · 조직 디렉터리 조회 프로토콜. AD 로그인 연동에 씀">20</a></sup></b>: 회사 계정 디렉터리(Active Directory 등)에 쓰는 LDAP은 X.500 접근 방식을 가볍게 줄인 것이다</li>
+<li><b>IS-IS<sup class="fn" id="rfn-is-is"><a href="#fn-is-is" title="IS-IS: Intermediate System to Intermediate System — OSI 출신 링크 상태 라우팅 프로토콜. 통신사 백본에서 OSPF 대신 많이 씀">21</a></sup></b>: OSI용으로 만든 라우팅 프로토콜인데, 지금도 대형 통신사 망 안에서 쓰인다</li>
 </ul></div>
 
 <div class="panel"><p class="ptitle">핵심 정리</p><ul class="sum">
@@ -271,6 +271,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <li>OSI 세션 계층의 일(차례 · 동기점 · 정상 종료)은 TCP/IP에서 TCP와 응용이 나눠 맡는다</li>
 <li>TCP/IP는 먼저 돌아가고 모델은 나중(1989)에 정리됐다. 공짜 코드 · 공짜 문서 · 단순함으로 OSI를 이겼다</li>
 </ul></div>
+<div class="panel fnp" id="fn"><p class="ptitle">약어 · 기관 각주</p><ol class="fnl"><li id="fn-iso"><b>ISO</b> International Organization for Standardization — 국제표준화기구. 1984년 OSI 참조 모델을 표준으로 냄 <a href="#rfn-iso" aria-label="본문 위치로">↩</a></li><li id="fn-ibm"><b>IBM</b> International Business Machines — 미국 컴퓨터 회사. 독자망 SNA를 만듦 <a href="#rfn-ibm" aria-label="본문 위치로">↩</a></li><li id="fn-sna"><b>SNA</b> Systems Network Architecture — IBM의 독자 네트워크 구조(1974~) <a href="#rfn-sna" aria-label="본문 위치로">↩</a></li><li id="fn-dec"><b>DEC</b> Digital Equipment Corporation — 미국 미니컴퓨터 회사(PDP · VAX). DIX 이더넷 · DECnet을 만듦 <a href="#rfn-dec" aria-label="본문 위치로">↩</a></li><li id="fn-decnet"><b>DECnet</b> DECnet — DEC의 독자 네트워크 프로토콜 묶음(1975~) <a href="#rfn-decnet" aria-label="본문 위치로">↩</a></li><li id="fn-ptt"><b>PTT</b> Post, Telegraph and Telephone — 유럽 각국의 국영 체신청(우편 · 전신 · 전화 독점) <a href="#rfn-ptt" aria-label="본문 위치로">↩</a></li><li id="fn-inwg"><b>INWG</b> International Network Working Group — 1972년 결성된 국제 네트워크 작업 그룹(빈트 서프 의장). TCP · OSI 논의의 출발점 <a href="#rfn-inwg" aria-label="본문 위치로">↩</a></li><li id="fn-sc16"><b>SC16</b> ISO TC97/SC16 — OSI 참조 모델을 만든 ISO 분과위원회(1977~) <a href="#rfn-sc16" aria-label="본문 위치로">↩</a></li><li id="fn-ftam"><b>FTAM</b> File Transfer, Access and Management — OSI 파일 전송 프로토콜 <a href="#rfn-ftam" aria-label="본문 위치로">↩</a></li><li id="fn-clnp"><b>CLNP</b> ConnectionLess Network Protocol — OSI판 IP <a href="#rfn-clnp" aria-label="본문 위치로">↩</a></li><li id="fn-rfc"><b>RFC</b> Request for Comments — IETF가 내는 인터넷 표준 · 정보 문서 시리즈. 1969년 RFC 1부터 번호순 <a href="#rfn-rfc" aria-label="본문 위치로">↩</a></li><li id="fn-php"><b>PHP</b> PHP: Hypertext Preprocessor — 웹 서버 쪽 스크립트 언어 <a href="#rfn-php" aria-label="본문 위치로">↩</a></li><li id="fn-vpn"><b>VPN</b> Virtual Private Network — 공용망 위에 암호화 터널로 만든 사설망 <a href="#rfn-vpn" aria-label="본문 위치로">↩</a></li><li id="fn-ftp"><b>FTP</b> File Transfer Protocol — 파일 전송 프로토콜(1971~, 21번 포트) <a href="#rfn-ftp" aria-label="본문 위치로">↩</a></li><li id="fn-rest"><b>REST</b> Representational State Transfer — URL로 자원을, HTTP 메서드로 동작을 표현하는 API 설계 방식 <a href="#rfn-rest" aria-label="본문 위치로">↩</a></li><li id="fn-ssh"><b>SSH</b> Secure Shell — 암호화된 원격 접속(1995~, 22번 포트). 텔넷을 대체 <a href="#rfn-ssh" aria-label="본문 위치로">↩</a></li><li id="fn-was"><b>WAS</b> Web Application Server — 웹 애플리케이션 서버(톰캣 · JBoss 등). 동적 처리를 맡음 <a href="#rfn-was" aria-label="본문 위치로">↩</a></li><li id="fn-gosip"><b>GOSIP</b> Government Open Systems Interconnection Profile — 1990년 미 · 영 정부가 OSI 제품 구매를 의무화한 규격. 1995년 철회 <a href="#rfn-gosip" aria-label="본문 위치로">↩</a></li><li id="fn-bsd"><b>BSD</b> Berkeley Software Distribution — UC 버클리판 유닉스. 1983년 4.2BSD에 TCP/IP · 소켓 탑재 <a href="#rfn-bsd" aria-label="본문 위치로">↩</a></li><li id="fn-ldap"><b>LDAP</b> Lightweight Directory Access Protocol — 사용자 · 조직 디렉터리 조회 프로토콜. AD 로그인 연동에 씀 <a href="#rfn-ldap" aria-label="본문 위치로">↩</a></li><li id="fn-is-is"><b>IS-IS</b> Intermediate System to Intermediate System — OSI 출신 링크 상태 라우팅 프로토콜. 통신사 백본에서 OSPF 대신 많이 씀 <a href="#rfn-is-is" aria-label="본문 위치로">↩</a></li></ol></div>
 <footer><a href="../">← dev-study 목차</a> · <a href="glossary.html">STAGE 2 용어 사전</a> · 참고: Zimmermann, "OSI Reference Model" (IEEE Trans. Communications, 1980) · Day · Zimmermann, "The OSI Reference Model" (Proc. IEEE, 1983) · Russell, "OSI: The Internet That Wasn't" (IEEE Spectrum, 2013) · ITU-T X.215 · X.225 (세션) · RFC 1122 (1989) · Tanenbaum, Computer Networks · 배경지식은 별도 자료로 보충해 직접 정리</footer>
 </main>
 <script src="glossary-link.js"></script>
