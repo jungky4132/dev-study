@@ -48,7 +48,11 @@
 - [IP · UDP · 포트 · NAT 질문 정리](https://jungky4132.github.io/dev-study/stage2/ip-port-nat-qa.html) — UDP와 IP, 포트와 bind 주소, 동적 포트 한계와 고갈, 포트 공간과 스캔, IP와 IP 주소, NAT · NAPT · 포트포워딩(그림 15장)
 - [TCP와 UDP: 세그먼트 · 핸드셰이크 · 상태 · UDP 구조](https://jungky4132.github.io/dev-study/stage2/tcp-udp.html) — TCP · UDP가 나뉜 역사, 헤더 전체와 제어 비트, 3-way · 4-way handshake, seq · ack 계산, TCP 상태(TIME_WAIT · CLOSE_WAIT), UDP와 RTP, 녹취 · STT 구성에서 TCP · UDP가 지나는 길(그림 11장)
 - [TCP 오류 · 흐름 · 혼잡 제어와 ECN](https://jungky4132.github.io/dev-study/stage2/tcp-control.html) — 세 가지 제어를 "어디가 넘치나"로 구분, 타임아웃 · 빠른 재전송 · SACK, 슬라이딩 윈도우와 ZeroWindow, cwnd 변화와 1986년 혼잡 붕괴, ECN 비트, ss -ti로 확인하는 법(그림 10장)
-- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 82개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
+- [DNS와 URI: 이름으로 자원 찾기](https://jungky4132.github.io/dev-study/stage2/dns-uri.html) — HOSTS.TXT의 한계와 DNS, 도메인 계층, 재귀 · 반복 질의, 캐시 · TTL, 레코드, URI 구조, 폐쇄망 DNS 문제(그림 10장)
+- [HTTP 기본: 특성 · 메시지 · 메서드 · 상태 코드](https://jungky4132.github.io/dev-study/stage2/http-basics.html) — 버전 흐름, 무상태 · 연결 방식, 메시지 구조, 안전 · 멱등, 상태 코드와 나오는 위치, STT API 202 · 413 · 504(그림 8장)
+- [HTTP 헤더 · 캐시 · 쿠키 · 콘텐츠 협상](https://jungky4132.github.io/dev-study/stage2/http-headers.html) — 헤더 분류, ETag · 304, Cache-Control, 쿠키 · 세션 속성, 세션 공유, 콘텐츠 협상(그림 8장)
+- [STAGE 2 네트워크 마인드맵](https://jungky4132.github.io/dev-study/stage2/mindmap.html) — 정리한 내용 · 정리 예정 내용과 용어 사전 92개 항목 전부를 한 장에 펼친 지도
+- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 92개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
 - [LLM 인프라 · KV 캐시 · 파인튜닝 · Whisper 정리](https://jungky4132.github.io/dev-study/ai/llm-stt-finetune.html) — 상용 LLM에 데이터센터가 필요한 이유, KV 캐시 메모리 계산, 학습과 파인튜닝의 원리, LoRA · QLoRA와 GPU 메모리, Whisper 파인튜닝 순서, 속기록 100시간으로 학습 데이터 만들기, 개인정보 마스킹(질문 9개 · 그림 9장)
