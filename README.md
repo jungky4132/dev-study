@@ -46,8 +46,8 @@
 - [IPv4 주소 체계: 클래스 · 사설 IP · 특수 주소 · 서브넷 마스크 · CIDR](https://jungky4132.github.io/dev-study/stage2/ipv4-subnet.html) — 클래스가 첫 비트 0 · 10 · 110으로 나뉜 이유, 사설 IP와 0.0.0.0 · 1.1.1.1, A 클래스 보유 기관과 8.8.8.8 · Level 3, 서브넷 마스크가 필요한 이유와 /24의 의미, 클래스리스(CIDR), 마스크가 틀렸을 때 ARP에서 생기는 일을 그림 10장으로 정리
 - [홉 · 게이트웨이 · 라우팅 · ICMP · ARPANET 질문 정리](https://jungky4132.github.io/dev-study/stage2/routing-qa.html) — 홉, 게이트웨이가 없을 때, DHCP 임대의 주체, 라우팅 테이블, 라우팅의 개념과 역사, IMP, 회선 · 패킷 교환, ICMP, ARPANET(그림 21장)
 - [IP · UDP · 포트 · NAT 질문 정리](https://jungky4132.github.io/dev-study/stage2/ip-port-nat-qa.html) — UDP와 IP, 포트와 bind 주소, 동적 포트 한계와 고갈, 포트 공간과 스캔, IP와 IP 주소, NAT · NAPT · 포트포워딩(그림 15장)
-- [TCP와 UDP: 세그먼트 · 핸드셰이크 · 상태 · UDP 구조](https://jungky4132.github.io/dev-study/stage2/tcp-udp.html) — 33강: TCP · UDP가 나뉜 역사, 헤더 전체와 제어 비트, 3-way · 4-way handshake, seq · ack 계산, TCP 상태(TIME_WAIT · CLOSE_WAIT), UDP와 RTP, 녹취 · STT 구성에서 TCP · UDP가 지나는 길(그림 11장)
-- [TCP 오류 · 흐름 · 혼잡 제어와 ECN](https://jungky4132.github.io/dev-study/stage2/tcp-control.html) — 34 · 35강: 세 가지 제어를 "어디가 넘치나"로 구분, 타임아웃 · 빠른 재전송 · SACK, 슬라이딩 윈도우와 ZeroWindow, cwnd 변화와 1986년 혼잡 붕괴, ECN 비트, ss -ti로 확인하는 법(그림 10장)
+- [TCP와 UDP: 세그먼트 · 핸드셰이크 · 상태 · UDP 구조](https://jungky4132.github.io/dev-study/stage2/tcp-udp.html) — TCP · UDP가 나뉜 역사, 헤더 전체와 제어 비트, 3-way · 4-way handshake, seq · ack 계산, TCP 상태(TIME_WAIT · CLOSE_WAIT), UDP와 RTP, 녹취 · STT 구성에서 TCP · UDP가 지나는 길(그림 11장)
+- [TCP 오류 · 흐름 · 혼잡 제어와 ECN](https://jungky4132.github.io/dev-study/stage2/tcp-control.html) — 세 가지 제어를 "어디가 넘치나"로 구분, 타임아웃 · 빠른 재전송 · SACK, 슬라이딩 윈도우와 ZeroWindow, cwnd 변화와 1986년 혼잡 붕괴, ECN 비트, ss -ti로 확인하는 법(그림 10장)
 - [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 82개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
