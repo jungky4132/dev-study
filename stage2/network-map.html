@@ -94,7 +94,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>STAGE 2 네트워크 전체 지도</h1>
-<p class="sub">네트워크 설계가 역사적 이슈에 따라 어떻게 진화했고 그 설계에서 어떤 개념이 나왔는지, 지금까지 정리한 21편이 어디에 놓이고 어디가 비었는지, 사실관계 검토 결과를 그림 9장으로 정리 · STAGE 2 네트워크 · 2026-12-07</p>
+<p class="sub">네트워크 설계가 역사적 이슈에 따라 어떻게 진화했고 그 설계에서 어떤 개념이 나왔는지, 지금까지 정리한 21편이 어디에 놓이고 어디가 비었는지, 사실관계 검토 결과를 그림 9장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#evo">설계 진화</a></li><li><a href="#layer">페이지 지도 · 관문</a></li><li><a href="#overlap">겹침 · 읽는 순서</a></li><li><a href="#fact">사실관계 검토</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li>네트워크 설계는 "누가 책임지나"가 옮겨 간 역사다: 망(전화 · ARPANET) → 끝단(TCP/IP) → 다시 중간 장비(NAT · 방화벽)</li><li>개념은 설계 결정에서 나온다. TTL · ICMP · UDP · 포트는 "중간은 단순"에서, DNS · 서브넷 · 계층 라우팅은 "나누어 맡기기"에서, NAT · DHCP는 "주소 고갈 덧대기"에서</li><li>정리본 21편 중 L1이 가장 두껍고, 관문이 묻는 L4~L7(TCP 연결 · DNS · HTTP/TLS · 프록시)이 비어 있다</li><li>사실관계 검토로 8가지 항목(12곳)을 고쳤다(망분리 시한 · Ethernet II 연도 · "IP 헤더 그대로" 표현 등)</li></ul></div>
 <h2 id="evo">1. 네트워크 설계는 어떻게 진화했나</h2>
@@ -333,7 +333,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <rect x="350" y="283" width="14" height="14" rx="3" style="fill:var(--co-s)"/>
 <text class="ts" x="372" y="290" dominant-baseline="central">정리 없음</text>
 <text class="ts" x="40" y="316" dominant-baseline="central">✓ 5개 · 일부 4개 · 없음 3개 → 최종 관문 Q1은 DNS · TCP · HTTP를 채워야 답할 수 있다</text></svg></div>
-<div class="figcap"><b>그림 7.</b> 관문 질문별 준비 상태 (2026-12-07 기준).<ul class="read"><li>최종 관문 Q1(URL → 화면)은 DNS(Q7) · TCP 연결(Q5) · HTTP/TLS(Q8)를 다 엮어야 한다</li><li>관문(12/12~13)까지 남은 시간은 L1이 아니라 이 셋에 쓴다</li></ul></div>
+<div class="figcap"><b>그림 7.</b> 관문 질문별 준비 상태.<ul class="read"><li>최종 관문 Q1(URL → 화면)은 DNS(Q7) · TCP 연결(Q5) · HTTP/TLS(Q8)를 다 엮어야 한다</li><li>관문(12/12~13)까지 남은 시간은 L1이 아니라 이 셋에 쓴다</li></ul></div>
 </div>
 <h2 id="overlap">3. 겹치는 내용과 읽는 순서</h2>
 <div class="panel"><p class="qa"><span>Q.</span>같은 내용이 여러 페이지에 흩어져 있지 않나?</p><div class="fig"><svg viewBox="0 0 680 500" role="img" aria-label="여러 페이지에 겹쳐 나오는 주제와 기준 페이지"><defs><marker id="m8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="c-gray"><rect x="40" y="20" width="130" height="44" rx="8" stroke-width="0.5"/><text class="th" x="105" y="42" text-anchor="middle" dominant-baseline="central">회선 · 패킷 교환</text></g>
@@ -487,7 +487,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 </a></svg></div>
 <div class="figcap"><b>그림 9.</b> 추천 읽기 순서. 큰 그림 → 계층 위에서 아래로가 아니라, 패킷이 실제로 지나가는 순서에 가깝게 놓았다.<ul class="read"><li>물리 계층 5편은 부록: 현장 장애(링크 · 광 · 케이블)를 만났을 때 찾아보면 된다</li><li>14번은 아직 없는 페이지 — 관문 전에 채울 곳</li></ul></div>
 </div>
-<h2 id="fact">4. 사실관계 검토 결과 (2026-12-07)</h2>
+<h2 id="fact">4. 사실관계 검토 결과</h2>
 <div class="panel"><p class="qa"><span>Q.</span>정리본에 틀린 내용은 없나?</p><div class="ans"><p>정리본 19편(12/6 정리 4편 포함)의 본문 · 그림 속 글자 · 용어 사전 59개를 읽고, 연도 · 수치 · 표준 번호 · 인물을 대조했다. 국내 정책 연도는 금융위원회 보도자료로 확인했다. 아래 8가지 항목(12곳)을 고쳐 각 페이지에 반영했다. 12/6 정리 4편(IPv4 · 서브넷, IP 패킷의 여행, ARP 꼬리 질문, MAC · 라이선스)에서는 고칠 곳이 없었다.</p><ul class="chk"><li><span class="fx">수정</span><b>architecture · 용어 사전</b> — 망분리 의무화 시한: 전산센터 2014년 말, 본점 · 영업점은 은행 2015년 말 · 그 외 2016년 말(단계적). 기존 "2014년 말까지 금융회사 전산망 분리"는 범위가 넓었음</li><li><span class="fx">수정</span><b>architecture</b> — 2022년 망분리 완화: 2022년 11월 의결 · 2023년 1월 시행, "고유식별정보 · 개인신용정보를 다루지 않는" 연구 · 개발 환경이라는 조건 추가</li><li><span class="fx">수정</span><b>ethernet</b> — Ethernet II는 1980년 DIX 1.0이 아니라 1982년 DIX 2.0의 프레임 형식 (본문 · 그림 · 요약)</li><li><span class="fx">수정</span><b>ethernet</b> — 1000BASE-LX 거리: 표준 5km, 시중 모듈 대부분 10km로 둘 다 표기</li><li><span class="fx">수정</span><b>packet · pdu-protocols · 용어 사전</b> — "IP 헤더는 끝까지 그대로" → 끝까지 그대로인 것은 주소. TTL은 홉마다 1 감소, 헤더 체크섬은 다시 계산</li><li><span class="fx">수정</span><b>osi-tcpip-qa</b> — GOSIP: "1980년대 중반 의무화" → 1988년 발표 · 1990년 의무 적용</li><li><span class="fx">수정</span><b>traffic-loss</b> — TCP 손실 시 감속: 절반은 Reno 기준, 리눅스 기본 CUBIC은 30%</li><li><span class="fx">수정</span><b>ethernet 요약</b> — 충돌 소멸 시기: 전이중 표준화(1997)를 고려해 "1990" → "1990년대"</li></ul><p>확인했는데 맞았던 것 중 짚어 둘 것:</p><ul class="chk"><li><span class="ok">확인</span>2026년 1월 SaaS 망분리 예외 시행세칙 (금융위원회 보도 2026-01-19) — 맞음</li><li><span class="ok">확인</span>배런 연도: network-basics 1964 · pdu-protocols 1962 — 1962년 RAND 보고서와 1964년 연작이 각각 있어 둘 다 맞음</li><li><span class="ok">확인</span>계산 재확인: 마티스 공식 처리량 5개 값, BDP 2.5MB, G.711 218B × 50 = 87kbps, 대기 지연 1/(1−ρ), 최단 경로 A–B–D–E = 7, 100대 완전 연결 4,950가닥 — 모두 맞음</li><li><span class="ok">확인</span>연도 · 표준 번호 재확인: OSI 7498(1983 승인 · 1984 발행), 802.3(1983) · u(1995) · z/ab(1998~99) · ae(2002), RFC 768 · 791 · 792 · 793 · 826 · 1067 · 1122, 얼랑 1909, 혼잡 붕괴 1986(32kbps → 40bps), 3·20 사이버테러(2013) 등 — 맞음</li></ul></div>
 </div>
 <div class="panel"><p class="ptitle">핵심 정리</p><ul class="sum"><li>설계 진화 3부 그림 = 이슈 → 결정 → 개념. 새 개념은 이 세 칸 중 어디인지부터 묻는다</li><li>관문 전 우선순위: TCP 연결 · 종료 → DNS → HTTP/HTTPS · TLS → 프록시 · LB</li><li>복습은 기준 페이지(청록)만, 물리 계층은 장애를 만났을 때</li></ul></div>

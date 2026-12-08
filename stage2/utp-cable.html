@@ -99,7 +99,7 @@ h2{font-size:19px;font-weight:500;margin:28px 0 10px}
 <body>
 <main>
 <h1>UTP 케이블: 4쌍 · 핀 배치 · 크로스 · 케이블 관리</h1>
-<p class="sub">UTP와 허브의 차이, 4쌍 구조와 쌍마다 다른 꼬임, 4쌍이 전화 배선에서 온 이유와 10/100M · 1G의 쌍 사용법, T568B 핀 배치에서 3·6번이 한 쌍인 이유와 split pair, MDI/MDI-X와 크로스 케이블, 케이블 타이 과조임 손상을 그림 6장으로 정리 · STAGE 2 네트워크 · 2026-12-03</p>
+<p class="sub">UTP와 허브의 차이, 4쌍 구조와 쌍마다 다른 꼬임, 4쌍이 전화 배선에서 온 이유와 10/100M · 1G의 쌍 사용법, T568B 핀 배치에서 3·6번이 한 쌍인 이유와 split pair, MDI/MDI-X와 크로스 케이블, 케이블 타이 과조임 손상을 그림 6장으로 정리 · STAGE 2 네트워크</p>
 <ul class="toc"><li><a href="#struct">UTP 구조</a></li><li><a href="#four">왜 4쌍</a></li><li><a href="#pin">핀 배치</a></li><li><a href="#mdi">MDI · 크로스</a></li><li><a href="#tie">케이블 타이</a></li></ul>
 <div class="panel"><p class="ptitle">한 줄 답</p><ul class="sum"><li><b>UTP = 케이블</b>(차폐 없는 꼬임쌍선), <b>허브 · 스위치 = 장비</b></li><li>4쌍은 <b>전화 배선의 유산</b>: 전화 1쌍 + 데이터 2쌍 + 여유. 10/100M은 2쌍, <b>1G부터 4쌍 모두 양방향</b></li><li>T568B에서 <b>3·6번이 한 쌍</b>(전화 호환 때문에 벌어짐) → 순서대로 넣으면 split pair</li><li>내 보내기는 상대 받기로: 스위치는 역할 반대(MDI-X)라 일반 케이블, 같은 역할끼리는 크로스 · 지금은 Auto MDI-X</li><li>타이 과조임 = 단면 변형 → <b>반사 · 누화</b>(UTP), <b>빛 누설</b>(광) → 100M 강등 · CRC · flapping</li></ul></div>
 <h2 id="struct">1. UTP의 구조</h2>

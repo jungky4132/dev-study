@@ -45,7 +45,7 @@ details.stage>ul{padding:0 12px 12px}
 <li><a class="card" href="stage1/systemd-dnf.html">systemd와 패키지 관리 한 장 그림<span>리눅스에서 서비스(sshd 등)를 켜고 끄고 부팅 때 자동으로 띄우는 방법(systemd)과, 프로그램을 설치하는 방법(rpm · dnf)</span></a></li>
 <li><a class="card" href="stage1/gate-review.html">STAGE 1 관문 정리 · 핵심 6문항과 꼬리 질문<span>관문 점검에서 나온 6문항(프로세스와 스레드 · 권한 755 · 시스템 콜 · 캐시 · 한글 깨짐 · 서비스 자동 시작)의 최종 답과, 답하다 막혔던 꼬리 질문(크롬 탭 · Apache 403 · printf → write · 2차원 배열과 캐시 등) 정리</span></a></li></ul>
 </details>
-<details class="stage" id="s2" open><summary><span class="st">STAGE 2 · 네트워크 기초</span><span class="cnt">28개</span></summary>
+<details class="stage" id="s2" open><summary><span class="st">STAGE 2 · 네트워크 기초</span><span class="cnt">32개</span></summary>
 <ul><li><a class="card" href="stage2/network-map.html">STAGE 2 네트워크 전체 지도<span>네트워크 설계가 역사적 이슈에 따라 어떻게 진화했고 어떤 개념이 나왔는지(이슈 → 설계 결정 → 개념), 지금까지 정리한 21편의 계층별 위치와 빈칸, 관문 질문별 준비 상태, 추천 읽기 순서, 사실관계 검토 결과를 그림 9장으로 정리</span></a></li>
 <li><a class="card" href="stage2/why-network.html">왜 개발자가 네트워크를 공부해야 하나<span>요청 하나가 브라우저에서 DB까지 지나가는 길과 구간별 장애 증상(timed out vs refused), 성능 · 보안 · 고객사 방화벽 신청 · 녹취 업무와의 연결</span></a></li>
 <li><a class="card" href="stage2/network-basics.html">네트워크의 구조와 분류<span>호스트 · 장비 · 매체, 그래프 자료구조(인접 리스트 · 행렬 · 최단 경로)와 토폴로지, LAN · MAN · WAN과 회선 · 메시지 · 패킷 교환으로 나눈 이유와 역사</span></a></li>
@@ -72,8 +72,12 @@ details.stage>ul{padding:0 12px 12px}
 <li><a class="card" href="stage2/dns-uri.html">DNS와 URI: 이름으로 자원 찾기<span>DNS가 생긴 배경(HOSTS.TXT의 한계), 도메인 네임 계층, 네임 서버와 재귀 · 반복 질의, 캐시와 TTL, 레코드 종류, URI · URL · URN 구조, 폐쇄망 고객사의 DNS 문제를 그림 10장으로 정리</span></a></li>
 <li><a class="card" href="stage2/http-basics.html">HTTP 기본: 특성 · 메시지 · 메서드 · 상태 코드<span>HTTP 버전 흐름(0.9 → 3), 무상태와 연결 방식, 메시지 구조, 메서드의 안전성 · 멱등성, 상태 코드와 그 코드가 나오는 장비, STT API의 202 비동기 설계와 413 · 504를 그림 8장으로 정리</span></a></li>
 <li><a class="card" href="stage2/http-headers.html">HTTP 헤더 · 캐시 · 쿠키 · 콘텐츠 협상<span>헤더 분류, 캐시 신선도와 ETag · 304, Cache-Control 지시어, 쿠키 · 세션과 속성, WAS 증설 시 세션 문제, 콘텐츠 협상, 웹관리자 · 시연 화면 실무를 그림 8장으로 정리</span></a></li>
-<li><a class="card" href="stage2/mindmap.html">STAGE 2 네트워크 마인드맵<span>지금까지 정리한 내용과 정리 예정 내용을 용어 사전 92개 항목 전부와 함께 한 장에 펼친 지도. 항목을 누르면 용어 사전 · 정리 페이지로 이동</span></a></li>
-<li><a class="card" href="stage2/glossary.html">STAGE 2 용어 사전 · 네트워크<span>네트워크 용어 92개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리</span></a></li></ul>
+<li><a class="card" href="stage2/https-tls.html">HTTPS · TLS · 인증서<span>HTTPS가 생긴 배경, HTTP와 HTTPS에서 보이는 것, 대칭키와 공개키, TLS 1.3 핸드셰이크, 인증서 체인과 검증, 고객사의 TLS 종료 · 사설 CA · fullchain 문제를 그림 6장으로 정리</span></a></li>
+<li><a class="card" href="stage2/proxy-ha.html">프록시 · CDN · 로드밸런싱 · 이중화 · WebSocket<span>포워드 · 리버스 프록시, CDN, L4 · L7 로드밸런서와 헬스 체크, VIP 이중화와 가용성 수치, WebSocket과 실시간 STT 프록시 설정을 그림 7장으로 정리</span></a></li>
+<li><a class="card" href="stage2/vlan-wifi-ipv6.html">VLAN · 무선 LAN · IPv6<span>802.1Q 태그와 보이스 VLAN · 포트 미러링 녹취, 무선 LAN의 CSMA/CA · 숨은 노드 · 대역, IPv6 주소와 IPv4에서 바뀐 점을 그림 7장으로 정리</span></a></li>
+<li><a class="card" href="stage2/url-journey.html">URL 입력부터 화면까지 · Wireshark로 확인하기<span>관문 1번 질문의 답: URL 입력 후 7단계를 장비 지도와 패킷 순서로, 구간별 헤더 변화, Wireshark 실습 순서 · 필터, 캡처로 장애 위치 좁히기를 그림 6장으로 정리</span></a></li>
+<li><a class="card" href="stage2/mindmap.html">STAGE 2 네트워크 마인드맵<span>지금까지 정리한 내용 전체를 용어 사전 102개 항목 전부와 함께 한 장에 펼친 지도. 항목을 누르면 용어 사전 · 정리 페이지로 이동</span></a></li>
+<li><a class="card" href="stage2/glossary.html">STAGE 2 용어 사전 · 네트워크<span>네트워크 용어 102개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리</span></a></li></ul>
 </details>
 <details class="stage" id="sx1" open><summary><span class="st">특별 정리 · AI 인프라와 STT 파인튜닝</span><span class="cnt">2개</span></summary>
 <ul><li><a class="card" href="ai/llm-stt-finetune.html">LLM 인프라 · KV 캐시 · 파인튜닝 · Whisper 정리<span>상용 LLM에 왜 데이터센터가 필요한지, KV 캐시가 메모리를 얼마나 쓰는지, 학습과 파인튜닝의 원리, LoRA · QLoRA와 GPU 메모리, Whisper 파인튜닝 순서, 속기록 100시간으로 학습 데이터 만들기, 개인정보 마스킹을 질문 9개 · 그림 9장으로 정리</span></a></li>
