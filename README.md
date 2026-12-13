@@ -46,6 +46,7 @@
 - [브로드캐스트와 ARP 꼬리 질문: 충돌 · 테이블 갱신 · 위치 · 원격 확인](https://jungky4132.github.io/dev-study/stage2/arp-broadcast-qa.html) — 브로드캐스트와 유니캐스트의 공통점 · 차이점, ARP가 브로드캐스트인데 충돌하지 않는 이유와 진짜 위험, ARP 테이블이 추가 · 갱신되는 시점(상태 변화)과 저장 위치(커널 메모리), 원격지 ARP를 확인할 수 있는지를 그림 5장으로 정리
 - [IPv4 주소 체계: 클래스 · 사설 IP · 특수 주소 · 서브넷 마스크 · CIDR](https://jungky4132.github.io/dev-study/stage2/ipv4-subnet.html) — 클래스가 첫 비트 0 · 10 · 110으로 나뉜 이유, 사설 IP와 0.0.0.0 · 1.1.1.1, A 클래스 보유 기관과 8.8.8.8 · Level 3, 서브넷 마스크가 필요한 이유와 /24의 의미, 클래스리스(CIDR), 마스크가 틀렸을 때 ARP에서 생기는 일을 그림 10장으로 정리
 - [홉 · 게이트웨이 · 라우팅 · ICMP · ARPANET 질문 정리](https://jungky4132.github.io/dev-study/stage2/routing-qa.html) — 홉, 게이트웨이가 없을 때, DHCP 임대의 주체, 라우팅 테이블, 라우팅의 개념과 역사, IMP, 회선 · 패킷 교환, ICMP, ARPANET(그림 21장)
+- [ARPANET IMP 꼬리 질문 정리](https://jungky4132.github.io/dev-study/stage2/imp-qa.html) — IMP의 정체와 BBN · DDP-516, IMP마다 역할이 다른가, 망과 신뢰성, RFNM과 ACK, 거리 벡터, 1987 메트릭 개정, 패킷 크기를 그림 9장으로 정리
 - [IP · UDP · 포트 · NAT 질문 정리](https://jungky4132.github.io/dev-study/stage2/ip-port-nat-qa.html) — UDP와 IP, 포트와 bind 주소, 동적 포트 한계와 고갈, 포트 공간과 스캔, IP와 IP 주소, NAT · NAPT · 포트포워딩(그림 15장)
 - [TCP와 UDP: 세그먼트 · 핸드셰이크 · 상태 · UDP 구조](https://jungky4132.github.io/dev-study/stage2/tcp-udp.html) — TCP · UDP가 나뉜 역사, 헤더 전체와 제어 비트, 3-way · 4-way handshake, seq · ack 계산, TCP 상태(TIME_WAIT · CLOSE_WAIT), UDP와 RTP, 녹취 · STT 구성에서 TCP · UDP가 지나는 길(그림 11장)
 - [TCP 오류 · 흐름 · 혼잡 제어와 ECN](https://jungky4132.github.io/dev-study/stage2/tcp-control.html) — 세 가지 제어를 "어디가 넘치나"로 구분, 타임아웃 · 빠른 재전송 · SACK, 슬라이딩 윈도우와 ZeroWindow, cwnd 변화와 1986년 혼잡 붕괴, ECN 비트, ss -ti로 확인하는 법(그림 10장)
@@ -56,8 +57,10 @@
 - [프록시 · CDN · 로드밸런싱 · 이중화 · WebSocket](https://jungky4132.github.io/dev-study/stage2/proxy-ha.html) — 포워드 · 리버스 프록시, CDN, L4 · L7 로드밸런서와 헬스 체크, VIP 이중화와 가용성 수치, WebSocket과 실시간 STT 프록시 설정을 그림 7장으로 정리
 - [VLAN · 무선 LAN · IPv6](https://jungky4132.github.io/dev-study/stage2/vlan-wifi-ipv6.html) — 802.1Q 태그와 보이스 VLAN · 포트 미러링 녹취, 무선 LAN의 CSMA/CA · 숨은 노드 · 대역, IPv6 주소와 IPv4에서 바뀐 점을 그림 7장으로 정리
 - [URL 입력부터 화면까지 · Wireshark로 확인하기](https://jungky4132.github.io/dev-study/stage2/url-journey.html) — 관문 1번 질문의 답: URL 입력 후 7단계를 장비 지도와 패킷 순서로, 구간별 헤더 변화, Wireshark 실습 순서 · 필터, 캡처로 장애 위치 좁히기를 그림 6장으로 정리
-- [STAGE 2 네트워크 마인드맵](https://jungky4132.github.io/dev-study/stage2/mindmap.html) — 정리한 내용 전체와 용어 사전 102개 항목 전부를 한 장에 펼친 지도
-- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 102개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
+- [토폴로지 · 그래프 알고리즘 질문 정리](https://jungky4132.github.io/dev-study/stage2/topology-graph-qa.html) — 토폴로지 4형과 물리 · 논리 토폴로지, 그래프 저장 · BFS · DFS · 최단 경로, OSPF · RIP · STP · IVR 시나리오와의 연결을 그림 8장으로 정리
+- [RFC · SIP · RTP · Wireshark 질문 정리](https://jungky4132.github.io/dev-study/stage2/sip-rtp-qa.html) — RFC의 일생, SIP · SDP · RTP의 관계와 장애 패턴, Wireshark로 RTP 보기와 녹취 장애 추적을 그림 8장으로 정리
+- [STAGE 2 네트워크 마인드맵](https://jungky4132.github.io/dev-study/stage2/mindmap.html) — 정리한 내용 전체와 용어 사전 108개 항목 전부를 한 장에 펼친 지도
+- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 108개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
 - [LLM 인프라 · KV 캐시 · 파인튜닝 · Whisper 정리](https://jungky4132.github.io/dev-study/ai/llm-stt-finetune.html) — 상용 LLM에 데이터센터가 필요한 이유, KV 캐시 메모리 계산, 학습과 파인튜닝의 원리, LoRA · QLoRA와 GPU 메모리, Whisper 파인튜닝 순서, 속기록 100시간으로 학습 데이터 만들기, 개인정보 마스킹(질문 9개 · 그림 9장)
