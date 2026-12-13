@@ -59,8 +59,8 @@
 - [URL 입력부터 화면까지 · Wireshark로 확인하기](https://jungky4132.github.io/dev-study/stage2/url-journey.html) — 관문 1번 질문의 답: URL 입력 후 7단계를 장비 지도와 패킷 순서로, 구간별 헤더 변화, Wireshark 실습 순서 · 필터, 캡처로 장애 위치 좁히기를 그림 6장으로 정리
 - [토폴로지 · 그래프 알고리즘 질문 정리](https://jungky4132.github.io/dev-study/stage2/topology-graph-qa.html) — 토폴로지 4형과 물리 · 논리 토폴로지, 그래프 저장 · BFS · DFS · 최단 경로, OSPF · RIP · STP · IVR 시나리오와의 연결을 그림 8장으로 정리
 - [RFC · SIP · RTP · Wireshark 질문 정리](https://jungky4132.github.io/dev-study/stage2/sip-rtp-qa.html) — RFC의 일생, SIP · SDP · RTP의 관계와 장애 패턴, Wireshark로 RTP 보기와 녹취 장애 추적을 그림 8장으로 정리
-- [STAGE 2 네트워크 마인드맵](https://jungky4132.github.io/dev-study/stage2/mindmap.html) — 정리한 내용 전체와 용어 사전 108개 항목 전부를 한 장에 펼친 지도
-- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 108개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
+- [STAGE 2 네트워크 마인드맵](https://jungky4132.github.io/dev-study/stage2/mindmap.html) — 정리한 내용 전체와 용어 사전 110개 항목 전부를 한 장에 펼친 지도
+- [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 110개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
 - [LLM 인프라 · KV 캐시 · 파인튜닝 · Whisper 정리](https://jungky4132.github.io/dev-study/ai/llm-stt-finetune.html) — 상용 LLM에 데이터센터가 필요한 이유, KV 캐시 메모리 계산, 학습과 파인튜닝의 원리, LoRA · QLoRA와 GPU 메모리, Whisper 파인튜닝 순서, 속기록 100시간으로 학습 데이터 만들기, 개인정보 마스킹(질문 9개 · 그림 9장)
