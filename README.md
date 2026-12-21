@@ -62,6 +62,11 @@
 - [STAGE 2 네트워크 마인드맵](https://jungky4132.github.io/dev-study/stage2/mindmap.html) — 정리한 내용 전체와 용어 사전 110개 항목 전부를 한 장에 펼친 지도
 - [STAGE 2 용어 사전 · 네트워크](https://jungky4132.github.io/dev-study/stage2/glossary.html) — 네트워크 용어 110개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
 
+## STAGE 3 · 자료구조 · 알고리즘 기초 (Python)
+- [STAGE 3 전체 지도 · 일정 · 관문 · 질문](https://jungky4132.github.io/dev-study/stage3/roadmap.html) — 12/21–1/3 일정, 녹취 · STT 업무에서 만나는 자료구조, 관문 백준 5단계 × 3문제, 관문 질문(최종 + Q1–Q10), 정리 계획
+- [STAGE 3 용어 사전](https://jungky4132.github.io/dev-study/stage3/glossary.html) — 인터프리터부터 BFS · DFS까지 16개를 시대 → 문제 → 단계별 그림 → 개념 → 실무 → 실습 순서로 정리
+- [Rocky 9에 Python 3.12 설치 · hello.py 실행](https://jungky4132.github.io/dev-study/stage3/python-setup.html) — 시스템 Python과 따로 설치하는 이유, 코드 한 줄이 화면에 찍히기까지, 백준 입출력
+
 ## 특별 정리 · AI 인프라와 STT 파인튜닝
 - [LLM 인프라 · KV 캐시 · 파인튜닝 · Whisper 정리](https://jungky4132.github.io/dev-study/ai/llm-stt-finetune.html) — 상용 LLM에 데이터센터가 필요한 이유, KV 캐시 메모리 계산, 학습과 파인튜닝의 원리, LoRA · QLoRA와 GPU 메모리, Whisper 파인튜닝 순서, 속기록 100시간으로 학습 데이터 만들기, 개인정보 마스킹(질문 9개 · 그림 9장)
 - [용어 사전 · LLM 인프라 · 파인튜닝 · Whisper](https://jungky4132.github.io/dev-study/ai/glossary.html) — 용어 42개를 시대 → 문제(그림) → 개념 · 역할 → 실무 순서로 정리
